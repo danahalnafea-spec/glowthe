@@ -1,1 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glowthe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+    <div class="card">
+        <img src="logo.png" alt="Glowthe Logo" class="logo">
+
+        <div id="savedAccountsSection">
+            <p class="saved-accounts-title">Saved accounts — click any account to continue:</p>
+            <div id="savedAccountsList"></div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <span id="tabLogin" class="tab active" onclick="showLogin()">LOG IN</span>
+            <span id="tabSignup" class="tab" onclick="showSignup()">SIGN UP</span>
+        </div>
+
+        <!-- Message -->
+        <p id="Message" class="Message"></p>
+
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="return checkLogin()">
+            <label for="loginEmail">Email Address</label><br>
+            <input type="email" id="loginEmail" name="loginEmail" placeholder="Enter your email" required><br>
+
+            <label for="loginPass">Password</label>
+            <span class="eye" onclick="togglePass('loginPass', this)">Show</span><br>
+            <input type="password" id="loginPass" name="loginPass" placeholder="Enter your password" required><br>
+
+            <p class="guest" onclick="goHome()">Continue as Guest</p>
+            <input type="submit" value="LOG IN">
+        </form>
+
+        <!-- Signup Form -->
+        <form id="signupForm" onsubmit="return checkSignup()">
+            <label for="signupName">Full Name</label><br>
+            <input type="text" id="signupName" name="signupName" placeholder="Enter your full name" required><br>
+
+            <label for="signupEmail">Email Address</label><br>
+            <input type="email" id="signupEmail" name="signupEmail" placeholder="Enter your email" required><br>
+
+            <label for="signupPass">Password</label>
+            <span class="eye" onclick="togglePass('signupPass', this)">Show</span><br>
+            <input type="password" id="signupPass" name="signupPass" placeholder="At least 8 chars, 1 uppercase, 1 number" pattern="(?=.*\d)(?=.*[A-Z]).{8,}" title="Must be 8+ characters with at least 1 uppercase letter and 1 number" required><br>
+            <small class="pass-rules">Must be 8+ characters with at least 1 uppercase letter and 1 number.</small><br>
+
+            <label for="signupConfirmPass">Confirm Password</label>
+            <span class="eye" onclick="togglePass('signupConfirmPass', this)">Show</span><br>
+            <input type="password" id="signupConfirmPass" name="signupConfirmPass" placeholder="Re-enter your password" required><br>
+
+            <label class="terms-row">
+                <input type="checkbox" id="agreeTerms" required>
+                <span>I agree to the terms and privacy notice</span>
+            </label><br>
+
+            <p class="guest" onclick="goHome()">Continue as Guest</p>
+            <input type="submit" value="SIGN UP">
+        </form>
+    </div>
+
+    <script>
+        // Get saved users list
+        function getUsers() {
+            var users = JSON.parse(localStorage.getItem("glowtheUsers"));
+            if (!Array.isArray(users)) {
+                return [];
+            }
+            return users;
+        }
+
+        // Delete a saved account by index
+        function deleteAccount(index, event) {
+            if (event) {
+                event.stopPropagation();
+            }
+
+            var users = getUsers();
+            var deletedUser = users[index];
+            users.splice(index, 1);
+            localStorage.setItem("glowtheUsers", JSON.stringify(users));
+
+            var currentUser = JSON.parse(localStorage.getItem("glowtheCurrentUser"));
+            if (currentUser && deletedUser && currentUser.email === deletedUser.email) {
+                localStorage.removeItem("glowtheCurrentUser");
+                localStorage.setItem("glowtheLoggedIn", "false");
+            }
+
+            renderSavedAccounts();
+        }
+
+        // Display saved accounts
+        function renderSavedAccounts() {
+            var users = getUsers();
+            var section = document.getElementById("savedAccountsSection");
+            var list = document.getElementById("savedAccountsList");
+
+            if (users.length > 0) {
+                section.className = "saved-accounts-visible";
+                list.innerHTML = "";
+
+                for (var i = 0; i < users.length; i++) {
+                    var item = document.createElement("div");
+                    item.className = "saved-account-item";
+                    item.innerHTML = "<span class='saved-account-name'>" + users[i].name + "</span>" +
+                                     "<span class='saved-account-email'>" + users[i].email + "</span>" +
+                                     "<button type='button' class='delete-account-btn'>Delete</button>";
+
+                    (function (selectedUser, userIndex) {
+                        item.onclick = function () {
+                            localStorage.setItem("glowtheCurrentUser", JSON.stringify(selectedUser));
+                            localStorage.setItem("glowtheLoggedIn", "true");
+                            window.location.href = "home.html";
+                        };
+
+                        var delBtn = item.querySelector(".delete-account-btn");
+                        delBtn.onclick = function (e) {
+                            deleteAccount(userIndex, e);
+                        };
+                    })(users[i], i);
+
+                    list.appendChild(item);
+                }
+            } else {
+                section.className = "";
+            }
+        }
+
+        // Run when page loads
+        window.onload = function () {
+            document.getElementById("signupForm").className = "form-hidden";
+            renderSavedAccounts();
+        };
+
+        // Switch to Login tab
+        function showLogin() {
+            document.getElementById("Message").innerHTML = "";
+            document.getElementById("loginForm").className = "";
+            document.getElementById("signupForm").className = "form-hidden";
+            document.getElementById("tabLogin").className = "tab active";
+            document.getElementById("tabSignup").className = "tab";
+        }
+
+        // Switch to Sign Up tab
+        function showSignup() {
+            document.getElementById("Message").innerHTML = "";
+            document.getElementById("signupForm").className = "";
+            document.getElementById("loginForm").className = "form-hidden";
+            document.getElementById("tabSignup").className = "tab active";
+            document.getElementById("tabLogin").className = "tab";
+        }
+
+        // Show or hide password
+        function togglePass(inputId, btn) {
+            var field = document.getElementById(inputId);
+            if (field.type === "password") {
+                field.type = "text";
+                btn.innerHTML = "Hide";
+            } else {
+                field.type = "password";
+                btn.innerHTML = "Show";
+            }
+        }
+
+        // Check Login
+        function checkLogin() {
+            var email = document.getElementById("loginEmail").value.trim();
+            var pass = document.getElementById("loginPass").value.trim();
+            var Message = document.getElementById("Message");
+
+            var users = getUsers();
+            for (var i = 0; i < users.length; i++) {
+                if (users[i].email === email && users[i].pass === pass) {
+                    localStorage.setItem("glowtheCurrentUser", JSON.stringify(users[i]));
+                    localStorage.setItem("glowtheLoggedIn", "true");
+                    window.location.href = "home.html";
+                    return false;
+                }
+            }
+
+            Message.innerHTML = "Invalid email or password.";
+            return false;
+        }
+
+        // Check Sign Up
+        function checkSignup() {
+            var name = document.getElementById("signupName").value.trim();
+            var email = document.getElementById("signupEmail").value.trim();
+            var pass = document.getElementById("signupPass").value.trim();
+            var confirmPass = document.getElementById("signupConfirmPass").value.trim();
+            var Message = document.getElementById("Message");
+
+            if (pass !== confirmPass) {
+                Message.innerHTML = "Passwords do not match.";
+                return false;
+            }
+
+            var users = getUsers();
+            for (var i = 0; i < users.length; i++) {
+                if (users[i].email === email) {
+                    Message.innerHTML = "This email is already registered.";
+                    return false;
+                }
+            }
+
+            var newUser = {
+                name: name,
+                email: email,
+                pass: pass
+            };
+
+            users.push(newUser);
+            localStorage.setItem("glowtheUsers", JSON.stringify(users));
+            localStorage.setItem("glowtheCurrentUser", JSON.stringify(newUser));
+            localStorage.setItem("glowtheLoggedIn", "true");
+            window.location.href = "home.html";
+            return false;
+        }
+
+        // Continue as Guest
+        function goHome() {
+            localStorage.setItem("glowtheLoggedIn", "false");
+            localStorage.removeItem("glowtheCurrentUser");
+            window.location.href = "home.html";
+        }
+
+        // Log out current session (keep saved accounts)
+        function logout() {
+            localStorage.setItem("glowtheLoggedIn", "false");
+            localStorage.removeItem("glowtheCurrentUser");
+            window.location.href = "home.html";
+        }
+    </script>
+
+</body>
+</html>
