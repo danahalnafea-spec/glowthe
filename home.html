@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GLOWTHE – GLOW & HEALTH</title>
+  <title>GLOW & HEALTH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -12,7 +15,7 @@
     }
 
     body {
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
       background-image: url("خلفيه.png");
       background-size: cover;
       background-position: center;
@@ -25,11 +28,11 @@
       align-items: center;
     }
 
-    /* القسم العلوي في المنتصف: الشعار + الاسم + زر الثلاث شرطات */
+    /* القسم العلوي في المنتصف: اللوقو فقط + زر الثلاث شرطات */
     .top-header {
       width: 100%;
       text-align: center;
-      padding: 26px 20px 18px;
+      padding: 22px 20px 16px;
       background: linear-gradient(to bottom, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.25));
       backdrop-filter: blur(6px);
       border-bottom: 1px solid rgba(185, 165, 168, 0.25);
@@ -41,21 +44,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
       text-decoration: none;
-      color: #262223;
     }
 
     .brand-center img {
-      height: 44px;
+      height: 54px;
       width: auto;
       object-fit: contain;
-    }
-
-    .brand-center span {
-      font-size: clamp(1.8rem, 3vw, 2.5rem);
-      font-weight: 800;
-      letter-spacing: 2px;
     }
 
     /* زر الثلاث شرطات (Hamburger Menu) */
@@ -154,9 +149,9 @@
     }
 
     .hero-header h1 {
-      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
       color: #262223;
       margin-bottom: 6px;
     }
@@ -164,7 +159,7 @@
     .hero-header p {
       font-size: 0.98rem;
       color: #4f4749;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     /* مساحة مخصصة للفيديو */
@@ -235,7 +230,7 @@
     .cards-intro p {
       font-size: 0.9rem;
       color: #4f4749;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     /* شبكة البطاقات الخمس المصغرة والمنزلة تحت */
@@ -308,7 +303,7 @@
       background-color: rgba(255, 255, 255, 0.72);
       color: #3b3536;
       font-size: 0.76rem;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
       border: 1px solid rgba(140, 59, 75, 0.2);
       cursor: pointer;
@@ -364,17 +359,16 @@
     </a>
   </nav>
 
-  <!-- اسم GLOWTHE في المنتصف بالأعلى -->
+  <!-- صورة اللوقو فقط في المنتصف بالأعلى -->
   <header class="top-header">
     <a href="home.html" class="brand-center">
       <img src="logo.png" alt="Glowthe" onerror="this.style.display='none'">
-      <span>GLOWTHE</span>
     </a>
   </header>
 
   <!-- العنوان التعريفي في المنتصف -->
   <section class="hero-header">
-    <h1>GLOWTHE – GLOW &amp; HEALTH</h1>
+    <h1>GLOW &amp; HEALTH</h1>
     <p>اختاري تجربتك التفاعلية واكتشفي عالم الجمال المخصص لكِ</p>
   </section>
 
