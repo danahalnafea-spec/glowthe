@@ -1,1 +1,710 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLOWTHE – بناء منتج مخصص</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+      background-image: url("خلفيه.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #2b2627;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* الهيدر العلوي */
+    .top-header {
+      width: 100%;
+      text-align: center;
+      padding: 22px 20px 16px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.25));
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(185, 165, 168, 0.25);
+      position: relative;
+      z-index: 50;
+    }
+
+    .brand-center {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .brand-center img {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* زر الثلاث شرطات */
+    .menu-toggle {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 1001;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(185, 165, 168, 0.45);
+      box-shadow: 0 6px 18px rgba(90, 65, 70, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .menu-toggle:hover {
+      transform: scale(1.04);
+      background-color: #ffffff;
+    }
+
+    .menu-toggle span {
+      width: 22px;
+      height: 2.5px;
+      background-color: #2b2627;
+      border-radius: 999px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .menu-toggle.open span:nth-child(1) {
+      transform: translateY(7.5px) rotate(45deg);
+    }
+
+    .menu-toggle.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.open span:nth-child(3) {
+      transform: translateY(-7.5px) rotate(-45deg);
+    }
+
+    /* القائمة المنسدلة */
+    .nav-dropdown {
+      display: none;
+      position: fixed;
+      top: 82px;
+      right: 24px;
+      z-index: 1000;
+      min-width: 210px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(185, 165, 168, 0.45);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 12px 28px rgba(70, 45, 50, 0.16);
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-dropdown.open {
+      display: flex;
+    }
+
+    .nav-dropdown a {
+      text-decoration: none;
+      color: #3f3839;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 10px 16px;
+      border-radius: 12px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-dropdown a:hover,
+    .nav-dropdown a.active {
+      background-color: #8c3b4b;
+      color: #ffffff;
+    }
+
+    /* عنوان الصفحة */
+    .page-title {
+      text-align: center;
+      margin: 26px auto 22px;
+      padding: 0 20px;
+    }
+
+    .page-title h1 {
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 800;
+      color: #262223;
+      margin-bottom: 4px;
+    }
+
+    .page-title p {
+      font-size: 0.95rem;
+      color: #4f4749;
+      font-weight: 600;
+    }
+
+    /* حاوية البناء والمعاينة */
+    .builder-layout {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 10px 26px rgba(90, 65, 70, 0.09);
+    }
+
+    .step-group {
+      margin-bottom: 22px;
+    }
+
+    .step-label {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #262223;
+      margin-bottom: 10px;
+    }
+
+    /* أزرار اختيار نوع المنتج */
+    .product-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    .option-chip {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1.5px solid rgba(185, 165, 168, 0.45);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-chip:hover {
+      border-color: #8c3b4b;
+      transform: translateY(-2px);
+    }
+
+    .option-chip.selected {
+      background: #8c3b4b;
+      color: #ffffff;
+      border-color: #8c3b4b;
+      box-shadow: 0 6px 14px rgba(140, 59, 75, 0.25);
+    }
+
+    .option-chip .emoji {
+      font-size: 1.4rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .option-chip .title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .option-chip .price {
+      font-size: 0.76rem;
+      opacity: 0.85;
+    }
+
+    /* دوائر الألوان */
+    .shade-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .shade-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid rgba(185, 165, 168, 0.45);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #2b2627;
+      transition: all 0.2s ease;
+    }
+
+    .shade-btn.selected {
+      border-color: #8c3b4b;
+      background: #fff5f7;
+      box-shadow: 0 4px 12px rgba(140, 59, 75, 0.16);
+    }
+
+    .shade-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      display: inline-block;
+    }
+
+    /* القوائم المنسدلة وحقل الاسم */
+    .custom-select,
+    .custom-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(185, 165, 168, 0.55);
+      background: rgba(255, 255, 255, 0.85);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #2b2627;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .custom-select:focus,
+    .custom-input:focus {
+      border-color: #8c3b4b;
+    }
+
+    /* بطاقة المعاينة الحية */
+    .preview-panel {
+      position: sticky;
+      top: 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .bottle-stage {
+      width: 100%;
+      padding: 26px 16px;
+      margin: 12px 0 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* شكل العبوة التفاعلي */
+    .bottle-cap {
+      width: 44px;
+      height: 26px;
+      background: linear-gradient(135deg, #d8b4bc, #a66977);
+      border-radius: 8px 8px 2px 2px;
+      margin-bottom: 3px;
+    }
+
+    .bottle-body {
+      width: 105px;
+      height: 165px;
+      border-radius: 24px 24px 34px 34px;
+      background-color: #f3a6b8;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 -14px 24px rgba(0, 0, 0, 0.08), 0 10px 22px rgba(90, 65, 70, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      transition: background-color 0.35s ease;
+    }
+
+    .bottle-label {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 12px;
+      padding: 10px 8px;
+      width: 100%;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .bottle-brand {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #8c3b4b;
+    }
+
+    .bottle-custom-name {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #262223;
+      margin: 3px 0;
+      word-break: break-word;
+    }
+
+    .bottle-sub {
+      font-size: 0.68rem;
+      color: #5c5456;
+      font-weight: 600;
+    }
+
+    .summary-details {
+      width: 100%;
+      text-align: right;
+      font-size: 0.86rem;
+      color: #4b4345;
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    .total-box {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.78);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #262223;
+      margin-bottom: 16px;
+    }
+
+    .add-cart-btn {
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: none;
+      background-color: #8c3b4b;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(140, 59, 75, 0.28);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .add-cart-btn:hover {
+      background-color: #732d3b;
+      transform: translateY(-2px);
+    }
+
+    .toast-msg {
+      display: none;
+      margin-top: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #2d6a4f;
+      background: rgba(216, 243, 220, 0.9);
+      padding: 8px 14px;
+      border-radius: 12px;
+      width: 100%;
+    }
+
+    @media (max-width: 850px) {
+      .builder-layout {
+        grid-template-columns: 1fr;
+      }
+      .preview-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .menu-toggle {
+        top: 16px;
+        right: 16px;
+        width: 42px;
+        height: 42px;
+      }
+      .nav-dropdown {
+        top: 66px;
+        right: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- زر الثلاث شرطات -->
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- القائمة المنسدلة -->
+  <nav class="nav-dropdown" id="navDropdown">
+    <a href="home.html">الرئيسية</a>
+    <a href="about.html">من نحن</a>
+    <a href="products.html">المنتجات</a>
+    <a href="cart.html">
+      <span>السلة</span>
+      <span id="nav-cart-count">0</span>
+    </a>
+  </nav>
+
+  <!-- الهيدر -->
+  <header class="top-header">
+    <a href="home.html" class="brand-center">
+      <img src="logo.png" alt="Glowthe" onerror="this.style.display='none'">
+    </a>
+  </header>
+
+  <!-- العنوان -->
+  <section class="page-title">
+    <h1>صمّمي منتجكِ الخاص</h1>
+    <p>اختاري نوع المنتج، الدرجة، والمكون المفضل لديكِ واكتبي اسمكِ على العبوة</p>
+  </section>
+
+  <!-- منطقة التخصيص والمعاينة -->
+  <main class="builder-layout">
+    <!-- خيارات التخصيص -->
+    <section class="glass-panel">
+      <!-- 1. نوع المنتج -->
+      <div class="step-group">
+        <span class="step-label">1. اختاري نوع المنتج:</span>
+        <div class="product-options" id="productOptions">
+          <div class="option-chip selected" data-name="سيروم" data-price="65" onclick="selectProduct(this)">
+            <span class="emoji">💧</span>
+            <span class="title">سيروم</span>
+            <span class="price">65 ر.س</span>
+          </div>
+          <div class="option-chip" data-name="مرطب شفاه" data-price="35" onclick="selectProduct(this)">
+            <span class="emoji">🫧</span>
+            <span class="title">مرطب شفاه</span>
+            <span class="price">35 ر.س</span>
+          </div>
+          <div class="option-chip" data-name="ليب قلوس" data-price="45" onclick="selectProduct(this)">
+            <span class="emoji">✨</span>
+            <span class="title">ليب قلوس</span>
+            <span class="price">45 ر.س</span>
+          </div>
+          <div class="option-chip" data-name="تنت" data-price="48" onclick="selectProduct(this)">
+            <span class="emoji">🍒</span>
+            <span class="title">تنت</span>
+            <span class="price">48 ر.س</span>
+          </div>
+          <div class="option-chip" data-name="بلشر" data-price="55" onclick="selectProduct(this)">
+            <span class="emoji">🌸</span>
+            <span class="title">بلشر</span>
+            <span class="price">55 ر.س</span>
+          </div>
+          <div class="option-chip" data-name="بودي ميست" data-price="52" onclick="selectProduct(this)">
+            <span class="emoji">mist</span>
+            <span class="title">بودي ميست</span>
+            <span class="price">52 ر.س</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. الدرجة اللونية -->
+      <div class="step-group">
+        <span class="step-label">2. اختاري الدرجة:</span>
+        <div class="shade-options" id="shadeOptions">
+          <button type="button" class="shade-btn selected" data-shade="وردي ناعم" data-color="#f3a6b8" onclick="selectShade(this)">
+            <span class="shade-dot" style="background:#f3a6b8;"></span>
+            <span>وردي ناعم</span>
+          </button>
+          <button type="button" class="shade-btn" data-shade="خوخي دافئ" data-color="#f4a28c" onclick="selectShade(this)">
+            <span class="shade-dot" style="background:#f4a28c;"></span>
+            <span>خوخي دافئ</span>
+          </button>
+          <button type="button" class="shade-btn" data-shade="توتي مخملي" data-color="#b84a62" onclick="selectShade(this)">
+            <span class="shade-dot" style="background:#b84a62;"></span>
+            <span>توتي مخملي</span>
+          </button>
+          <button type="button" class="shade-btn" data-shade="كرزي مشرق" data-color="#d63a49" onclick="selectShade(this)">
+            <span class="shade-dot" style="background:#d63a49;"></span>
+            <span>كرزي مشرق</span>
+          </button>
+          <button type="button" class="shade-btn" data-shade="شفاف طبيعي" data-color="#f8e8ec" onclick="selectShade(this)">
+            <span class="shade-dot" style="background:#f8e8ec;"></span>
+            <span>شفاف طبيعي</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. المكون / الرائحة -->
+      <div class="step-group">
+        <label class="step-label" for="ingredientSelect">3. اختاري المكون الفعال أو النكهة:</label>
+        <select id="ingredientSelect" class="custom-select" onchange="updatePreview()">
+          <option value="فيتامين سي لإشراقة فورية" data-price="10">فيتامين سي لإشراقة فورية (+10 ر.س)</option>
+          <option value="حمض الهيالورونيك للترطيب" data-price="10">حمض الهيالورونيك للترطيب (+10 ر.س)</option>
+          <option value="خلاصة الورد والعسل" data-price="5">خلاصة الورد والعسل (+5 ر.س)</option>
+          <option value="زبدة الشيا والفانيليا" data-price="5">زبدة الشيا والفانيليا (+5 ر.س)</option>
+          <option value="توت بري منعش" data-price="5">توت بري منعش (+5 ر.س)</option>
+        </select>
+      </div>
+
+      <!-- 4. الحجم -->
+      <div class="step-group">
+        <label class="step-label" for="sizeSelect">4. اختاري الحجم:</label>
+        <select id="sizeSelect" class="custom-select" onchange="updatePreview()">
+          <option value="حجم قياسي" data-price="0">حجم قياسي (+0 ر.س)</option>
+          <option value="حجم كبير" data-price="20">حجم كبير (+20 ر.س)</option>
+        </select>
+      </div>
+
+      <!-- 5. الاسم على العبوة -->
+      <div class="step-group" style="margin-bottom: 0;">
+        <label class="step-label" for="labelInput">5. اكتبي اسمكِ أو عبارة قصيرة على العبوة (اختياري):</label>
+        <input type="text" id="labelInput" class="custom-input" placeholder="مثال: May's Glow" maxlength="18" oninput="updatePreview()">
+      </div>
+    </section>
+
+    <!-- معاينة العبوة والملخص -->
+    <aside class="glass-panel preview-panel">
+      <h2 style="font-size: 1.15rem; font-weight: 800;">معاينة منتجكِ</h2>
+
+      <div class="bottle-stage">
+        <div class="bottle-cap"></div>
+        <div class="bottle-body" id="bottleBody">
+          <div class="bottle-label">
+            <div class="bottle-brand">GLOWTHE</div>
+            <div class="bottle-custom-name" id="previewLabel">سيروم مخصص</div>
+            <div class="bottle-sub" id="previewShade">وردي ناعم</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-details" id="summaryDetails"></div>
+
+      <div class="total-box">
+        الإجمالي: <span id="totalPrice">75</span> ر.س
+      </div>
+
+      <button type="button" class="add-cart-btn" onclick="addToCart()">أضيفي المنتج إلى السلة 🛒</button>
+      <div class="toast-msg" id="toastMsg">تمت إضافة منتجكِ المخصص إلى السلة بنجاح!</div>
+    </aside>
+  </main>
+
+  <script>
+    let selectedProduct = { name: 'سيروم', price: 65 };
+    let selectedShade = { name: 'وردي ناعم', color: '#f3a6b8' };
+
+    function toggleMenu() {
+      const toggle = document.getElementById('menuToggle');
+      const dropdown = document.getElementById('navDropdown');
+      toggle.classList.toggle('open');
+      dropdown.classList.toggle('open');
+    }
+
+    document.addEventListener('click', function (event) {
+      const toggle = document.getElementById('menuToggle');
+      const dropdown = document.getElementById('navDropdown');
+      if (!toggle.contains(event.target) && !dropdown.contains(event.target)) {
+        toggle.classList.remove('open');
+        dropdown.classList.remove('open');
+      }
+    });
+
+    function selectProduct(el) {
+      document.querySelectorAll('#productOptions .option-chip').forEach(btn => btn.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedProduct = {
+        name: el.dataset.name,
+        price: Number(el.dataset.price)
+      };
+      updatePreview();
+    }
+
+    function selectShade(el) {
+      document.querySelectorAll('#shadeOptions .shade-btn').forEach(btn => btn.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedShade = {
+        name: el.dataset.shade,
+        color: el.dataset.color
+      };
+      updatePreview();
+    }
+
+    function updatePreview() {
+      const ingSelect = document.getElementById('ingredientSelect');
+      const sizeSelect = document.getElementById('sizeSelect');
+      const customName = document.getElementById('labelInput').value.trim();
+
+      const ingText = ingSelect.value;
+      const ingPrice = Number(ingSelect.options[ingSelect.selectedIndex].dataset.price);
+
+      const sizeText = sizeSelect.value;
+      const sizePrice = Number(sizeSelect.options[sizeSelect.selectedIndex].dataset.price);
+
+      const total = selectedProduct.price + ingPrice + sizePrice;
+
+      // تحديث شكل العبوة
+      document.getElementById('bottleBody').style.backgroundColor = selectedShade.color;
+      document.getElementById('previewLabel').textContent = customName || `${selectedProduct.name} مخصص`;
+      document.getElementById('previewShade').textContent = selectedShade.name;
+
+      // تحديث الملخص والسعر
+      document.getElementById('summaryDetails').innerHTML = `
+        <div><strong>المنتج:</strong> ${selectedProduct.name}</div>
+        <div><strong>الدرجة:</strong> ${selectedShade.name}</div>
+        <div><strong>المكون:</strong> ${ingText}</div>
+        <div><strong>الحجم:</strong> ${sizeText}</div>
+      `;
+      document.getElementById('totalPrice').textContent = total;
+
+      return { total, ingText, sizeText, customName };
+    }
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('glowtheCart')) || [];
+      const totalQty = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+      document.getElementById('nav-cart-count').textContent = totalQty;
+    }
+
+    function addToCart() {
+      const { total, ingText, sizeText, customName } = updatePreview();
+      const labelPart = customName ? ` - باسم: "${customName}"` : '';
+      const fullName = `${selectedProduct.name} مخصص (${selectedShade.name}، ${ingText}، ${sizeText})${labelPart}`;
+
+      const cart = JSON.parse(localStorage.getItem('glowtheCart')) || [];
+      cart.push({
+        name: fullName,
+        price: total,
+        qty: 1
+      });
+      localStorage.setItem('glowtheCart', JSON.stringify(cart));
+      updateCartCount();
+
+      const toast = document.getElementById('toastMsg');
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3000);
+    }
+
+    updatePreview();
+    updateCartCount();
+  </script>
+</body>
+</html>
