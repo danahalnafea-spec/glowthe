@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GLOWTHE – GLOW & HEALTH</title>
-  <link rel="stylesheet" href="style.css">
   <style>
     * {
       box-sizing: border-box;
@@ -14,7 +13,6 @@
 
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      /* ربط صورة الخلفية الموجودة في GitHub */
       background-image: url("خلفيه.png");
       background-size: cover;
       background-position: center;
@@ -22,23 +20,50 @@
       background-attachment: fixed;
       color: #2b2627;
       min-height: 100vh;
-    }
-
-    /* شريط التنقل العلوي */
-    .navbar {
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      padding: 16px 48px;
-      background: rgba(255, 255, 255, 0.55);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
     }
 
+    /* القسم العلوي في المنتصف: الشعار + الاسم + الخيارات */
+    .top-header {
+      width: 100%;
+      text-align: center;
+      padding: 28px 20px 18px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.25));
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(185, 165, 168, 0.25);
+    }
+
+    .brand-center {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #262223;
+      margin-bottom: 14px;
+    }
+
+    .brand-center img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-center span {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    /* شريط الخيارات تحت الاسم مباشرة */
     .nav-links {
       display: flex;
-      gap: 24px;
-      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
     }
 
     .nav-links a {
@@ -46,68 +71,60 @@
       color: #3f3839;
       font-weight: 600;
       font-size: 0.95rem;
-      transition: color 0.2s ease;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(185, 165, 168, 0.35);
+      transition: all 0.2s ease;
     }
 
     .nav-links a:hover,
     .nav-links a.active {
-      color: #8f3d4e;
+      background-color: #8c3b4b;
+      color: #ffffff;
+      border-color: #8c3b4b;
     }
 
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #2b2627;
-      font-weight: 700;
-    }
-
-    .nav-brand img {
-      height: 36px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    /* الكلام في الأعلى وبالمنتصف */
+    /* العنوان الفرعي في المنتصف */
     .hero-header {
       text-align: center;
       max-width: 750px;
-      margin: 36px auto 32px;
-      padding: 20px 24px;
+      margin: 28px auto 26px;
+      padding: 0 20px;
     }
 
     .hero-header h1 {
-      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
       font-weight: 800;
       letter-spacing: 1px;
       color: #262223;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .hero-header p {
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: #4f4749;
       font-weight: 500;
     }
 
-    /* شبكة البطاقات الخمس */
+    /* شبكة البطاقات الخمس في صف مرتب */
     .cards-wrapper {
+      width: 100%;
       max-width: 1360px;
-      margin: 0 auto 80px;
+      margin: 0 auto 50px;
       padding: 0 24px;
       display: grid;
-      grid-template-columns: repeat(5, minmax(210px, 1fr));
+      grid-template-columns: repeat(5, minmax(200px, 1fr));
       gap: 18px;
       align-items: stretch;
     }
 
     .feature-card {
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.84);
       backdrop-filter: blur(6px);
       border: 1px solid rgba(185, 165, 168, 0.4);
       border-radius: 16px;
-      padding: 28px 18px 22px;
+      padding: 26px 16px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -123,16 +140,16 @@
     }
 
     .card-icon {
-      font-size: 2.2rem;
-      margin-bottom: 16px;
-      height: 46px;
+      font-size: 2.1rem;
+      margin-bottom: 14px;
+      height: 44px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .feature-card h2 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: #262223;
       margin-bottom: 10px;
@@ -140,10 +157,10 @@
     }
 
     .feature-card p {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #5c5456;
       line-height: 1.6;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       flex-grow: 1;
     }
 
@@ -165,40 +182,6 @@
     .card-btn:hover {
       background-color: #8c3b4b;
       color: #ffffff;
-    }
-
-    /* عربة التسوق العائمة على الجنب في الأسفل */
-    .floating-cart {
-      position: fixed;
-      bottom: 24px;
-      left: 24px; /* يمكنكِ تغييرها إلى right: 24px; إذا أردتِها في اليمين */
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background-color: #8c3b4b;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 14px 20px;
-      border-radius: 999px;
-      box-shadow: 0 8px 22px rgba(140, 59, 75, 0.35);
-      font-weight: 700;
-      font-size: 0.95rem;
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    .floating-cart:hover {
-      transform: translateY(-3px);
-      background-color: #732d3b;
-    }
-
-    .floating-cart .badge {
-      background-color: #ffffff;
-      color: #8c3b4b;
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
     }
 
     /* نافذة المعلومات المنبثقة */
@@ -256,41 +239,32 @@
     }
 
     @media (max-width: 600px) {
-      .navbar {
-        padding: 14px 20px;
-        flex-direction: column;
-        gap: 10px;
-      }
       .cards-wrapper {
         grid-template-columns: 1fr;
-      }
-      .floating-cart {
-        bottom: 16px;
-        left: 16px;
-        padding: 12px 16px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- شريط التنقل -->
-  <header class="navbar">
-    <div class="nav-links">
+  <!-- اسم GLOWTHE في المنتصف بالأعلى وتحته الخيارات -->
+  <header class="top-header">
+    <a href="home.html" class="brand-center">
+      <img src="logo.png" alt="Glowthe" onerror="this.style.display='none'">
+      <span>GLOWTHE</span>
+    </a>
+
+    <nav class="nav-links">
       <a href="home.html" class="active">الرئيسية</a>
       <a href="about.html">من نحن</a>
       <a href="products.html">المنتجات</a>
       <a href="custom-product.html">بناء منتج مخصص</a>
+      <a href="cart.html">السلة (<span id="nav-cart-count">0</span>)</a>
       <a href="login.html">تسجيل الدخول</a>
-    </div>
-
-    <a href="home.html" class="nav-brand">
-      <span>GLOWTHE</span>
-      <img src="logo.png" alt="Glowthe" onerror="this.style.display='none'">
-    </a>
+    </nav>
   </header>
 
-  <!-- الكلام في الأعلى وبالمنتصف -->
+  <!-- العنوان التعريفي في المنتصف -->
   <section class="hero-header">
     <h1>GLOWTHE – GLOW &amp; HEALTH</h1>
     <p>اختاري تجربتك التفاعلية واكتشفي عالم الجمال المخصص لكِ</p>
@@ -344,12 +318,6 @@
       <button type="button" class="card-btn" onclick="spinDiscount()">لفي العجلة ←</button>
     </article>
   </main>
-
-  <!-- عربة التسوق الثابتة أسفل الصفحة على الجنب -->
-  <a href="cart.html" class="floating-cart" title="الذهاب إلى سلة المشتريات">
-    <span>🛒 السلة</span>
-    <span class="badge" id="nav-cart-count">0</span>
-  </a>
 
   <!-- نافذة منبثقة -->
   <div id="infoModal" class="info-modal" onclick="closeOnBackdrop(event)">
