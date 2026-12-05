@@ -171,7 +171,7 @@
     .video-section {
       width: 100%;
       max-width: 820px;
-      margin: 0 auto 38px;
+      margin: 0 auto 30px;
       padding: 0 20px;
     }
 
@@ -217,11 +217,32 @@
       color: #5c5456;
     }
 
+    /* عبارة تمهيدية فوق القطرات */
+    .cards-intro {
+      text-align: center;
+      max-width: 650px;
+      margin: 6px auto 14px;
+      padding: 0 20px;
+    }
+
+    .cards-intro h2 {
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      font-weight: 800;
+      color: #262223;
+      margin-bottom: 4px;
+    }
+
+    .cards-intro p {
+      font-size: 0.9rem;
+      color: #4f4749;
+      font-weight: 500;
+    }
+
     /* شبكة البطاقات الخمس المصغرة والمنزلة تحت */
     .cards-wrapper {
       width: 100%;
       max-width: 1240px;
-      margin: 12px auto 60px;
+      margin: 8px auto 60px;
       padding: 0 24px;
       display: grid;
       grid-template-columns: repeat(5, minmax(175px, 1fr));
@@ -253,190 +274,4 @@
 
     .card-icon {
       font-size: 1.7rem;
-      margin-bottom: 8px;
-      height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .feature-card h2 {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #262223;
-      margin-bottom: 6px;
-      line-height: 1.35;
-      max-width: 155px;
-    }
-
-    .feature-card p {
-      font-size: 0.75rem;
-      color: #4b4345;
-      line-height: 1.45;
-      margin-bottom: 14px;
-      max-width: 160px;
-      flex-grow: 1;
-    }
-
-    .card-btn {
-      display: inline-block;
-      width: 86%;
-      max-width: 145px;
-      padding: 7px 10px;
-      border-radius: 999px;
-      background-color: rgba(255, 255, 255, 0.72);
-      color: #3b3536;
-      font-size: 0.76rem;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid rgba(140, 59, 75, 0.2);
-      cursor: pointer;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    .card-btn:hover {
-      background-color: #8c3b4b;
-      color: #ffffff;
-      border-color: #8c3b4b;
-    }
-
-    @media (max-width: 1050px) {
-      .cards-wrapper {
-        grid-template-columns: repeat(2, minmax(200px, 1fr));
-      }
-    }
-
-    @media (max-width: 600px) {
-      .cards-wrapper {
-        grid-template-columns: 1fr;
-      }
-      .menu-toggle {
-        top: 16px;
-        right: 16px;
-        width: 42px;
-        height: 42px;
-      }
-      .nav-dropdown {
-        top: 66px;
-        right: 16px;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- زر الثلاث شرطات -->
-  <button type="button" class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" onclick="toggleMenu()">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
-
-  <!-- القائمة المنسدلة -->
-  <nav class="nav-dropdown" id="navDropdown">
-    <a href="home.html" class="active">الرئيسية</a>
-    <a href="about.html">من نحن</a>
-    <a href="products.html">المنتجات</a>
-    <a href="cart.html">
-      <span>السلة</span>
-      <span id="nav-cart-count">0</span>
-    </a>
-  </nav>
-
-  <!-- اسم GLOWTHE في المنتصف بالأعلى -->
-  <header class="top-header">
-    <a href="home.html" class="brand-center">
-      <img src="logo.png" alt="Glowthe" onerror="this.style.display='none'">
-      <span>GLOWTHE</span>
-    </a>
-  </header>
-
-  <!-- العنوان التعريفي في المنتصف -->
-  <section class="hero-header">
-    <h1>GLOWTHE – GLOW &amp; HEALTH</h1>
-    <p>اختاري تجربتك التفاعلية واكتشفي عالم الجمال المخصص لكِ</p>
-  </section>
-
-  <!-- مساحة الفيديو -->
-  <section class="video-section" aria-label="مساحة الفيديو">
-    <div class="video-box">
-      <!-- إذا رفعتِ الفيديو مثلاً باسم video.mp4 فاحذفي التعليق من السطر التالي واحذفي نص المعاينة -->
-      <!-- <video src="video.mp4" controls autoplay muted loop playsinline></video> -->
-
-      <div class="video-placeholder-icon">🎬</div>
-      <div class="video-placeholder-title">مساحة مخصصة للفيديو</div>
-      <div class="video-placeholder-sub">سيتم إضافة الفيديو هنا قريبًا</div>
-    </div>
-  </section>
-
-  <!-- البطاقات الخمس -->
-  <main class="cards-wrapper">
-    <!-- 1. الذكاء الاصطناعي -->
-    <article class="feature-card">
-      <div class="card-icon">✨</div>
-      <h2>روتين العناية بالذكاء الاصطناعي</h2>
-      <p>حددي نوع بشرتك واحصلي على خطوات مثالية فورية</p>
-      <a href="ai-routine.html" class="card-btn">ابدئي الآن ←</a>
-    </article>
-
-    <!-- 2. بناء منتج مخصص -->
-    <article class="feature-card">
-      <div class="card-icon">💄</div>
-      <h2>بناء منتج مخصص</h2>
-      <p>اختاري الدرجة والمكونات وصممي منتجك الخاص</p>
-      <a href="custom-product.html" class="card-btn">صممي منتجك ←</a>
-    </article>
-
-    <!-- 3. صندوق المفاجآت -->
-    <article class="feature-card">
-      <div class="card-icon">🎁</div>
-      <h2>صندوق المفاجآت</h2>
-      <p>اختاري صندوقك واكتشفي منتجات مختارة بعناية</p>
-      <a href="mystery-box.html" class="card-btn">اكتشفي الصندوق ←</a>
-    </article>
-
-    <!-- 4. إعادة التدوير -->
-    <article class="feature-card">
-      <div class="card-icon">♻️</div>
-      <h2>أعيدي تدوير منتجاتك</h2>
-      <p>ساهمي في الاستدامة واستبدلي عبواتك الفارغة</p>
-      <a href="recycle.html" class="card-btn">اعرضي الخطوات ←</a>
-    </article>
-
-    <!-- 5. عجلة التخفيضات -->
-    <article class="feature-card">
-      <div class="card-icon">⚙️</div>
-      <h2>عجلة تخفيضات أوقات معينة</h2>
-      <p>جرّبي حظك واحصلي على كود خصم في أوقات العروض</p>
-      <a href="discount-wheel.html" class="card-btn">لفي العجلة ←</a>
-    </article>
-  </main>
-
-  <script>
-    function toggleMenu() {
-      const toggle = document.getElementById('menuToggle');
-      const dropdown = document.getElementById('navDropdown');
-      toggle.classList.toggle('open');
-      dropdown.classList.toggle('open');
-    }
-
-    // إغلاق القائمة عند الضغط خارجها
-    document.addEventListener('click', function (event) {
-      const toggle = document.getElementById('menuToggle');
-      const dropdown = document.getElementById('navDropdown');
-      if (!toggle.contains(event.target) && !dropdown.contains(event.target)) {
-        toggle.classList.remove('open');
-        dropdown.classList.remove('open');
-      }
-    });
-
-    function updateCartCount() {
-      const cart = JSON.parse(localStorage.getItem('glowtheCart')) || [];
-      const totalQty = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
-      document.getElementById('nav-cart-count').textContent = totalQty;
-    }
-
-    updateCartCount();
-  </script>
-</body>
-</html>
+      margin-bottom: 8px
