@@ -1,51 +1,284 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Glowthe | Home</title>
+  <title>GLOWTHE – GLOW & HEALTH</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .hero { text-align: center; padding: 70px 20px; background: rgba(255, 245, 247, 0.9); }
-    .hero h1 { font-size: 2.5rem; margin-bottom: 12px; }
-    .hero p { font-size: 1.1rem; color: #555; margin-bottom: 25px; }
-    .btn { display: inline-block; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; margin: 5px; cursor: pointer; border: none; }
-    .btn-primary { background-color: #d48c9e; color: #fff; }
-    .btn-outline { border: 2px solid #d48c9e; color: #d48c9e; background: transparent; }
-    .featured { max-width: 1000px; margin: 50px auto; padding: 0 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-    .card { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.06); text-align: center; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f8efef 0%, #f3e6e8 50%, #f7f0ee 100%);
+      color: #2b2627;
+      min-height: 100vh;
+    }
+
+    /* شريط التنقل العلوي */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 48px;
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #4a4344;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #8f3d4e;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #2b2627;
+      font-weight: 700;
+    }
+
+    .nav-brand img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* العنوان الرئيسي والوصف */
+    .hero-header {
+      text-align: center;
+      padding: 46px 20px 34px;
+    }
+
+    .hero-header h1 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #262223;
+      margin-bottom: 10px;
+    }
+
+    .hero-header p {
+      font-size: 1rem;
+      color: #635b5d;
+    }
+
+    /* شبكة البطاقات الخمس */
+    .cards-wrapper {
+      max-width: 1360px;
+      margin: 0 auto 50px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(210px, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(185, 165, 168, 0.35);
+      border-radius: 16px;
+      padding: 28px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(90, 65, 70, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(90, 65, 70, 0.1);
+      border-color: #c89aa3;
+    }
+
+    .card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feature-card h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #262223;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .feature-card p {
+      font-size: 0.85rem;
+      color: #6a6264;
+      line-height: 1.6;
+      margin-bottom: 22px;
+      flex-grow: 1;
+    }
+
+    .card-btn {
+      display: inline-block;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background-color: #e7dfe1;
+      color: #3b3536;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .card-btn:hover {
+      background-color: #8c3b4b;
+      color: #ffffff;
+    }
+
+    /* نافذة معلومات بسيطة للبطاقات الإضافية */
+    .info-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .info-modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      max-width: 440px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal-box h3 {
+      margin-bottom: 10px;
+      color: #262223;
+    }
+
+    .modal-box p {
+      color: #5c5456;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .modal-close {
+      background: #8c3b4b;
+      color: #fff;
+      border: none;
+      padding: 8px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1100px) {
+      .cards-wrapper {
+        grid-template-columns: repeat(2, minmax(220px, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 14px 20px;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .cards-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <nav style="display:flex; justify-content:space-between; align-items:center; padding:15px 40px;">
-      <a href="home.html"><img src="logo.png" alt="Glowthe Logo" height="50"></a>
-      <div>
-        <a href="home.html" style="margin:0 10px; font-weight:bold;">Home</a>
-        <a href="products.html" style="margin:0 10px;">Products</a>
-        <a href="custom-product.html" style="margin:0 10px;">Build Your Own</a>
-        <a href="about.html" style="margin:0 10px;">About</a>
-        <a href="cart.html" style="margin:0 10px;">Cart (<span id="nav-cart-count">0</span>)</a>
-        <a href="login.html" style="margin:0 10px;">Login</a>
-      </div>
-    </nav>
+  <!-- شريط التنقل -->
+  <header class="navbar">
+    <div class="nav-links">
+      <a href="home.html" class="active">الرئيسية</a>
+      <a href="about.html">من نحن</a>
+      <a href="products.html">المنتجات</a>
+      <a href="custom-product.html">بناء منتج مخصص</a>
+      <a href="cart.html">السلة (<span id="nav-cart-count">0</span>)</a>
+    </div>
+
+    <a href="home.html" class="nav-brand">
+      <span>GLOWTHE</span>
+      <img src="logo.png" alt="Glowthe" onerror="this.style.display='none'">
+    </a>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <h1>Discover Your Natural Glow</h1>
-    <p>Explore our curated skincare collection or customize your very own formula.</p>
-    <a href="custom-product.html" class="btn btn-primary">Build Your Own Product</a>
-    <a href="products.html" class="btn btn-outline">Shop All Products</a>
+  <!-- العنوان الرئيسي -->
+  <section class="hero-header">
+    <h1>GLOWTHE – GLOW &amp; HEALTH</h1>
+    <p>اختاري تجربتك التفاعلية واكتشفي عالم الجمال المخصص لكِ</p>
   </section>
 
-  <!-- Featured Products -->
-  <section class="featured">
-    <h2 style="text-align:center; margin-bottom:30px;">Best Sellers</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Rose Glow Serum</h3>
-        <p>
+  <!-- البطاقات الخمس -->
+  <main class="cards-wrapper">
+    <!-- 1. الذكاء الاصطناعي -->
+    <article class="feature-card">
+      <div class="card-icon">✨</div>
+      <h2>روتين العناية بالذكاء الاصطناعي</h2>
+      <p>حددي نوع بشرتك واحصلي على خطوات مثالية فورية</p>
+      <button type="button" class="card-btn" onclick="openInfoModal('روتين العناية بالذكاء الاصطناعي', 'قريبًا ستتمكنين من إدخال نوع بشرتك واحتياجاتها للحصول على روتين صباحي ومسائي مقترح فورًا.')">
+        ابدئي الآن ←
+      </button>
+    </article>
+
+    <!-- 2. بناء منتج مخصص -->
+    <article class="feature-card">
+      <div class="card-icon">💄</div>
+      <h2>بناء منتج مخصص</h2>
+      <p>اختاري الدرجة والمكونات وصممي منتجك الخاص</p>
+      <a href="custom-product.html" class="card-btn">صممي منتجك ←</a>
+    </article>
+
+    <!-- 3. صندوق المفاجآت -->
+    <article class="feature-card">
+      <div class="card-icon">🎁</div>
+      <h2>صندوق المفاجآت</h2>
+      <p>اختاري صندوقك واكتشفي منتجات مختارة بعناية</p>
+      <button type="button" class="card-btn" onclick="openInfoModal('صندوق المفاجآت', 'صناديق مختارة بعناية تجمع بين منتجات العناية والجمال بقيمة مميزة.')">
+        اكتشفي الصندوق ←
+      </button>
+    </article>
+
+    <!-- 4. إعادة التدوير -->
+    <article class="feature-card">
+      <div class
