@@ -1,1 +1,51 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glowthe | Home</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hero { text-align: center; padding: 70px 20px; background: rgba(255, 245, 247, 0.9); }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 12px; }
+    .hero p { font-size: 1.1rem; color: #555; margin-bottom: 25px; }
+    .btn { display: inline-block; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; margin: 5px; cursor: pointer; border: none; }
+    .btn-primary { background-color: #d48c9e; color: #fff; }
+    .btn-outline { border: 2px solid #d48c9e; color: #d48c9e; background: transparent; }
+    .featured { max-width: 1000px; margin: 50px auto; padding: 0 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .card { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.06); text-align: center; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav style="display:flex; justify-content:space-between; align-items:center; padding:15px 40px;">
+      <a href="home.html"><img src="logo.png" alt="Glowthe Logo" height="50"></a>
+      <div>
+        <a href="home.html" style="margin:0 10px; font-weight:bold;">Home</a>
+        <a href="products.html" style="margin:0 10px;">Products</a>
+        <a href="custom-product.html" style="margin:0 10px;">Build Your Own</a>
+        <a href="about.html" style="margin:0 10px;">About</a>
+        <a href="cart.html" style="margin:0 10px;">Cart (<span id="nav-cart-count">0</span>)</a>
+        <a href="login.html" style="margin:0 10px;">Login</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Discover Your Natural Glow</h1>
+    <p>Explore our curated skincare collection or customize your very own formula.</p>
+    <a href="custom-product.html" class="btn btn-primary">Build Your Own Product</a>
+    <a href="products.html" class="btn btn-outline">Shop All Products</a>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="featured">
+    <h2 style="text-align:center; margin-bottom:30px;">Best Sellers</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Rose Glow Serum</h3>
+        <p>
