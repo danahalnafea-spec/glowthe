@@ -1,1 +1,711 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLOWTHE – سلة المشتريات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+      background-image: url("خلفيه.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #2b2627;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* الهيدر العلوي */
+    .top-header {
+      width: 100%;
+      text-align: center;
+      padding: 22px 20px 16px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.25));
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(185, 165, 168, 0.25);
+      position: relative;
+      z-index: 50;
+    }
+
+    .brand-center {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .brand-center img {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* زر الثلاث شرطات */
+    .menu-toggle {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 1001;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(185, 165, 168, 0.45);
+      box-shadow: 0 6px 18px rgba(90, 65, 70, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .menu-toggle:hover {
+      transform: scale(1.04);
+      background-color: #ffffff;
+    }
+
+    .menu-toggle span {
+      width: 22px;
+      height: 2.5px;
+      background-color: #2b2627;
+      border-radius: 999px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .menu-toggle.open span:nth-child(1) {
+      transform: translateY(7.5px) rotate(45deg);
+    }
+
+    .menu-toggle.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.open span:nth-child(3) {
+      transform: translateY(-7.5px) rotate(-45deg);
+    }
+
+    /* القائمة المنسدلة */
+    .nav-dropdown {
+      display: none;
+      position: fixed;
+      top: 82px;
+      right: 24px;
+      z-index: 1000;
+      min-width: 210px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(185, 165, 168, 0.45);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 12px 28px rgba(70, 45, 50, 0.16);
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-dropdown.open {
+      display: flex;
+    }
+
+    .nav-dropdown a {
+      text-decoration: none;
+      color: #3f3839;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 10px 16px;
+      border-radius: 12px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-dropdown a:hover,
+    .nav-dropdown a.active {
+      background-color: #8c3b4b;
+      color: #ffffff;
+    }
+
+    /* عنوان الصفحة */
+    .page-title {
+      text-align: center;
+      margin: 26px auto 22px;
+      padding: 0 20px;
+    }
+
+    .page-title h1 {
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 800;
+      color: #262223;
+      margin-bottom: 4px;
+    }
+
+    .page-title p {
+      font-size: 0.95rem;
+      color: #4f4749;
+      font-weight: 600;
+    }
+
+    /* حاوية السلة */
+    .cart-layout {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto 65px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 10px 26px rgba(90, 65, 70, 0.09);
+    }
+
+    .items-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(185, 165, 168, 0.35);
+    }
+
+    .items-header h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #262223;
+    }
+
+    .clear-btn {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(140, 59, 75, 0.3);
+      color: #8c3b4b;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .clear-btn:hover {
+      background: #8c3b4b;
+      color: #ffffff;
+    }
+
+    .cart-item {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s ease;
+    }
+
+    .cart-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .cart-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .item-name {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #262223;
+      line-height: 1.5;
+    }
+
+    .item-unit-price {
+      font-size: 0.82rem;
+      color: #5c5456;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #9e2a4b;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .remove-btn:hover {
+      background: rgba(158, 42, 75, 0.12);
+    }
+
+    .item-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(185, 165, 168, 0.35);
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(185, 165, 168, 0.45);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: #e7dfe1;
+      color: #262223;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .qty-btn:hover {
+      background: #8c3b4b;
+      color: #ffffff;
+    }
+
+    .qty-value {
+      font-size: 0.92rem;
+      font-weight: 800;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .item-subtotal {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #8c3b4b;
+    }
+
+    /* السلة الفارغة */
+    .empty-cart {
+      text-align: center;
+      padding: 36px 16px;
+    }
+
+    .empty-icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .empty-cart h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #262223;
+      margin-bottom: 6px;
+    }
+
+    .empty-cart p {
+      font-size: 0.88rem;
+      color: #5c5456;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .empty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* ملخص الطلب */
+    .summary-panel {
+      position: sticky;
+      top: 24px;
+    }
+
+    .summary-panel h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #262223;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(185, 165, 168, 0.35);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #4b4345;
+      margin-bottom: 12px;
+    }
+
+    .free-shipping-note {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #8c3b4b;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 8px 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #262223;
+      padding-top: 14px;
+      margin-top: 6px;
+      margin-bottom: 20px;
+      border-top: 1.5px solid rgba(185, 165, 168, 0.45);
+    }
+
+    .primary-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: none;
+      background-color: #8c3b4b;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(140, 59, 75, 0.28);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .primary-btn:hover:not(:disabled) {
+      background-color: #732d3b;
+      transform: translateY(-2px);
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .secondary-link {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      margin-top: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(185, 165, 168, 0.45);
+      color: #2b2627;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .secondary-link:hover {
+      background: #ffffff;
+      border-color: #8c3b4b;
+      color: #8c3b4b;
+    }
+
+    @media (max-width: 850px) {
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+      .summary-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .menu-toggle {
+        top: 16px;
+        right: 16px;
+        width: 42px;
+        height: 42px;
+      }
+      .nav-dropdown {
+        top: 66px;
+        right: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- زر الثلاث شرطات -->
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- القائمة المنسدلة -->
+  <nav class="nav-dropdown" id="navDropdown">
+    <a href="home.html">الرئيسية</a>
+    <a href="about.html">من نحن</a>
+    <a href="products.html">المنتجات</a>
+    <a href="cart.html" class="active">
+      <span>السلة</span>
+      <span id="nav-cart-count">0</span>
+    </a>
+  </nav>
+
+  <!-- الهيدر -->
+  <header class="top-header">
+    <a href="home.html" class="brand-center">
+      <img src="logo.png" alt="Glowthe" onerror="this.style.display='none'">
+    </a>
+  </header>
+
+  <!-- العنوان -->
+  <section class="page-title">
+    <h1>سلة المشتريات</h1>
+    <p>راجعي منتجاتكِ المخصصة والجاهزة وعدّلي الكميات قبل إتمام الطلب</p>
+  </section>
+
+  <!-- محتوى السلة -->
+  <main class="cart-layout">
+    <!-- قائمة المنتجات -->
+    <section class="glass-panel">
+      <div class="items-header">
+        <h2>المنتجات المختارة (<span id="items-count-label">0</span>)</h2>
+        <button type="button" class="clear-btn" id="clearCartBtn" onclick="clearCart()">تفريغ السلة</button>
+      </div>
+      <div id="cartItemsContainer"></div>
+    </section>
+
+    <!-- ملخص الطلب -->
+    <aside class="glass-panel summary-panel">
+      <h2>ملخص الطلب</h2>
+
+      <div class="summary-row">
+        <span>المجموع الفرعي</span>
+        <span><span id="subtotalAmount">0</span> ر.س</span>
+      </div>
+
+      <div class="summary-row">
+        <span>التوصيل</span>
+        <span id="shippingAmount">0 ر.س</span>
+      </div>
+
+      <div class="free-shipping-note" id="shippingNote">
+        شحن مجاني للطلبات بقيمة 150 ر.س فأكثر
+      </div>
+
+      <div class="summary-total">
+        <span>الإجمالي النهائي</span>
+        <span><span id="totalAmount">0</span> ر.س</span>
+      </div>
+
+      <button type="button" class="primary-btn" id="checkoutBtn" onclick="goToCheckout()">
+        إتمام الطلب ←
+      </button>
+
+      <a href="custom-product.html" class="secondary-link">تصميم منتج مخصص جديد 💄</a>
+      <a href="home.html" class="secondary-link">العودة للرئيسية</a>
+    </aside>
+  </main>
+
+  <script>
+    const FREE_SHIPPING_THRESHOLD = 150;
+    const STANDARD_SHIPPING = 20;
+
+    function toggleMenu() {
+      const toggle = document.getElementById('menuToggle');
+      const dropdown = document.getElementById('navDropdown');
+      toggle.classList.toggle('open');
+      dropdown.classList.toggle('open');
+    }
+
+    document.addEventListener('click', function (event) {
+      const toggle = document.getElementById('menuToggle');
+      const dropdown = document.getElementById('navDropdown');
+      if (!toggle.contains(event.target) && !dropdown.contains(event.target)) {
+        toggle.classList.remove('open');
+        dropdown.classList.remove('open');
+      }
+    });
+
+    function getCart() {
+      return JSON.parse(localStorage.getItem('glowtheCart')) || [];
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem('glowtheCart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function changeQty(index, delta) {
+      const cart = getCart();
+      if (!cart[index]) return;
+      const newQty = (cart[index].qty || 1) + delta;
+      if (newQty <= 0) {
+        cart.splice(index, 1);
+      } else {
+        cart[index].qty = newQty;
+      }
+      saveCart(cart);
+    }
+
+    function removeItem(index) {
+      const cart = getCart();
+      cart.splice(index, 1);
+      saveCart(cart);
+    }
+
+    function clearCart() {
+      localStorage.removeItem('glowtheCart');
+      renderCart();
+    }
+
+    function goToCheckout() {
+      const cart = getCart();
+      if (cart.length === 0) return;
+      window.location.href = 'checkout.html';
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderCart() {
+      const cart = getCart();
+      const container = document.getElementById('cartItemsContainer');
+      const clearBtn = document.getElementById('clearCartBtn');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      const totalQty = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+      document.getElementById('nav-cart-count').textContent = totalQty;
+      document.getElementById('items-count-label').textContent = totalQty;
+
+      if (cart.length === 0) {
+        clearBtn.style.display = 'none';
+        checkoutBtn.disabled = true;
+
+        container.innerHTML = `
+          <div class="empty-cart">
+            <div class="empty-icon">🛍️</div>
+            <h3>سلتكِ فارغة حاليًا</h3>
+            <p>ابدئي بتصميم منتجكِ المخصص أو استكشفي منتجات GLOWTHE</p>
+            <div class="empty-actions">
+              <a href="custom-product.html" class="primary-btn" style="width:auto; padding:10px 22px;">صمّمي منتجكِ الآن ←</a>
+              <a href="products.html" class="secondary-link" style="width:auto; margin-top:0; padding:10px 20px;">تصفح المنتجات</a>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('subtotalAmount').textContent = '0';
+        document.getElementById('shippingAmount').textContent = '0 ر.س';
+        document.getElementById('totalAmount').textContent = '0';
+        document.getElementById('shippingNote').textContent = `شحن مجاني للطلبات بقيمة ${FREE_SHIPPING_THRESHOLD} ر.س فأكثر`;
+        return;
+      }
+
+      clearBtn.style.display = 'inline-block';
+      checkoutBtn.disabled = false;
+
+      let subtotal = 0;
+
+      container.innerHTML = cart.map((item, index) => {
+        const price = Number(item.price) || 0;
+        const qty = Number(item.qty) || 1;
+        const itemTotal = price * qty;
+        subtotal += itemTotal;
+
+        return `
+          <article class="cart-item">
+            <div class="item-top">
+              <div>
+                <div class="item-name">${escapeHtml(item.name || 'منتج GLOWTHE')}</div>
+                <div class="item-unit-price">سعر القطعة: ${price} ر.س</div>
+              </div>
+              <button type="button" class="remove-btn" onclick="removeItem(${index})">حذف ✕</button>
+            </div>
+            <div class="item-bottom">
+              <div class="qty-controls">
+                <button type="button" class="qty-btn" aria-label="إنقاص الكمية" onclick="changeQty(${index}, -1)">-</button>
+                <span class="qty-value">${qty}</span>
+                <button type="button" class="qty-btn" aria-label="زيادة الكمية" onclick="changeQty(${index}, 1)">+</button>
+              </div>
+              <div class="item-subtotal">${itemTotal} ر.س</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING;
+      const finalTotal = subtotal + shipping;
+
+      document.getElementById('subtotalAmount').textContent = subtotal;
+      document.getElementById('shippingAmount').textContent = shipping === 0 ? 'مجاني ✨' : `${shipping} ر.س`;
+      document.getElementById('totalAmount').textContent = finalTotal;
+
+      const noteEl = document.getElementById('shippingNote');
+      if (shipping === 0) {
+        noteEl.textContent = 'مبروك! حصلتِ على شحن مجاني 🎉';
+      } else {
+        const remaining = FREE_SHIPPING_THRESHOLD - subtotal;
+        noteEl.textContent = `أضيفي منتجات بقيمة ${remaining} ر.س للحصول على شحن مجاني`;
+      }
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>
 
