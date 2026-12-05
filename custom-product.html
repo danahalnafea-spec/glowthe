@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -241,11 +240,11 @@
       opacity: 0.85;
     }
 
-    /* دوائر الألوان */
+    /* خيارات الدرجات أو مكونات السيروم */
     .shade-options {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
     }
 
@@ -259,7 +258,7 @@
       border: 1.5px solid rgba(185, 165, 168, 0.45);
       cursor: pointer;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 700;
       color: #2b2627;
       transition: all 0.2s ease;
@@ -275,8 +274,9 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(0, 0, 0, 0.14);
       display: inline-block;
+      flex-shrink: 0;
     }
 
     /* القوائم المنسدلة وحقل الاسم */
@@ -312,7 +312,8 @@
 
     .bottle-stage {
       width: 100%;
-      padding: 26px 16px;
+      min-height: 245px;
+      padding: 24px 16px;
       margin: 12px 0 18px;
       border-radius: 20px;
       background: rgba(255, 255, 255, 0.55);
@@ -323,57 +324,229 @@
       justify-content: center;
     }
 
-    /* شكل العبوة التفاعلي */
-    .bottle-cap {
-      width: 44px;
-      height: 26px;
-      background: linear-gradient(135deg, #d8b4bc, #a66977);
-      border-radius: 8px 8px 2px 2px;
-      margin-bottom: 3px;
+    /* الحاوية المرنة للعلبة حسب النوع */
+    .packaging {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.35s ease;
     }
 
-    .bottle-body {
-      width: 105px;
-      height: 165px;
-      border-radius: 24px 24px 34px 34px;
-      background-color: #f3a6b8;
-      border: 2px solid rgba(255, 255, 255, 0.85);
+    .pack-top,
+    .pack-neck,
+    .pack-body,
+    .pack-base {
+      transition: all 0.35s ease;
+    }
+
+    .pack-body {
+      background-color: #f6b25e;
+      border: 2px solid rgba(255, 255, 255, 0.88);
       box-shadow: inset 0 -14px 24px rgba(0, 0, 0, 0.08), 0 10px 22px rgba(90, 65, 70, 0.14);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 10px;
-      transition: background-color 0.35s ease;
+      padding: 8px;
+      position: relative;
+      overflow: hidden;
     }
 
     .bottle-label {
-      background: rgba(255, 255, 255, 0.88);
-      border-radius: 12px;
-      padding: 10px 8px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 8px 6px;
       width: 100%;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      z-index: 2;
     }
 
     .bottle-brand {
-      font-size: 0.65rem;
+      font-size: 0.6rem;
       font-weight: 800;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       color: #8c3b4b;
     }
 
     .bottle-custom-name {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 800;
       color: #262223;
-      margin: 3px 0;
+      margin: 2px 0;
       word-break: break-word;
+      line-height: 1.25;
     }
 
     .bottle-sub {
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       color: #5c5456;
       font-weight: 600;
+    }
+
+    /* 1. شكل السيروم (زجاجة قطّارة) */
+    .packaging.shape-serum .pack-top {
+      width: 22px;
+      height: 26px;
+      background: linear-gradient(135deg, #f7e6ea, #d8b4bc);
+      border-radius: 12px 12px 3px 3px;
+    }
+    .packaging.shape-serum .pack-neck {
+      width: 42px;
+      height: 14px;
+      background: linear-gradient(135deg, #d8b4bc, #a66977);
+      border-radius: 4px;
+      margin-bottom: 2px;
+    }
+    .packaging.shape-serum .pack-body {
+      width: 96px;
+      height: 142px;
+      border-radius: 22px 22px 26px 26px;
+    }
+    .packaging.shape-serum .pack-base {
+      display: none;
+    }
+
+    /* 2. شكل مرطب الشفاه (إصبع أسطواني) */
+    .packaging.shape-balm .pack-top {
+      width: 58px;
+      height: 36px;
+      background: linear-gradient(135deg, #ffffff, #e8d8dc);
+      border-radius: 24px 24px 3px 3px;
+      border: 1px solid rgba(185, 165, 168, 0.4);
+      margin-bottom: 2px;
+    }
+    .packaging.shape-balm .pack-neck {
+      display: none;
+    }
+    .packaging.shape-balm .pack-body {
+      width: 60px;
+      height: 125px;
+      border-radius: 6px;
+      padding: 6px 4px;
+    }
+    .packaging.shape-balm .bottle-label {
+      padding: 6px 3px;
+      border-radius: 6px;
+    }
+    .packaging.shape-balm .bottle-custom-name {
+      font-size: 0.68rem;
+    }
+    .packaging.shape-balm .pack-base {
+      width: 60px;
+      height: 16px;
+      background: linear-gradient(135deg, #d8b4bc, #a66977);
+      border-radius: 2px 2px 8px 8px;
+      margin-top: 2px;
+    }
+
+    /* 3. شكل ليب قلوس (أنبوب طويل رفيع) */
+    .packaging.shape-gloss .pack-top {
+      width: 42px;
+      height: 46px;
+      background: linear-gradient(135deg, #d8b4bc, #a66977);
+      border-radius: 10px 10px 2px 2px;
+      margin-bottom: 2px;
+    }
+    .packaging.shape-gloss .pack-neck {
+      display: none;
+    }
+    .packaging.shape-gloss .pack-body {
+      width: 52px;
+      height: 145px;
+      border-radius: 8px 8px 18px 18px;
+      padding: 6px 4px;
+    }
+    .packaging.shape-gloss .bottle-label {
+      padding: 6px 3px;
+      border-radius: 8px;
+    }
+    .packaging.shape-gloss .bottle-custom-name {
+      font-size: 0.66rem;
+    }
+    .packaging.shape-gloss .pack-base {
+      display: none;
+    }
+
+    /* 4. شكل تنت (قارورة تنت أنيقة بغطاء طويل) */
+    .packaging.shape-tint .pack-top {
+      width: 34px;
+      height: 44px;
+      background: linear-gradient(135deg, #8c3b4b, #5c222e);
+      border-radius: 8px 8px 2px 2px;
+      margin-bottom: 2px;
+    }
+    .packaging.shape-tint .pack-neck {
+      display: none;
+    }
+    .packaging.shape-tint .pack-body {
+      width: 74px;
+      height: 118px;
+      border-radius: 16px 16px 24px 24px;
+      padding: 7px 5px;
+    }
+    .packaging.shape-tint .bottle-custom-name {
+      font-size: 0.72rem;
+    }
+    .packaging.shape-tint .pack-base {
+      display: none;
+    }
+
+    /* 5. شكل بلشر (علبة دائرية مضغوطة) */
+    .packaging.shape-blush .pack-top {
+      width: 112px;
+      height: 18px;
+      background: linear-gradient(135deg, #f7e6ea, #d8b4bc);
+      border-radius: 20px 20px 4px 4px;
+      border: 1px solid rgba(185, 165, 168, 0.45);
+      margin-bottom: 4px;
+    }
+    .packaging.shape-blush .pack-neck {
+      display: none;
+    }
+    .packaging.shape-blush .pack-body {
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      border: 6px solid #f5eaed;
+      padding: 14px;
+    }
+    .packaging.shape-blush .bottle-label {
+      border-radius: 50%;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    .packaging.shape-blush .pack-base {
+      display: none;
+    }
+
+    /* 6. شكل بودي ميست (زجاجة بخاخ طويلة) */
+    .packaging.shape-mist .pack-top {
+      width: 28px;
+      height: 24px;
+      background: linear-gradient(135deg, #f7e6ea, #d8b4bc);
+      border-radius: 6px 6px 2px 2px;
+    }
+    .packaging.shape-mist .pack-neck {
+      width: 38px;
+      height: 12px;
+      background: linear-gradient(135deg, #d8b4bc, #a66977);
+      border-radius: 3px;
+      margin-bottom: 2px;
+    }
+    .packaging.shape-mist .pack-body {
+      width: 82px;
+      height: 162px;
+      border-radius: 20px 20px 16px 16px;
+      padding: 8px 6px;
+    }
+    .packaging.shape-mist .pack-base {
+      display: none;
     }
 
     .summary-details {
@@ -481,7 +654,7 @@
   <!-- العنوان -->
   <section class="page-title">
     <h1>صمّمي منتجكِ الخاص</h1>
-    <p>اختاري نوع المنتج، الدرجة، والمكون المفضل لديكِ واكتبي اسمكِ على العبوة</p>
+    <p>اختاري نوع المنتج، الدرجة أو المكون، والحجم واكتبي اسمكِ على العبوة</p>
   </section>
 
   <!-- منطقة التخصيص والمعاينة -->
@@ -492,75 +665,54 @@
       <div class="step-group">
         <span class="step-label">1. اختاري نوع المنتج:</span>
         <div class="product-options" id="productOptions">
-          <div class="option-chip selected" data-name="سيروم" data-price="65" onclick="selectProduct(this)">
+          <div class="option-chip selected" data-name="سيروم" data-shape="shape-serum" data-price="65" onclick="selectProduct(this)">
             <span class="emoji">💧</span>
             <span class="title">سيروم</span>
             <span class="price">65 ر.س</span>
           </div>
-          <div class="option-chip" data-name="مرطب شفاه" data-price="35" onclick="selectProduct(this)">
+          <div class="option-chip" data-name="مرطب شفاه" data-shape="shape-balm" data-price="35" onclick="selectProduct(this)">
             <span class="emoji">🫧</span>
             <span class="title">مرطب شفاه</span>
             <span class="price">35 ر.س</span>
           </div>
-          <div class="option-chip" data-name="ليب قلوس" data-price="45" onclick="selectProduct(this)">
+          <div class="option-chip" data-name="ليب قلوس" data-shape="shape-gloss" data-price="45" onclick="selectProduct(this)">
             <span class="emoji">✨</span>
             <span class="title">ليب قلوس</span>
             <span class="price">45 ر.س</span>
           </div>
-          <div class="option-chip" data-name="تنت" data-price="48" onclick="selectProduct(this)">
+          <div class="option-chip" data-name="تنت" data-shape="shape-tint" data-price="48" onclick="selectProduct(this)">
             <span class="emoji">🍒</span>
             <span class="title">تنت</span>
             <span class="price">48 ر.س</span>
           </div>
-          <div class="option-chip" data-name="بلشر" data-price="55" onclick="selectProduct(this)">
+          <div class="option-chip" data-name="بلشر" data-shape="shape-blush" data-price="55" onclick="selectProduct(this)">
             <span class="emoji">🌸</span>
             <span class="title">بلشر</span>
             <span class="price">55 ر.س</span>
           </div>
-          <div class="option-chip" data-name="بودي ميست" data-price="52" onclick="selectProduct(this)">
-            <span class="emoji">mist</span>
+          <div class="option-chip" data-name="بودي ميست" data-shape="shape-mist" data-price="52" onclick="selectProduct(this)">
+            <span class="emoji">mist 🫧</span>
             <span class="title">بودي ميست</span>
             <span class="price">52 ر.س</span>
           </div>
         </div>
       </div>
 
-      <!-- 2. الدرجة اللونية -->
+      <!-- 2. الدرجة اللونية (للمنتجات الملونة) أو مكون السيروم -->
       <div class="step-group">
-        <span class="step-label">2. اختاري الدرجة:</span>
-        <div class="shade-options" id="shadeOptions">
-          <button type="button" class="shade-btn selected" data-shade="وردي ناعم" data-color="#f3a6b8" onclick="selectShade(this)">
-            <span class="shade-dot" style="background:#f3a6b8;"></span>
-            <span>وردي ناعم</span>
-          </button>
-          <button type="button" class="shade-btn" data-shade="خوخي دافئ" data-color="#f4a28c" onclick="selectShade(this)">
-            <span class="shade-dot" style="background:#f4a28c;"></span>
-            <span>خوخي دافئ</span>
-          </button>
-          <button type="button" class="shade-btn" data-shade="توتي مخملي" data-color="#b84a62" onclick="selectShade(this)">
-            <span class="shade-dot" style="background:#b84a62;"></span>
-            <span>توتي مخملي</span>
-          </button>
-          <button type="button" class="shade-btn" data-shade="كرزي مشرق" data-color="#d63a49" onclick="selectShade(this)">
-            <span class="shade-dot" style="background:#d63a49;"></span>
-            <span>كرزي مشرق</span>
-          </button>
-          <button type="button" class="shade-btn" data-shade="شفاف طبيعي" data-color="#f8e8ec" onclick="selectShade(this)">
-            <span class="shade-dot" style="background:#f8e8ec;"></span>
-            <span>شفاف طبيعي</span>
-          </button>
-        </div>
+        <span class="step-label" id="secondStepLabel">2. اختاري مكون السيروم الأساسي:</span>
+        <div class="shade-options" id="shadeOptions"></div>
       </div>
 
-      <!-- 3. المكون / الرائحة -->
+      <!-- 3. إضافة إضافية / نكهة -->
       <div class="step-group">
-        <label class="step-label" for="ingredientSelect">3. اختاري المكون الفعال أو النكهة:</label>
+        <label class="step-label" for="ingredientSelect">3. اختاري إضافة عطرية أو خلاصة مهدئة:</label>
         <select id="ingredientSelect" class="custom-select" onchange="updatePreview()">
-          <option value="فيتامين سي لإشراقة فورية" data-price="10">فيتامين سي لإشراقة فورية (+10 ر.س)</option>
-          <option value="حمض الهيالورونيك للترطيب" data-price="10">حمض الهيالورونيك للترطيب (+10 ر.س)</option>
-          <option value="خلاصة الورد والعسل" data-price="5">خلاصة الورد والعسل (+5 ر.س)</option>
-          <option value="زبدة الشيا والفانيليا" data-price="5">زبدة الشيا والفانيليا (+5 ر.س)</option>
+          <option value="خلاصة الورد الدمشقي" data-price="5">خلاصة الورد الدمشقي (+5 ر.س)</option>
+          <option value="عسل المانوكا المرطب" data-price="10">عسل المانوكا المرطب (+10 ر.س)</option>
+          <option value="فانيليا دافئة" data-price="5">فانيليا دافئة (+5 ر.س)</option>
           <option value="توت بري منعش" data-price="5">توت بري منعش (+5 ر.س)</option>
+          <option value="بدون إضافة إضافية" data-price="0">بدون إضافة إضافية (+0 ر.س)</option>
         </select>
       </div>
 
@@ -585,20 +737,24 @@
       <h2 style="font-size: 1.15rem; font-weight: 800;">معاينة منتجكِ</h2>
 
       <div class="bottle-stage">
-        <div class="bottle-cap"></div>
-        <div class="bottle-body" id="bottleBody">
-          <div class="bottle-label">
-            <div class="bottle-brand">GLOWTHE</div>
-            <div class="bottle-custom-name" id="previewLabel">سيروم مخصص</div>
-            <div class="bottle-sub" id="previewShade">وردي ناعم</div>
+        <div class="packaging shape-serum" id="packagingBox">
+          <div class="pack-top"></div>
+          <div class="pack-neck"></div>
+          <div class="pack-body" id="bottleBody">
+            <div class="bottle-label">
+              <div class="bottle-brand">GLOWTHE</div>
+              <div class="bottle-custom-name" id="previewLabel">سيروم مخصص</div>
+              <div class="bottle-sub" id="previewShade">فيتامين سي</div>
+            </div>
           </div>
+          <div class="pack-base"></div>
         </div>
       </div>
 
       <div class="summary-details" id="summaryDetails"></div>
 
       <div class="total-box">
-        الإجمالي: <span id="totalPrice">75</span> ر.س
+        الإجمالي: <span id="totalPrice">70</span> ر.س
       </div>
 
       <button type="button" class="add-cart-btn" onclick="addToCart()">أضيفي المنتج إلى السلة 🛒</button>
@@ -607,8 +763,25 @@
   </main>
 
   <script>
-    let selectedProduct = { name: 'سيروم', price: 65 };
-    let selectedShade = { name: 'وردي ناعم', color: '#f3a6b8' };
+    const serumIngredients = [
+      { name: 'فيتامين سي', color: '#f6b25e' },
+      { name: 'هيالورونيك أسيد', color: '#7cc6fe' },
+      { name: 'نياسيناميد', color: '#f4c2c2' },
+      { name: 'سنتيلا مهدئة', color: '#8fd3b6' },
+      { name: 'ريتينول لطيف', color: '#e8b86d' }
+    ];
+
+    const colorShades = [
+      { name: 'وردي باستيل', color: '#f7a8c4' },
+      { name: 'خوخي دافئ', color: '#f4976c' },
+      { name: 'توتي عنابي', color: '#9e2a4b' },
+      { name: 'كرزي غني', color: '#d92638' },
+      { name: 'موف وردي', color: '#b57edc' },
+      { name: 'لؤلؤي شفاف', color: '#fff0f5' }
+    ];
+
+    let selectedProduct = { name: 'سيروم', shape: 'shape-serum', price: 65 };
+    let selectedVariant = { ...serumIngredients[0] };
 
     function toggleMenu() {
       const toggle = document.getElementById('menuToggle');
@@ -626,21 +799,51 @@
       }
     });
 
+    function renderVariantOptions() {
+      const isSerum = selectedProduct.name === 'سيروم';
+      const labelEl = document.getElementById('secondStepLabel');
+      const containerEl = document.getElementById('shadeOptions');
+      const list = isSerum ? serumIngredients : colorShades;
+
+      labelEl.textContent = isSerum
+        ? '2. اختاري مكون السيروم الفعال:'
+        : '2. اختاري الدرجة اللونية:';
+
+      selectedVariant = { ...list[0] };
+
+      containerEl.innerHTML = list.map((item, index) => `
+        <button type="button" class="shade-btn ${index === 0 ? 'selected' : ''}"
+          data-name="${item.name}" data-color="${item.color}" onclick="selectVariant(this)">
+          <span class="shade-dot" style="background:${item.color};"></span>
+          <span>${item.name}</span>
+        </button>
+      `).join('');
+    }
+
     function selectProduct(el) {
+      const prevName = selectedProduct.name;
       document.querySelectorAll('#productOptions .option-chip').forEach(btn => btn.classList.remove('selected'));
       el.classList.add('selected');
+
       selectedProduct = {
         name: el.dataset.name,
+        shape: el.dataset.shape,
         price: Number(el.dataset.price)
       };
+
+      // إعادة بناء الخيارات عند الانتقال بين السيروم والمنتجات الأخرى
+      if ((prevName === 'سيروم') !== (selectedProduct.name === 'سيروم')) {
+        renderVariantOptions();
+      }
+
       updatePreview();
     }
 
-    function selectShade(el) {
+    function selectVariant(el) {
       document.querySelectorAll('#shadeOptions .shade-btn').forEach(btn => btn.classList.remove('selected'));
       el.classList.add('selected');
-      selectedShade = {
-        name: el.dataset.shade,
+      selectedVariant = {
+        name: el.dataset.name,
         color: el.dataset.color
       };
       updatePreview();
@@ -658,22 +861,24 @@
       const sizePrice = Number(sizeSelect.options[sizeSelect.selectedIndex].dataset.price);
 
       const total = selectedProduct.price + ingPrice + sizePrice;
+      const isSerum = selectedProduct.name === 'سيروم';
 
-      // تحديث شكل العبوة
-      document.getElementById('bottleBody').style.backgroundColor = selectedShade.color;
+      const packagingBox = document.getElementById('packagingBox');
+      packagingBox.className = `packaging ${selectedProduct.shape}`;
+
+      document.getElementById('bottleBody').style.backgroundColor = selectedVariant.color;
       document.getElementById('previewLabel').textContent = customName || `${selectedProduct.name} مخصص`;
-      document.getElementById('previewShade').textContent = selectedShade.name;
+      document.getElementById('previewShade').textContent = selectedVariant.name;
 
-      // تحديث الملخص والسعر
       document.getElementById('summaryDetails').innerHTML = `
         <div><strong>المنتج:</strong> ${selectedProduct.name}</div>
-        <div><strong>الدرجة:</strong> ${selectedShade.name}</div>
-        <div><strong>المكون:</strong> ${ingText}</div>
+        <div><strong>${isSerum ? 'المكون الأساسي' : 'الدرجة'}:</strong> ${selectedVariant.name}</div>
+        <div><strong>الإضافة:</strong> ${ingText}</div>
         <div><strong>الحجم:</strong> ${sizeText}</div>
       `;
       document.getElementById('totalPrice').textContent = total;
 
-      return { total, ingText, sizeText, customName };
+      return { total, ingText, sizeText, customName, isSerum };
     }
 
     function updateCartCount() {
@@ -685,7 +890,7 @@
     function addToCart() {
       const { total, ingText, sizeText, customName } = updatePreview();
       const labelPart = customName ? ` - باسم: "${customName}"` : '';
-      const fullName = `${selectedProduct.name} مخصص (${selectedShade.name}، ${ingText}، ${sizeText})${labelPart}`;
+      const fullName = `${selectedProduct.name} مخصص (${selectedVariant.name}، ${ingText}، ${sizeText})${labelPart}`;
 
       const cart = JSON.parse(localStorage.getItem('glowtheCart')) || [];
       cart.push({
@@ -703,6 +908,7 @@
       }, 3000);
     }
 
+    renderVariantOptions();
     updatePreview();
     updateCartCount();
   </script>
