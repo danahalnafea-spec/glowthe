@@ -240,7 +240,7 @@
       opacity: 0.85;
     }
 
-    /* خيارات الدرجات / المكونات / الروائح */
+    /* خيارات الدرجات / المكونات / الروائح / التونر وواقي الشمس */
     .variant-options {
       display: flex;
       flex-wrap: wrap;
@@ -277,6 +277,33 @@
       border: 1px solid rgba(0, 0, 0, 0.14);
       display: inline-block;
       flex-shrink: 0;
+    }
+
+    /* أزرار تركيبة واقي الشمس (فيزيائية / كيميائية) */
+    .formula-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .formula-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid rgba(185, 165, 168, 0.45);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #2b2627;
+      transition: all 0.2s ease;
+    }
+
+    .formula-btn.selected {
+      background: #8c3b4b;
+      color: #ffffff;
+      border-color: #8c3b4b;
+      box-shadow: 0 4px 12px rgba(140, 59, 75, 0.2);
     }
 
     /* القوائم المنسدلة وحقل الاسم */
@@ -549,49 +576,50 @@
       display: none;
     }
 
-    /* 7. عطر */
-    .packaging.shape-perfume .pack-top {
-      width: 32px;
-      height: 28px;
-      background: linear-gradient(135deg, #e8c37e, #b88b3d);
-      border-radius: 6px;
-      margin-bottom: 2px;
+    /* 7. تونر */
+    .packaging.shape-toner .pack-top {
+      width: 36px;
+      height: 24px;
+      background: linear-gradient(135deg, #ffffff, #dce6e1);
+      border-radius: 8px 8px 2px 2px;
+      border: 1px solid rgba(185, 165, 168, 0.45);
     }
-    .packaging.shape-perfume .pack-neck {
-      width: 22px;
+    .packaging.shape-toner .pack-neck {
+      width: 44px;
       height: 10px;
       background: linear-gradient(135deg, #d8b4bc, #a66977);
+      border-radius: 3px;
       margin-bottom: 2px;
     }
-    .packaging.shape-perfume .pack-body {
-      width: 112px;
-      height: 122px;
-      border-radius: 18px;
-      padding: 8px;
+    .packaging.shape-toner .pack-body {
+      width: 92px;
+      height: 156px;
+      border-radius: 16px 16px 22px 22px;
+      padding: 8px 6px;
     }
-    .packaging.shape-perfume .pack-base {
+    .packaging.shape-toner .pack-base {
       display: none;
     }
 
-    /* 8. مقشر */
-    .packaging.shape-scrub .pack-top {
-      width: 116px;
-      height: 22px;
-      background: linear-gradient(135deg, #ffffff, #e2cfd4);
-      border-radius: 12px 12px 4px 4px;
+    /* 8. واقي شمس */
+    .packaging.shape-sunscreen .pack-top {
+      width: 48px;
+      height: 24px;
+      background: linear-gradient(135deg, #ffffff, #e8d8dc);
+      border-radius: 6px 6px 2px 2px;
       border: 1px solid rgba(185, 165, 168, 0.45);
       margin-bottom: 2px;
     }
-    .packaging.shape-scrub .pack-neck {
+    .packaging.shape-sunscreen .pack-neck {
       display: none;
     }
-    .packaging.shape-scrub .pack-body {
-      width: 118px;
-      height: 102px;
-      border-radius: 8px 8px 22px 22px;
-      padding: 8px;
+    .packaging.shape-sunscreen .pack-body {
+      width: 84px;
+      height: 148px;
+      border-radius: 14px 14px 36px 36px;
+      padding: 8px 6px;
     }
-    .packaging.shape-scrub .pack-base {
+    .packaging.shape-sunscreen .pack-base {
       display: none;
     }
 
@@ -700,7 +728,7 @@
   <!-- العنوان -->
   <section class="page-title">
     <h1>صمّمي منتجكِ الخاص</h1>
-    <p>اختاري المنتج، المكون أو الرائحة أو الدرجة، والحجم واكتبي اسمكِ على العبوة</p>
+    <p>اختاري المنتج، المكون أو الدرجة أو الرائحة، والحجم واكتبي اسمكِ على العبوة</p>
   </section>
 
   <!-- منطقة التخصيص والمعاينة -->
@@ -741,23 +769,32 @@
             <span class="title">بودي ميست</span>
             <span class="price">52 ر.س</span>
           </div>
-          <div class="option-chip" data-name="عطر" data-mode="scent" data-shape="shape-perfume" data-price="95" onclick="selectProduct(this)">
-            <span class="emoji">🕯️</span>
-            <span class="title">عطر</span>
-            <span class="price">95 ر.س</span>
+          <div class="option-chip" data-name="تونر" data-mode="toner" data-shape="shape-toner" data-price="46" onclick="selectProduct(this)">
+            <span class="emoji">🌿</span>
+            <span class="title">تونر</span>
+            <span class="price">46 ر.س</span>
           </div>
-          <div class="option-chip" data-name="مقشر" data-mode="scent" data-shape="shape-scrub" data-price="42" onclick="selectProduct(this)">
-            <span class="emoji">🍯</span>
-            <span class="title">مقشر</span>
-            <span class="price">42 ر.س</span>
+          <div class="option-chip" data-name="واقي شمس" data-mode="sunscreen" data-shape="shape-sunscreen" data-price="58" onclick="selectProduct(this)">
+            <span class="emoji">☀️</span>
+            <span class="title">واقي شمس</span>
+            <span class="price">58 ر.س</span>
           </div>
         </div>
       </div>
 
-      <!-- 2. مكون / درجة / رائحة -->
+      <!-- 2. مكون / درجة / رائحة / تركيبة -->
       <div class="step-group">
         <span class="step-label" id="secondStepLabel">2. اختاري مكون السيروم الفعال:</span>
         <div class="variant-options" id="variantOptions"></div>
+      </div>
+
+      <!-- نوع تركيبة واقي الشمس (فيزيائية أو كيميائية) -->
+      <div class="step-group" id="sunscreenFormulaGroup" style="display: none;">
+        <span class="step-label">نوع تركيبة واقي الشمس:</span>
+        <div class="formula-options" id="formulaOptions">
+          <button type="button" class="formula-btn selected" data-formula="فيزيائية" onclick="selectFormula(this)">فيزيائية (معدنية)</button>
+          <button type="button" class="formula-btn" data-formula="كيميائية" onclick="selectFormula(this)">كيميائية</button>
+        </div>
       </div>
 
       <!-- 3. لمسة إضافية -->
@@ -852,11 +889,32 @@
           { name: 'توت وفواكه', color: '#e07a9f' },
           { name: 'كراميل وعنبر', color: '#ddb892' }
         ]
+      },
+      toner: {
+        label: '2. اختاري خلاصة التونر:',
+        summaryTitle: 'الخلاصة',
+        items: [
+          { name: 'ماء الورد المهدئ', color: '#f6cbd4' },
+          { name: 'شاي أخضر منقّي', color: '#a8d5ba' },
+          { name: 'خلاصة الأرز المرطبة', color: '#f3ece4' },
+          { name: 'خيار منعش', color: '#b7e4c7' }
+        ]
+      },
+      sunscreen: {
+        label: '2. اختاري قوام واقي الشمس:',
+        summaryTitle: 'القوام',
+        items: [
+          { name: 'شفاف خفيف', color: '#fff8eb' },
+          { name: 'لمسة غير لامعة', color: '#f4e6d8' },
+          { name: 'إشراقة ندية', color: '#fde2b8' },
+          { name: 'خوخي خفيف لتوحيد اللون', color: '#f9c5a2' }
+        ]
       }
     };
 
     let selectedProduct = { name: 'سيروم', mode: 'ingredient', shape: 'shape-serum', price: 65 };
     let selectedVariant = { ...optionsByMode.ingredient.items[0] };
+    let selectedFormula = 'فيزيائية';
 
     function toggleMenu() {
       const toggle = document.getElementById('menuToggle');
@@ -873,6 +931,18 @@
         dropdown.classList.remove('open');
       }
     });
+
+    function toggleFormulaSection() {
+      const groupEl = document.getElementById('sunscreenFormulaGroup');
+      groupEl.style.display = selectedProduct.mode === 'sunscreen' ? 'block' : 'none';
+    }
+
+    function selectFormula(el) {
+      document.querySelectorAll('#formulaOptions .formula-btn').forEach(btn => btn.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedFormula = el.dataset.formula;
+      updatePreview();
+    }
 
     function renderVariantOptions(resetVariant = true) {
       const group = optionsByMode[selectedProduct.mode];
@@ -907,6 +977,7 @@
         renderVariantOptions(true);
       }
 
+      toggleFormulaSection();
       updatePreview();
     }
 
@@ -933,21 +1004,25 @@
 
       const total = selectedProduct.price + extraPrice + sizePrice;
       const group = optionsByMode[selectedProduct.mode];
+      const isSunscreen = selectedProduct.mode === 'sunscreen';
 
       document.getElementById('packagingBox').className = `packaging ${selectedProduct.shape}`;
       document.getElementById('bottleBody').style.backgroundColor = selectedVariant.color;
       document.getElementById('previewLabel').textContent = customName || `${selectedProduct.name} مخصص`;
-      document.getElementById('previewVariant').textContent = selectedVariant.name;
+      document.getElementById('previewVariant').textContent = isSunscreen
+        ? `${selectedVariant.name} • ${selectedFormula}`
+        : selectedVariant.name;
 
       document.getElementById('summaryDetails').innerHTML = `
         <div><strong>المنتج:</strong> ${selectedProduct.name}</div>
         <div><strong>${group.summaryTitle}:</strong> ${selectedVariant.name}</div>
+        ${isSunscreen ? `<div><strong>نوع التركيبة:</strong> ${selectedFormula}</div>` : ''}
         <div><strong>اللمسة الإضافية:</strong> ${extraText}</div>
         <div><strong>الحجم:</strong> ${sizeText}</div>
       `;
       document.getElementById('totalPrice').textContent = total;
 
-      return { total, extraText, sizeText, customName, summaryTitle: group.summaryTitle };
+      return { total, extraText, sizeText, customName, summaryTitle: group.summaryTitle, isSunscreen };
     }
 
     function updateCartCount() {
@@ -957,9 +1032,10 @@
     }
 
     function addToCart() {
-      const { total, extraText, sizeText, customName } = updatePreview();
+      const { total, extraText, sizeText, customName, isSunscreen } = updatePreview();
       const labelPart = customName ? ` - باسم: "${customName}"` : '';
-      const fullName = `${selectedProduct.name} مخصص (${selectedVariant.name}، ${extraText}، ${sizeText})${labelPart}`;
+      const formulaPart = isSunscreen ? `، تركيبة ${selectedFormula}` : '';
+      const fullName = `${selectedProduct.name} مخصص (${selectedVariant.name}${formulaPart}، ${extraText}، ${sizeText})${labelPart}`;
 
       const cart = JSON.parse(localStorage.getItem('glowtheCart')) || [];
       cart.push({
@@ -978,6 +1054,7 @@
     }
 
     renderVariantOptions(true);
+    toggleFormulaSection();
     updatePreview();
     updateCartCount();
   </script>
