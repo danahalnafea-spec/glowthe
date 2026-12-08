@@ -1,1 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>من نحن - GLOWTHE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 
+<body class="about-page">
+
+  <!-- زر الملف الشخصي -->
+  <button type="button" class="profile-trigger-btn"
+    onclick="openProfileModal()" title="الملف الشخصي">
+
+    <span class="person-pink">👤</span>
+    <span id="topUserBadge">زائرة</span>
+
+  </button>
+
+  <!-- زر القائمة -->
+  <button type="button" class="menu-toggle"
+    id="menuToggle" aria-label="فتح القائمة"
+    onclick="toggleMenu()">
+
+    <span></span>
+    <span></span>
+    <span></span>
+
+  </button>
+
+  <!-- القائمة المنسدلة -->
+  <nav class="nav-dropdown" id="navDropdown">
+    <a href="home.html">الرئيسية</a>
+    <a href="about.html" class="active">من نحن</a>
+    <a href="products.html">المنتجات</a>
+    <a href="cart.html">
+      <span>السلة</span>
+      <span id="nav-cart-count">0</span>
+    </a>
+    <a href="contact.html">تواصل معنا</a>
+    <a href="login.html" id="authNavLink" onclick="logoutUser()">تسجيل الخروج</a>
+  </nav>
+
+  <!-- اللوقو -->
+  <header class="top-header">
+    <a href="home.html" class="brand-center">
+
+      <img src="logo.png" alt="Glowthe"
+        onerror="this.style.display='none'">
+
+    </a>
+  </header>
+
+  <!-- نافذة الملف الشخصي -->
+  <div class="profile-modal-overlay" id="profileModal"
+    onclick="closeProfileModalOnBg(event)">
+
+    <div class="profile-modal-card">
+
+      <button type="button" class="close-modal-btn"
+        onclick="closeProfileModal()">✕</button>
+
+      <h3>الملف الشخصي</h3>
+
+      <div id="accountDetailsBody"></div>
+
+      <a href="login.html" id="profileCardBtn"
+        class="profile-modal-action"
+        onclick="logoutUser()">تسجيل الخروج</a>
+
+    </div>
+  </div>
+
+  <!-- محتوى صفحة من نحن -->
+  <main class="about-container">
+
+    <h1 class="page-title">قصتنا في GLOWTHE</h1>
+
+    <p class="subtitle">
+      نجمع بين العناية والجمال لنمنحكِ تجربة مصممة لكِ وحدكِ
+    </p>
+
+    <section class="glass-card">
+
+      <span class="card-icon">✨</span>
+
+      <h2>من نحن؟</h2>
+
+      <p>
+        <strong>GLOWTHE (GLOW &amp; HEALTH)</strong>
+        منصة إلكترونية متخصصة في منتجات العناية والجمال
+        بأسلوب يجمع بين البساطة، الجودة، والتخصيص
+        لاحتياجاتكِ اليومية.
+      </p>
+
+    </section>
+
+    <section class="glass-card">
+
+      <span class="card-icon">♻️</span>
+
+      <h2>التزامنا بالاستدامة</h2>
+
+      <p>
+        ندعم إعادة تدوير العبوات وتخصيص المنتجات لتقليل الهدر
+        والحفاظ على البيئة، مع منحكِ خيارات تناسب ذوقكِ وبشرتكِ.
+      </p>
+
+    </section>
+
+    <section class="glass-card">
+
+      <span class="card-icon">📋</span>
+
+      <h2>دليل سريع للعناية</h2>
+
+      <p>
+        نظرة سريعة تساعدكِ على اختيار الخيار الأنسب لاحتياجكِ:
+      </p>
+
+      <div class="guide-table-wrap">
+
+        <table class="guide-table">
+
+          <thead>
+            <tr>
+              <th>الاحتياج</th>
+              <th>الخيار المناسب</th>
+              <th>الفائدة</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>بشرة جافة</td>
+              <td>سيروم مرطب</td>
+              <td>ترطيب ونعومة</td>
+            </tr>
+
+            <tr>
+              <td>إطلالة يومية</td>
+              <td>مرطب شفاه / تنت</td>
+              <td>لون خفيف ومريح</td>
+            </tr>
+
+            <tr>
+              <td>حماية نهارية</td>
+              <td>واقي شمس</td>
+              <td>حماية وإشراقة متوازنة</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+
+    function openProfileModal() {
+      document.getElementById('profileModal')
+        .classList.add('open');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal')
+        .classList.remove('open');
+    }
+
+    function closeProfileModalOnBg(event) {
+      if (event.target.id === 'profileModal') {
+        closeProfileModal();
+      }
+    }
+
+    function toggleProfilePass() {
+
+      const passSpan =
+        document.getElementById('profilePassValue');
+
+      const btn =
+        document.getElementById('toggleProfilePassBtn');
+
+      const currentUser =
+        JSON.parse(localStorage.getItem('glowtheCurrentUser'));
+
+      if (!passSpan || !btn || !currentUser) return;
+
+      if (passSpan.dataset.hidden === 'true') {
+
+        passSpan.textContent = currentUser.pass || '';
+        passSpan.dataset.hidden = 'false';
+        btn.textContent = 'إخفاء';
+
+      } else {
+
+        passSpan.textContent = '••••••••';
+        passSpan.dataset.hidden = 'true';
+        btn.textContent = 'إظهار';
+
+      }
+    }
+
+    function renderUserStatus() {
+
+      const topBadge =
+        document.getElementById('topUserBadge');
+
+      const authLink =
+        document.getElementById('authNavLink');
+
+      const detailsBody =
+        document.getElementById('accountDetailsBody');
+
+      const cardBtn =
+        document.getElementById('profileCardBtn');
+
+      const loggedIn =
+        localStorage.getItem('glowtheLoggedIn') === 'true';
+
+      const currentUser =
+        JSON.parse(localStorage.getItem('glowtheCurrentUser'));
+
+      if (loggedIn && currentUser && currentUser.name) {
+
+        if (topBadge)
+          topBadge.textContent = currentUser.name;
+
+        if (authLink)
+          authLink.textContent = "تسجيل الخروج";
+
+        if (cardBtn)
+          cardBtn.textContent = "تسجيل الخروج";
+
+        if (detailsBody) {
+
+          detailsBody.innerHTML =
+            "<div class='profile-info-row'><strong>الاسم:</strong> " +
+            currentUser.name + "</div>" +
+
+            "<div class='profile-info-row'><strong>البريد الإلكتروني:</strong> " +
+            (currentUser.email || "-") + "</div>" +
+
+            "<div class='profile-info-row'><strong>كلمة المرور:</strong> " +
+            "<span id='profilePassValue' data-hidden='true'>••••••••</span> " +
+
+            "<button type='button' id='toggleProfilePassBtn' " +
+            "onclick='toggleProfilePass()' " +
+            "style='margin-right: 8px; padding: 2px 10px; " +
+            "border-radius: 999px; border: 1px solid #8c3b4b; " +
+            "background: #fff9fa; color: #8c3b4b; " +
+            "font-family: inherit; font-size: 0.78rem; " +
+            "font-weight: 700; cursor: pointer;'>إظهار</button></div>";
+
+        }
+
+      } else {
+
+        if (topBadge)
+          topBadge.textContent = "زائرة";
+
+        if (authLink)
+          authLink.textContent = "تسجيل الدخول";
+
+        if (cardBtn)
+          cardBtn.textContent = "تسجيل الدخول";
+
+        if (detailsBody) {
+
+          detailsBody.innerHTML =
+            "<div class='profile-info-row'>" +
+            "أنتِ تتصفحين كزائرة (Guest). سجّلي دخولكِ لعرض بيانات حسابكِ." +
+            "</div>";
+
+        }
+      }
+    }
+
+    function logoutUser() {
+
+      localStorage.setItem('glowtheLoggedIn', 'false');
+      localStorage.removeItem('glowtheCurrentUser');
+
+    }
+
+    function toggleMenu() {
+
+      const toggle =
+        document.getElementById('menuToggle');
+
+      const dropdown =
+        document.getElementById('navDropdown');
+
+      if (toggle && dropdown) {
+
+        toggle.classList.toggle('open');
+        dropdown.classList.toggle('open');
+
+      }
+    }
+
+    document.addEventListener('click', function (event) {
+
+      const toggle =
+        document.getElementById('menuToggle');
+
+      const dropdown =
+        document.getElementById('navDropdown');
+
+      if (
+        toggle &&
+        dropdown &&
+        !toggle.contains(event.target) &&
+        !dropdown.contains(event.target)
+      ) {
+
+        toggle.classList.remove('open');
+        dropdown.classList.remove('open');
+
+      }
+    });
+
+    function updateCartCount() {
+
+      const cart =
+        JSON.parse(localStorage.getItem('glowtheCart')) || [];
+
+      const totalQty =
+        cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+
+      const countEl =
+        document.getElementById('nav-cart-count');
+
+      if (countEl)
+        countEl.textContent = totalQty;
+
+    }
+
+    renderUserStatus();
+    updateCartCount();
+
+  </script>
+
+</body>
+</html>
