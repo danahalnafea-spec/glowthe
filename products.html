@@ -1,1 +1,602 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLOWTHE | سكين كير وميك أب</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page">
 
+  <div id="homeContainer">
+    <!-- زر الملف الشخصي في الزاوية اليسرى -->
+    <button type="button" class="profile-trigger-btn" onclick="openProfileModal()" title="الملف الشخصي">
+      <span class="person-pink">👤</span>
+      <span id="topUserBadge">زائرة</span>
+    </button>
+
+    <!-- زر الثلاث شرطات في الزاوية اليمنى -->
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- القائمة المنسدلة -->
+    <nav class="nav-dropdown" id="navDropdown">
+      <a href="home.html">الرئيسية</a>
+      <a href="about.html">من نحن</a>
+      <a href="products.html" class="active">المنتجات</a>
+      <a href="cart.html">
+        <span>السلة</span>
+        <span id="nav-cart-count">0</span>
+      </a>
+      <a href="contact.html">تواصل معنا</a>
+      <a href="login.html" id="authNavLink" onclick="logoutUser()">تسجيل الخروج</a>
+    </nav>
+
+    <!-- الهيدر العلوي -->
+    <header class="top-header">
+      <a href="home.html" class="brand-center">
+        <img src="logo.png" alt="Glowthe" onerror="this.style.display='none'">
+      </a>
+    </header>
+
+    <main class="grid" id="productGrid"></main>
+  </div>
+
+  <!-- نافذة الملف الشخصي -->
+  <div class="profile-modal-overlay" id="profileModal" onclick="closeProfileModalOnBg(event)">
+    <div class="profile-modal-card">
+      <button type="button" class="close-modal-btn" onclick="closeProfileModal()">✕</button>
+      <h3>الملف الشخصي</h3>
+      <div id="accountDetailsBody"></div>
+      <a href="login.html" id="profileCardBtn" class="profile-modal-action" onclick="logoutUser()">تسجيل الخروج</a>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {
+        id: "fGlow",
+        name: "فاونديشن قلوي",
+        desc: "تغطية مرنة بلمعة صحية وترطيب ناعم.",
+        category: "مكياج الوجه",
+        ingredients: ["حمض الهيالورونيك", "فيتامين C", "مرطبات ناعمة"],
+        hasOptions: true,
+        options: [
+          { name: "جميع الدرجات (المجموعة كاملة)", price: 310, slideIndex: 0 },
+          { name: "درجة 1 - Ivory Light", price: 115, slideIndex: 1 },
+          { name: "درجة 2 - Natural Beige", price: 115, slideIndex: 2 },
+          { name: "درجة 3 - Golden Honey", price: 115, slideIndex: 3 }
+        ],
+        images: ["فاونديشن قلوي.webp", "فاونديشن قلوي 1.png", "فاونديشن قلوي 2.webp", "فاونديشن قلوي 3.webp"]
+      },
+      {
+        id: "fMatte",
+        name: "فاونديشن مات",
+        desc: "تغطية مخملية متجانسة تتحكم باللمعان.",
+        category: "مكياج الوجه",
+        ingredients: ["نياسيناميد", "مواد ممتصة للدهون", "مرطبات خفيفة"],
+        hasOptions: true,
+        options: [
+          { name: "جميع الدرجات (المجموعة كاملة)", price: 300, slideIndex: 0 },
+          { name: "درجة 1 - Porcelain", price: 110, slideIndex: 1 },
+          { name: "درجة 2 - Sand", price: 110, slideIndex: 2 },
+          { name: "درجة 3 - Mocha", price: 110, slideIndex: 3 }
+        ],
+        images: ["فاونديشن مات.jpg", "فاونديشن مات 1.jfif", "فاونديشن مات 2.jfif", "فاونديشن مات 3.jpeg"]
+      },
+      {
+        id: "concealer",
+        name: "كونسيلر",
+        desc: "إخفاء لطيف للهالات والعيوب تحت العين.",
+        category: "مكياج الوجه",
+        ingredients: ["سنتيلا مهدئة", "ببتيدات", "أصباغ دقيقة"],
+        hasOptions: true,
+        options: [
+          { name: "جميع الدرجات (المجموعة كاملة)", price: 240, slideIndex: 0 },
+          { name: "درجة 1 - Fair-Light", price: 88, slideIndex: 1 },
+          { name: "درجة 2 - Warm", price: 88, slideIndex: 2 },
+          { name: "درجة 3 - Deep", price: 88, slideIndex: 3 }
+        ],
+        images: ["كونسيلر.jpg", "كونسيلر 1.png", "كونسيلر 2.jpg", "كونسيلر 3.webp"]
+      },
+      {
+        id: "tint",
+        name: "تنت قلو ميلك",
+        desc: "توريد طبيعي منعش للشفاه والخدود.",
+        category: "الشفاه والخدود",
+        ingredients: ["ماء الورد المهدئ", "جلسرين", "تركيبة ثابتة"],
+        hasOptions: true,
+        options: [
+          { name: "المجموعة كاملة (صغير + كبير)", price: 150, slideIndex: 0 },
+          { name: "حجم صغير", price: 70, slideIndex: 1 },
+          { name: "حجم كبير", price: 95, slideIndex: 2 }
+        ],
+        images: ["تنت قلو ميلك.jpg", "تنت قلو ميلك صغير.webp", "تنت قلو ميلك كبير.jpg"]
+      },
+      {
+        id: "loosePowder",
+        name: "لوس باودر",
+        desc: "بودرة حرة ناعمة لتثبيت المكياج.",
+        category: "مكياج الوجه",
+        ingredients: ["فيتامين E", "سيليكا ناعمة", "مسحوق لؤلؤي"],
+        hasOptions: false,
+        price: 85,
+        images: ["لوس باودر.jfif"]
+      },
+      {
+        id: "pressedPowder",
+        name: "باودر مضغوط",
+        desc: "لمسة نهائية مخملية خفيفة على البشرة.",
+        category: "مكياج الوجه",
+        ingredients: ["معادن طبيعية", "شاي أخضر منقي", "مرطبات لطيفة"],
+        hasOptions: false,
+        price: 90,
+        images: ["باودر مضغوط.jpeg"]
+      },
+      {
+        id: "eyeshadow",
+        name: "باليت الآيشادو",
+        desc: "ألوان سهلة الدمج للعناية بجفون العين.",
+        category: "مكياج العيون",
+        ingredients: ["مضادات أكسدة", "زبدة الشيا", "أصباغ معدنية"],
+        hasOptions: true,
+        options: [
+          { name: "المجموعة كاملة (باليتين)", price: 175, slideIndex: 0 },
+          { name: "ألوان جريئة وملونة", price: 95, slideIndex: 1 },
+          { name: "درجات ترابية دافئة", price: 95, slideIndex: 2 }
+        ],
+        images: ["اي شادو.jpeg", "اي شادو 1.jpg", "اي شادو 2.jpg"]
+      },
+      {
+        id: "blushPowder",
+        name: "بلاشر باودر",
+        desc: "توريد حريري للخدود يدوم طويلاً.",
+        category: "مكياج الوجه",
+        ingredients: ["زيت الجوجوبا", "فيتامين E", "بودرة ناعمة"],
+        hasOptions: true,
+        options: [
+          { name: "جميع الدرجات (3 درجات)", price: 205, slideIndex: 0 },
+          { name: "درجة 1 - خوخي ناعم", price: 75, slideIndex: 1 },
+          { name: "درجة 2 - وردي بارد", price: 75, slideIndex: 2 },
+          { name: "درجة 3 - برونزي دافئ", price: 75, slideIndex: 3 }
+        ],
+        images: ["باودر بلشر.png", "بلشر باودر 1.jpg", "بلشر باودر 2.jpg", "بلشر باودر 3.jpg"]
+      },
+      {
+        id: "liqBlush",
+        name: "بلاشر سائل",
+        desc: "إشراقة وردية تذوب بسهولة على الخدود.",
+        category: "مكياج الوجه",
+        ingredients: ["مستخلصات نباتية", "هيالورونيك أسيد", "تركيبة مائية"],
+        hasOptions: false,
+        price: 78,
+        images: ["بلاشر سايل 1.jpeg"]
+      },
+      {
+        id: "bronzer",
+        name: "برونزر",
+        desc: "لمسة دفء طبيعية خفيفة لا تسد المسام.",
+        category: "مكياج الوجه",
+        ingredients: ["زبدة الكاكاو", "جزيئات إضاءة", "مرطبات خفيفة"],
+        hasOptions: false,
+        price: 95,
+        images: ["برونزر.jpeg"]
+      },
+      {
+        id: "mascara",
+        name: "مسكرة",
+        desc: "تكثيف وتطويل فوري مع عناية بالرموش.",
+        category: "مكياج العيون",
+        ingredients: ["كيراتين", "زيت الخروع", "شمع طبيعي"],
+        hasOptions: true,
+        options: [
+          { name: "المجموعة كاملة (أسود + بني)", price: 135, slideIndex: 0 },
+          { name: "أسود داكن - Black", price: 75, slideIndex: 1 },
+          { name: "بني طبيعي - Dark Brown", price: 75, slideIndex: 2 }
+        ],
+        images: ["مسكره.jpg", "مسكره 1.jpeg", "مسكره 2.jpeg"]
+      },
+      {
+        id: "eyeliner",
+        name: "آيلاينر",
+        desc: "رسمة دقيقة وثابتة لطيفة على العين.",
+        category: "مكياج العيون",
+        ingredients: ["فيتامين B5", "تركيبة ثبات", "مواد مهدئة"],
+        hasOptions: false,
+        price: 65,
+        images: ["ايلاينر.jfif"]
+      },
+      {
+        id: "highlighterStick",
+        name: "هايلايتر ستيك",
+        desc: "إضاءة كريمية سهلة الدمج بتوهج صحي.",
+        category: "مكياج الوجه",
+        ingredients: ["زبدة الشيا", "لمسة شيمر", "زيوت مرطبة"],
+        hasOptions: true,
+        options: [
+          { name: "جميع الدرجات (3 درجات)", price: 215, slideIndex: 0 },
+          { name: "درجة 1 - Pearl", price: 80, slideIndex: 1 },
+          { name: "درجة 2 - Champagne", price: 80, slideIndex: 2 },
+          { name: "درجة 3 - Rose Bronze", price: 80, slideIndex: 3 }
+        ],
+        images: ["هايلايتر ستيك.jpeg", "هايلايتر ستيك 1.jpeg", "هايلايتر ستيك 2.jpeg", "هايلايتر ستيك 3.jpeg"]
+      },
+      {
+        id: "highlighterPowder",
+        name: "هايلايتر باودر",
+        desc: "لمعة جذابة تبرز ملامح الوجه بأناقة.",
+        category: "مكياج الوجه",
+        ingredients: ["جزيئات لؤلؤية", "لمسة شيمر", "معادن ناعمة"],
+        hasOptions: false,
+        price: 85,
+        images: ["هايلايتر.jpeg"]
+      },
+      {
+        id: "glossLarge",
+        name: "قلوس كبير",
+        desc: "لمعة زجاجية وترطيب ناعم للشفاه.",
+        category: "الشفاه",
+        ingredients: ["حمض الهيالورونيك", "زيت النعناع", "تركيبة ثبات"],
+        hasOptions: true,
+        options: [
+          { name: "جميع الدرجات (4 درجات)", price: 250, slideIndex: 0 },
+          { name: "درجة 1 - فانيلا كلير", price: 70, slideIndex: 1 },
+          { name: "درجة 2 - شوكولاتة", price: 70, slideIndex: 2 },
+          { name: "درجة 3 - توت بري", price: 70, slideIndex: 3 },
+          { name: "درجة 4 - كراميل", price: 70, slideIndex: 4 }
+        ],
+        images: ["قلوس الكبير.jpg", "قلوس كبير 1.jpeg", "قلوس كبير 2.jpeg", "قلوس كبير 3.jpeg", "قلوس كبير 4.jpeg"]
+      },
+      {
+        id: "lipLiner",
+        name: "محدد شفاه",
+        desc: "تحديد دقيق وثابت بتركيبة كريمية.",
+        category: "الشفاه",
+        ingredients: ["فيتامين E", "زبدة الكاكاو", "تركيبة ثبات"],
+        hasOptions: true,
+        options: [
+          { name: "جميع الدرجات (7 درجات)", price: 280, slideIndex: 0 },
+          { name: "درجة 1 - نيود", price: 45, slideIndex: 1 },
+          { name: "درجة 2 - روز", price: 45, slideIndex: 2 },
+          { name: "درجة 3 - موف", price: 45, slideIndex: 3 },
+          { name: "درجة 4 - بيج", price: 45, slideIndex: 4 },
+          { name: "درجة 5 - بني", price: 45, slideIndex: 5 },
+          { name: "درجة 6 - أحمر", price: 45, slideIndex: 6 },
+          { name: "درجة 7 - توتي", price: 45, slideIndex: 7 }
+        ],
+        images: ["محدد.jpg", "محدد 1.webp", "محدد 2.webp", "محدد 3.webp", "محدد 4.webp", "محدد 5.jfif", "محدد 6.jfif", "محدد 7.jfif"]
+      },
+      {
+        id: "glossMini",
+        name: "قلوس ميني",
+        desc: "حجم عملي لحقيبتك بلمعان فوري.",
+        category: "الشفاه",
+        ingredients: ["زيوت طبيعية مرطبة", "فيتامين E", "لمسة لمعة"],
+        hasOptions: true,
+        options: [
+          { name: "جميع الدرجات (4 درجات)", price: 160, slideIndex: 0 },
+          { name: "درجة 1 - شفاف", price: 45, slideIndex: 1 },
+          { name: "درجة 2 - وردي", price: 45, slideIndex: 2 },
+          { name: "درجة 3 - خوخي", price: 45, slideIndex: 3 },
+          { name: "درجة 4 - بريق", price: 45, slideIndex: 4 }
+        ],
+        images: ["قلوسات ميني.png", "قلوس ميني 1.webp", "قلوس ميني 2.png", "قلوس ميني 3.png", "قلوس ميني 4.jpeg"]
+      },
+      {
+        id: "mask",
+        name: "ماسك عيون",
+        desc: "عناية منعشة لتقليل انتفاخ تحت العين.",
+        category: "العناية بالبشرة",
+        ingredients: ["كولاجين", "كافيين", "خيار منعش"],
+        hasOptions: false,
+        price: 50,
+        images: ["ماسك عيون.jpeg"]
+      },
+      {
+        id: "case",
+        name: "كفر جوال + قلوس",
+        desc: "كفر أنيق مع ملمع شفاه مرطب مدمج.",
+        category: "إكسسوارات",
+        ingredients: ["سيليكون مرن", "ملمع شفاه مرطب"],
+        hasOptions: false,
+        price: 125,
+        images: ["كفر جوال + قلوس.jpeg"]
+      },
+      {
+        id: "bag",
+        name: "شنطة شفاه",
+        desc: "حقيبة عملية لتنظيم منتجات الشفاه والعناية.",
+        category: "إكسسوارات",
+        ingredients: ["خامة عملية متينة", "بطانة ناعمة"],
+        hasOptions: false,
+        price: 60,
+        images: ["شنطه شفاه.jpg"]
+      },
+      {
+        id: "giftBox1",
+        name: "بوكس 1",
+        desc: "تشكيلة مختارة لإطلالة يومية متكاملة.",
+        category: "بكجات وهدايا",
+        ingredients: ["منتجات عناية ومكياج مختارة", "تغليف أنيق"],
+        hasOptions: false,
+        price: 220,
+        images: ["بوكس 1.jpeg"]
+      },
+      {
+        id: "giftBox2",
+        name: "بوكس 2",
+        desc: "مجموعة متكاملة لمحبات اللوك الوردي الناعم.",
+        category: "بكجات وهدايا",
+        ingredients: ["تشكيلة منتجات وردية", "مرطبات وعناية"],
+        hasOptions: false,
+        price: 240,
+        images: ["بوكس 2.jpg"]
+      },
+      {
+        id: "giftBox3",
+        name: "بوكس 3",
+        desc: "مجموعة فاخرة متكاملة للعناية والمكياج.",
+        category: "بكجات وهدايا",
+        ingredients: ["مجموعة مختارة فاخرة", "مكونات مغذية للبشرة"],
+        hasOptions: false,
+        price: 260,
+        images: ["بوكس 3.jpg"]
+      },
+      {
+        id: "brushes",
+        name: "مجموعة فرش",
+        desc: "فرش ناعمة لدمج وتوزيع المكياج بسلاسة.",
+        category: "أدوات التجميل",
+        ingredients: ["شعيرات ناعمة", "مقابض مريحة"],
+        hasOptions: false,
+        price: 145,
+        images: ["مجموعه فرش 1.jpeg"]
+      }
+    ];
+
+    function openProfileModal() {
+      document.getElementById("profileModal").classList.add("open");
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profileModal").classList.remove("open");
+    }
+
+    function closeProfileModalOnBg(event) {
+      if (event.target.id === "profileModal") {
+        closeProfileModal();
+      }
+    }
+
+    function toggleProfilePass() {
+      const passSpan = document.getElementById("profilePassValue");
+      const btn = document.getElementById("toggleProfilePassBtn");
+      const currentUser = JSON.parse(localStorage.getItem("glowtheCurrentUser"));
+      if (!passSpan || !btn || !currentUser) return;
+
+      if (passSpan.dataset.hidden === "true") {
+        passSpan.textContent = currentUser.pass || "";
+        passSpan.dataset.hidden = "false";
+        btn.textContent = "إخفاء";
+      } else {
+        passSpan.textContent = "••••••••";
+        passSpan.dataset.hidden = "true";
+        btn.textContent = "إظهار";
+      }
+    }
+
+    function renderUserStatus() {
+      const topBadge = document.getElementById("topUserBadge");
+      const authLink = document.getElementById("authNavLink");
+      const detailsBody = document.getElementById("accountDetailsBody");
+      const cardBtn = document.getElementById("profileCardBtn");
+
+      const loggedIn = localStorage.getItem("glowtheLoggedIn") === "true";
+      const currentUser = JSON.parse(localStorage.getItem("glowtheCurrentUser"));
+
+      if (loggedIn && currentUser && currentUser.name) {
+        if (topBadge) topBadge.textContent = currentUser.name;
+        if (authLink) authLink.textContent = "تسجيل الخروج";
+        if (cardBtn) cardBtn.textContent = "تسجيل الخروج";
+
+        if (detailsBody) {
+          detailsBody.innerHTML =
+            "<div class='profile-info-row'><strong>الاسم:</strong> " + currentUser.name + "</div>" +
+            "<div class='profile-info-row'><strong>البريد الإلكتروني:</strong> " + (currentUser.email || "-") + "</div>" +
+            "<div class='profile-info-row'><strong>كلمة المرور:</strong> <span id='profilePassValue' data-hidden='true'>••••••••</span> " +
+            "<button type='button' id='toggleProfilePassBtn' onclick='toggleProfilePass()' style='margin-right: 8px; padding: 2px 10px; border-radius: 999px; border: 1px solid #8c3b4b; background: #fff9fa; color: #8c3b4b; font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;'>إظهار</button></div>";
+        }
+      } else {
+        if (topBadge) topBadge.textContent = "زائرة";
+        if (authLink) authLink.textContent = "تسجيل الدخول";
+        if (cardBtn) cardBtn.textContent = "تسجيل الدخول";
+        if (detailsBody) {
+          detailsBody.innerHTML = "<div class='profile-info-row'>أنتِ تتصفحين كزائرة (Guest). سجّلي دخولكِ لعرض بيانات حسابكِ.</div>";
+        }
+      }
+    }
+
+    function logoutUser() {
+      localStorage.setItem("glowtheLoggedIn", "false");
+      localStorage.removeItem("glowtheCurrentUser");
+    }
+
+    function toggleMenu() {
+      const toggle = document.getElementById("menuToggle");
+      const dropdown = document.getElementById("navDropdown");
+      toggle.classList.toggle("open");
+      dropdown.classList.toggle("open");
+    }
+
+    document.addEventListener("click", function (event) {
+      const toggle = document.getElementById("menuToggle");
+      const dropdown = document.getElementById("navDropdown");
+      if (toggle && dropdown && !toggle.contains(event.target) && !dropdown.contains(event.target)) {
+        toggle.classList.remove("open");
+        dropdown.classList.remove("open");
+      }
+    });
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("glowtheCart")) || [];
+      const totalQty = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+      const badge = document.getElementById("nav-cart-count");
+      if (badge) badge.textContent = totalQty;
+    }
+
+    function initStore() {
+      const grid = document.getElementById("productGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      products.forEach((p) => {
+        let selectionHtml = "";
+        const initialPrice = p.hasOptions ? p.options[0].price : p.price;
+
+        if (p.hasOptions && Array.isArray(p.options)) {
+          let optionsHtml = "";
+          p.options.forEach((opt, optIdx) => {
+            optionsHtml += `<option value="${optIdx}">${opt.name}</option>`;
+          });
+          selectionHtml = `
+            <div class="selection-group">
+              <label for="select-${p.id}">اختاري الدرجة أو المجموعة:</label>
+              <select id="select-${p.id}" onchange="updatePriceAndSlide('${p.id}')">
+                ${optionsHtml}
+              </select>
+            </div>
+          `;
+        }
+
+        const isSingleImage = p.images.length <= 1;
+        let imagesHtml = "";
+        p.images.forEach((img) => {
+          imagesHtml += `<img src="${img}" alt="${p.name}">`;
+        });
+
+        let ingredientsHtml = "";
+        p.ingredients.forEach((item) => {
+          ingredientsHtml += `<li>• ${item}</li>`;
+        });
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="slider-box">
+            <button type="button" class="arrow right ${isSingleImage ? "hidden" : ""}" onclick="moveSlide('${p.id}', -1)">&#10094;</button>
+            <div class="slider" id="slider-${p.id}">
+              ${imagesHtml}
+            </div>
+            <button type="button" class="arrow left ${isSingleImage ? "hidden" : ""}" onclick="moveSlide('${p.id}', 1)">&#10095;</button>
+          </div>
+          <div class="info">
+            <div class="title-row">
+              <h2>${p.name}</h2>
+              <span class="price" id="price-${p.id}">${initialPrice} ر.س</span>
+            </div>
+            <p class="desc">${p.desc}</p>
+            <div class="category-line"><strong>الفئة:</strong> ${p.category}</div>
+            <div class="ingredients-box">
+              <span class="ingredients-title">المكونات:</span>
+              <ul class="ingredients-list">${ingredientsHtml}</ul>
+            </div>
+            ${selectionHtml}
+            <div class="controls-row">
+              <div class="qty-group">
+                <button type="button" class="qty-btn" onclick="adjustQty('${p.id}', -1)">-</button>
+                <div class="qty-val" id="qty-${p.id}">1</div>
+                <button type="button" class="qty-btn" onclick="adjustQty('${p.id}', 1)">+</button>
+              </div>
+              <button type="button" class="add-btn" onclick="addToCart('${p.id}')">أضيفي للسلة</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function moveSlide(productId, direction) {
+      const slider = document.getElementById(`slider-${productId}`);
+      if (!slider) return;
+      const step = slider.clientWidth || 1;
+      slider.scrollLeft += -direction * step;
+    }
+
+    function updatePriceAndSlide(productId) {
+      const selectEl = document.getElementById(`select-${productId}`);
+      if (!selectEl) return;
+
+      const selectedIndex = parseInt(selectEl.value, 10);
+      const product = products.find((p) => p.id === productId);
+      if (!product || !product.options || !product.options[selectedIndex]) return;
+
+      const selectedOption = product.options[selectedIndex];
+      const priceEl = document.getElementById(`price-${productId}`);
+      if (priceEl) {
+        priceEl.textContent = `${selectedOption.price} ر.س`;
+      }
+
+      const slider = document.getElementById(`slider-${productId}`);
+      if (slider && product.images.length > 0) {
+        const rawSlideIndex = selectedOption.slideIndex !== undefined ? selectedOption.slideIndex : selectedIndex;
+        const safeSlideIndex = Math.max(0, Math.min(rawSlideIndex, product.images.length - 1));
+        slider.scrollLeft = -safeSlideIndex * slider.clientWidth;
+      }
+    }
+
+    function adjustQty(productId, delta) {
+      const qtyEl = document.getElementById(`qty-${productId}`);
+      if (!qtyEl) return;
+      let currentQty = parseInt(qtyEl.textContent, 10) || 1;
+      currentQty += delta;
+      if (currentQty < 1) currentQty = 1;
+      qtyEl.textContent = currentQty;
+    }
+
+    function addToCart(productId) {
+      const product = products.find((p) => p.id === productId);
+      const qtyEl = document.getElementById(`qty-${productId}`);
+      if (!product || !qtyEl) return;
+
+      const qty = parseInt(qtyEl.textContent, 10) || 1;
+      let selectedName = "";
+      let unitPrice = product.price;
+
+      if (product.hasOptions) {
+        const selectEl = document.getElementById(`select-${productId}`);
+        const selectedOption = product.options[selectEl.value];
+        if (selectedOption) {
+          selectedName = selectedOption.name;
+          unitPrice = selectedOption.price;
+        }
+      }
+
+      const fullName = selectedName ? `${product.name} (${selectedName})` : product.name;
+      const cart = JSON.parse(localStorage.getItem("glowtheCart")) || [];
+      const existingIndex = cart.findIndex((item) => item.name === fullName);
+
+      if (existingIndex > -1) {
+        cart[existingIndex].qty = (Number(cart[existingIndex].qty) || 1) + qty;
+      } else {
+        cart.push({
+          name: fullName,
+          price: unitPrice,
+          qty: qty
+        });
+      }
+
+      localStorage.setItem("glowtheCart", JSON.stringify(cart));
+      updateCartCount();
+      alert(`تمت إضافة ${qty} من ${fullName} إلى السلة!`);
+    }
+
+    renderUserStatus();
+    updateCartCount();
+    initStore();
+  </script>
+
+</body>
+</html>
