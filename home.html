@@ -3,437 +3,463 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GLOW & HEALTH</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
-      background-image: url("خلفيه.png");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-      color: #2b2627;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    /* القسم العلوي في المنتصف: اللوقو فقط + زر الثلاث شرطات */
-    .top-header {
-      width: 100%;
-      text-align: center;
-      padding: 22px 20px 16px;
-      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.25));
-      backdrop-filter: blur(6px);
-      border-bottom: 1px solid rgba(185, 165, 168, 0.25);
-      position: relative;
-      z-index: 50;
-    }
-
-    .brand-center {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-    }
-
-    .brand-center img {
-      height: 54px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    /* زر الثلاث شرطات (Hamburger Menu) */
-    .menu-toggle {
-      position: fixed;
-      top: 24px;
-      right: 24px;
-      z-index: 1001;
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(185, 165, 168, 0.45);
-      box-shadow: 0 6px 18px rgba(90, 65, 70, 0.12);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      cursor: pointer;
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    .menu-toggle:hover {
-      transform: scale(1.04);
-      background-color: #ffffff;
-    }
-
-    .menu-toggle span {
-      width: 22px;
-      height: 2.5px;
-      background-color: #2b2627;
-      border-radius: 999px;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-    }
-
-    .menu-toggle.open span:nth-child(1) {
-      transform: translateY(7.5px) rotate(45deg);
-    }
-
-    .menu-toggle.open span:nth-child(2) {
-      opacity: 0;
-    }
-
-    .menu-toggle.open span:nth-child(3) {
-      transform: translateY(-7.5px) rotate(-45deg);
-    }
-
-    /* القائمة المنسدلة عند الضغط على الثلاث شرطات */
-    .nav-dropdown {
-      display: none;
-      position: fixed;
-      top: 82px;
-      right: 24px;
-      z-index: 1000;
-      min-width: 210px;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(185, 165, 168, 0.45);
-      border-radius: 18px;
-      padding: 12px;
-      box-shadow: 0 12px 28px rgba(70, 45, 50, 0.16);
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .nav-dropdown.open {
-      display: flex;
-    }
-
-    .nav-dropdown a {
-      text-decoration: none;
-      color: #3f3839;
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 10px 16px;
-      border-radius: 12px;
-      transition: background-color 0.2s ease, color 0.2s ease;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .nav-dropdown a:hover,
-    .nav-dropdown a.active {
-      background-color: #8c3b4b;
-      color: #ffffff;
-    }
-
-    /* العنوان التعريفي في المنتصف */
-    .hero-header {
-      text-align: center;
-      max-width: 750px;
-      margin: 26px auto 18px;
-      padding: 0 20px;
-    }
-
-    .hero-header h1 {
-      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      color: #262223;
-      margin-bottom: 6px;
-    }
-
-    .hero-header p {
-      font-size: 0.98rem;
-      color: #4f4749;
-      font-weight: 600;
-    }
-
-    /* مساحة مخصصة للفيديو */
-    .video-section {
-      width: 100%;
-      max-width: 820px;
-      margin: 0 auto 30px;
-      padding: 0 20px;
-    }
-
-    .video-box {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: rgba(255, 255, 255, 0.55);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1.5px dashed rgba(140, 59, 75, 0.45);
-      border-radius: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-      box-shadow: 0 8px 22px rgba(90, 65, 70, 0.08);
-      overflow: hidden;
-    }
-
-    .video-box video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 16px;
-    }
-
-    .video-placeholder-icon {
-      font-size: 2.2rem;
-      margin-bottom: 8px;
-    }
-
-    .video-placeholder-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #262223;
-      margin-bottom: 4px;
-    }
-
-    .video-placeholder-sub {
-      font-size: 0.84rem;
-      color: #5c5456;
-    }
-
-    /* عبارة تمهيدية فوق القطرات */
-    .cards-intro {
-      text-align: center;
-      max-width: 650px;
-      margin: 6px auto 14px;
-      padding: 0 20px;
-    }
-
-    .cards-intro h2 {
-      font-size: clamp(1.15rem, 2vw, 1.5rem);
-      font-weight: 800;
-      color: #262223;
-      margin-bottom: 4px;
-    }
-
-    .cards-intro p {
-      font-size: 0.9rem;
-      color: #4f4749;
-      font-weight: 600;
-    }
-
-    /* شبكة البطاقات الخمس المصغرة والمنزلة تحت */
-    .cards-wrapper {
-      width: 100%;
-      max-width: 1240px;
-      margin: 8px auto 60px;
-      padding: 0 24px;
-      display: grid;
-      grid-template-columns: repeat(5, minmax(175px, 1fr));
-      gap: 16px;
-      align-items: stretch;
-    }
-
-    .feature-card {
-      background: rgba(255, 255, 255, 0.45);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      border-radius: 48% 52% 46% 18% / 42% 42% 52% 18%;
-      padding: 24px 14px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      box-shadow: 0 6px 18px rgba(90, 65, 70, 0.08);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
-    }
-
-    .feature-card:hover {
-      transform: translateY(-4px);
-      background: rgba(255, 255, 255, 0.62);
-      box-shadow: 0 12px 24px rgba(90, 65, 70, 0.14);
-      border-color: rgba(200, 154, 163, 0.85);
-    }
-
-    .card-icon {
-      font-size: 1.7rem;
-      margin-bottom: 8px;
-      height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .feature-card h2 {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #262223;
-      margin-bottom: 6px;
-      line-height: 1.35;
-      max-width: 155px;
-    }
-
-    .feature-card p {
-      font-size: 0.75rem;
-      color: #4b4345;
-      line-height: 1.45;
-      margin-bottom: 14px;
-      max-width: 160px;
-      flex-grow: 1;
-    }
-
-    .card-btn {
-      display: inline-block;
-      width: 86%;
-      max-width: 145px;
-      padding: 7px 10px;
-      border-radius: 999px;
-      background-color: rgba(255, 255, 255, 0.72);
-      color: #3b3536;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-decoration: none;
-      border: 1px solid rgba(140, 59, 75, 0.2);
-      cursor: pointer;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    .card-btn:hover {
-      background-color: #8c3b4b;
-      color: #ffffff;
-      border-color: #8c3b4b;
-    }
-
-    @media (max-width: 1050px) {
-      .cards-wrapper {
-        grid-template-columns: repeat(2, minmax(200px, 1fr));
-      }
-    }
-
-    @media (max-width: 600px) {
-      .cards-wrapper {
-        grid-template-columns: 1fr;
-      }
-      .menu-toggle {
-        top: 16px;
-        right: 16px;
-        width: 42px;
-        height: 42px;
-      }
-      .nav-dropdown {
-        top: 66px;
-        right: 16px;
-      }
-    }
-  </style>
+  <title>GLOWTHE</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
 </head>
-<body>
+<body class="home-page">
 
-  <!-- زر الثلاث شرطات -->
-  <button type="button" class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" onclick="toggleMenu()">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
+  <div id="homeContainer">
+    <!-- زر الملف الشخصي في الزاوية اليسرى -->
+    <button type="button" class="profile-trigger-btn" onclick="openProfileModal()" title="الملف الشخصي">
+      <span class="person-pink">👤</span>
+      <span id="topUserBadge">زائرة</span>
+    </button>
 
-  <!-- القائمة المنسدلة -->
-  <nav class="nav-dropdown" id="navDropdown">
-    <a href="home.html" class="active">الرئيسية</a>
-    <a href="about.html">من نحن</a>
-    <a href="products.html">المنتجات</a>
-    <a href="cart.html">
-      <span>السلة</span>
-      <span id="nav-cart-count">0</span>
-    </a>
-  </nav>
+    <!-- زر الثلاث شرطات في الزاوية اليمنى -->
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
 
-  <!-- صورة اللوقو فقط في المنتصف بالأعلى -->
-  <header class="top-header">
-    <a href="home.html" class="brand-center">
-      <img src="logo.png" alt="Glowthe" onerror="this.style.display='none'">
-    </a>
-  </header>
+    <!-- القائمة المنسدلة -->
+    <nav class="nav-dropdown" id="navDropdown">
+      <a href="home.html" class="active">الرئيسية</a>
+      <a href="about.html">من نحن</a>
+      <a href="products.html">المنتجات</a>
+      <a href="cart.html">
+        <span>السلة</span>
+        <span id="nav-cart-count">0</span>
+      </a>
+      <a href="contact.html">تواصل معنا</a>
+      <a href="login.html" id="authNavLink" onclick="logoutUser()">تسجيل الخروج</a>
+    </nav>
 
-  <!-- العنوان التعريفي في المنتصف -->
-  <section class="hero-header">
-    <h1>GLOW &amp; HEALTH</h1>
-    <p>اختاري تجربتك التفاعلية واكتشفي عالم الجمال المخصص لكِ</p>
-  </section>
+    <!-- الهيدر العلوي -->
+    <header class="top-header">
+      <a href="home.html" class="brand-center">
+        <img src="logo.png" alt="Glowthe" onerror="this.style.display='none'">
+      </a>
+    </header>
 
-  <!-- مساحة الفيديو -->
-  <section class="video-section" aria-label="مساحة الفيديو">
-    <div class="video-box">
-      <!-- إذا رفعتِ الفيديو مثلاً باسم video.mp4 فاحذفي التعليق من السطر التالي واحذفي نص المعاينة -->
-      <!-- <video src="video.mp4" controls autoplay muted loop playsinline></video> -->
+    <!-- العبارة الترحيبية فوق الفيديو -->
+    <section class="hero-header">
+      <p>أهلاً بكِ في GLOWTHE — حيث يلتقي جمالكِ بعناية صحية مصممة لكِ</p>
+    </section>
 
-      <div class="video-placeholder-icon">🎬</div>
-      <div class="video-placeholder-title">مساحة مخصصة للفيديو</div>
-      <div class="video-placeholder-sub">سيتم إضافة الفيديو هنا قريبًا</div>
+    <!-- الفيديو -->
+    <section class="video-section" aria-label="مساحة الفيديو">
+      <div class="video-box">
+        <video src="فيديو.mp4" controls autoplay muted loop playsinline></video>
+      </div>
+    </section>
+
+    <!-- عبارة رسمية فوق البطاقات -->
+    <div class="cards-intro">
+      <h2>تجارب تفاعلية مصممة لكِ</h2>
+      <p>خيارات متكاملة للعناية والتخصيص تمنحكِ تجربة متوازنة تجمع بين الجودة والابتكار.</p>
+    </div>
+
+    <!-- البطاقات الخمس -->
+    <main class="cards-wrapper">
+      <!-- 1. الذكاء الاصطناعي -->
+      <article class="feature-card">
+        <div class="card-icon">✨</div>
+        <h2>روتين العناية بالذكاء الاصطناعي</h2>
+        <p>حددي نوع بشرتك واحصلي على خطوات مثالية فورية</p>
+        <button type="button" class="card-btn" onclick="openFeaturePage('ai-routine')">ابدئي الآن ←</button>
+      </article>
+
+      <!-- 2. بناء منتج مخصص -->
+      <article class="feature-card">
+        <div class="card-icon">💄</div>
+        <h2>بناء منتج مخصص</h2>
+        <p>اختاري الدرجة والمكونات وصممي منتجك الخاص</p>
+        <button type="button" class="card-btn" onclick="openFeaturePage('custom-product')">صممي منتجك ←</button>
+      </article>
+
+      <!-- 3. صندوق المفاجآت -->
+      <article class="feature-card">
+        <div class="card-icon">🎁</div>
+        <h2>صندوق المفاجآت</h2>
+        <p>اختاري صندوقك واكتشفي منتجات مختارة بعناية</p>
+        <button type="button" class="card-btn" onclick="openFeaturePage('mystery-box')">اكتشفي الصندوق ←</button>
+      </article>
+
+      <!-- 4. إعادة التدوير -->
+      <article class="feature-card">
+        <div class="card-icon">♻️</div>
+        <h2>أعيدي تدوير منتجاتك</h2>
+        <p>ساهمي في الاستدامة واستبدلي عبواتك الفارغة</p>
+        <button type="button" class="card-btn" onclick="openFeaturePage('recycle')">اعرضي الخطوات ←</button>
+      </article>
+
+      <!-- 5. عجلة التخفيضات -->
+      <article class="feature-card">
+        <div class="card-icon">🎡</div>
+        <h2>عجلة تخفيضات أوقات معينة</h2>
+        <p>جرّبي حظك واحصلي على كود خصم في أوقات العروض</p>
+        <button type="button" class="card-btn" onclick="openFeaturePage('discount-wheel')">لفي العجلة ←</button>
+      </article>
+    </main>
+  </div>
+
+  <!-- نافذة الملف الشخصي -->
+  <div class="profile-modal-overlay" id="profileModal" onclick="closeProfileModalOnBg(event)">
+    <div class="profile-modal-card">
+      <button type="button" class="close-modal-btn" onclick="closeProfileModal()">✕</button>
+      <h3>الملف الشخصي</h3>
+      <div id="accountDetailsBody"></div>
+      <a href="login.html" id="profileCardBtn" class="profile-modal-action" onclick="logoutUser()">تسجيل الخروج</a>
+    </div>
+  </div>
+
+  <!-- صفحة روتين العناية بالذكاء الاصطناعي -->
+  <section id="page-ai-routine" class="white-feature-page">
+    <button type="button" class="back-btn" onclick="goBackHome()"><span class="arrow-flip">←</span> عودة</button>
+
+    <div class="ai-page-wrapper">
+      <div class="ai-icon">✨</div>
+      <h2>روتين العناية بالذكاء الاصطناعي</h2>
+      <p>حددي نوع بشرتك واحصلي على خطوات مثالية فورية</p>
+
+      <div id="aiRoutinePanel" class="ai-panel">
+        <div class="ai-field">
+          <label for="aiSkinType">نوع البشرة:</label>
+          <select id="aiSkinType">
+            <option value="دهنية">دهنية</option>
+            <option value="جافة">جافة</option>
+            <option value="مختلطة">مختلطة</option>
+            <option value="حساسة">حساسة</option>
+          </select>
+        </div>
+
+        <div class="ai-field">
+          <label for="aiGoal">الهدف الأساسي:</label>
+          <select id="aiGoal">
+            <option value="نضارة">نضارة وإشراقة</option>
+            <option value="ترطيب">ترطيب عميق</option>
+            <option value="صفاء">صفاء وتقليل الحبوب</option>
+          </select>
+        </div>
+
+        <button type="button" class="generate-ai-btn" onclick="showAiResult()">
+          اعرضي روتيني ✨
+        </button>
+
+        <div id="aiRoutineResult" class="ai-result"></div>
+      </div>
     </div>
   </section>
 
-  <!-- عبارة تمهيدية فوق القطرات -->
-  <div class="cards-intro">
-    <h2>ابدئي رحلتك مع GLOWTHE</h2>
-    <p>كل خيار هنا مصمم ليمنحكِ تجربة مختلفة وممتعة.</p>
-  </div>
+  <!-- صفحة بناء منتج مخصص -->
+  <section id="page-custom-product" class="white-feature-page">
+    <button type="button" class="back-btn" onclick="goBackHome()"><span class="arrow-flip">←</span> عودة</button>
 
-  <!-- البطاقات الخمس -->
-  <main class="cards-wrapper">
-    <!-- 1. الذكاء الاصطناعي -->
-    <article class="feature-card">
-      <div class="card-icon">✨</div>
-      <h2>روتين العناية بالذكاء الاصطناعي</h2>
-      <p>حددي نوع بشرتك واحصلي على خطوات مثالية فورية</p>
-      <a href="ai-routine.html" class="card-btn">ابدئي الآن ←</a>
-    </article>
+    <div class="custom-page-header">
+      <h1>صمّمي منتجكِ الخاص</h1>
+      <p>اختاري المنتج، المكون أو الدرجة أو الرائحة، والحجم واكتبي اسمكِ على العبوة</p>
+    </div>
 
-    <!-- 2. بناء منتج مخصص -->
-    <article class="feature-card">
-      <div class="card-icon">💄</div>
-      <h2>بناء منتج مخصص</h2>
-      <p>اختاري الدرجة والمكونات وصممي منتجك الخاص</p>
-      <a href="custom-product.html" class="card-btn">صممي منتجك ←</a>
-    </article>
+    <div class="builder-layout">
+      <section class="glass-panel">
+        <div class="step-group">
+          <span class="step-label">1. اختاري نوع المنتج:</span>
+          <div class="product-options" id="productOptions">
+            <div class="option-chip selected" data-name="سيروم" data-mode="ingredient" data-shape="shape-serum" data-price="65" onclick="selectProduct(this)">
+              <span class="emoji">💧</span>
+              <span class="title">سيروم</span>
+              <span class="price">65 ر.س</span>
+            </div>
+            <div class="option-chip" data-name="مرطب شفاه" data-mode="shade" data-shape="shape-balm" data-price="35" onclick="selectProduct(this)">
+              <span class="emoji">🫧</span>
+              <span class="title">مرطب شفاه</span>
+              <span class="price">35 ر.س</span>
+            </div>
+            <div class="option-chip" data-name="ليب قلوس" data-mode="shade" data-shape="shape-gloss" data-price="45" onclick="selectProduct(this)">
+              <span class="emoji">✨</span>
+              <span class="title">ليب قلوس</span>
+              <span class="price">45 ر.س</span>
+            </div>
+            <div class="option-chip" data-name="تنت" data-mode="shade" data-shape="shape-tint" data-price="48" onclick="selectProduct(this)">
+              <span class="emoji">🍒</span>
+              <span class="title">تنت</span>
+              <span class="price">48 ر.س</span>
+            </div>
+            <div class="option-chip" data-name="بلشر" data-mode="shade" data-shape="shape-blush" data-price="55" onclick="selectProduct(this)">
+              <span class="emoji">🌸</span>
+              <span class="title">بلشر</span>
+              <span class="price">55 ر.س</span>
+            </div>
+            <div class="option-chip" data-name="بودي ميست" data-mode="scent" data-shape="shape-mist" data-price="52" onclick="selectProduct(this)">
+              <span class="emoji">🌬️</span>
+              <span class="title">بودي ميست</span>
+              <span class="price">52 ر.س</span>
+            </div>
+            <div class="option-chip" data-name="تونر" data-mode="toner" data-shape="shape-toner" data-price="46" onclick="selectProduct(this)">
+              <span class="emoji">🌿</span>
+              <span class="title">تونر</span>
+              <span class="price">46 ر.س</span>
+            </div>
+            <div class="option-chip" data-name="واقي شمس" data-mode="sunscreen" data-shape="shape-sunscreen" data-price="58" onclick="selectProduct(this)">
+              <span class="emoji">☀️</span>
+              <span class="title">واقي شمس</span>
+              <span class="price">58 ر.س</span>
+            </div>
+          </div>
+        </div>
 
-    <!-- 3. صندوق المفاجآت -->
-    <article class="feature-card">
-      <div class="card-icon">🎁</div>
-      <h2>صندوق المفاجآت</h2>
-      <p>اختاري صندوقك واكتشفي منتجات مختارة بعناية</p>
-      <a href="mystery-box.html" class="card-btn">اكتشفي الصندوق ←</a>
-    </article>
+        <div class="step-group">
+          <span class="step-label" id="secondStepLabel">2. اختاري مكون السيروم الفعال:</span>
+          <div class="variant-options" id="variantOptions"></div>
+        </div>
 
-    <!-- 4. إعادة التدوير -->
-    <article class="feature-card">
-      <div class="card-icon">♻️</div>
-      <h2>أعيدي تدوير منتجاتك</h2>
-      <p>ساهمي في الاستدامة واستبدلي عبواتك الفارغة</p>
-      <a href="recycle.html" class="card-btn">اعرضي الخطوات ←</a>
-    </article>
+        <div class="step-group" id="sunscreenFormulaGroup" style="display: none;">
+          <span class="step-label">نوع تركيبة واقي الشمس:</span>
+          <div class="formula-options" id="formulaOptions">
+            <button type="button" class="formula-btn selected" data-formula="فيزيائية" onclick="selectFormula(this)">فيزيائية (معدنية)</button>
+            <button type="button" class="formula-btn" data-formula="كيميائية" onclick="selectFormula(this)">كيميائية</button>
+          </div>
+        </div>
 
-    <!-- 5. عجلة التخفيضات -->
-    <article class="feature-card">
-      <div class="card-icon">⚙️</div>
-      <h2>عجلة تخفيضات أوقات معينة</h2>
-      <p>جرّبي حظك واحصلي على كود خصم في أوقات العروض</p>
-      <a href="discount-wheel.html" class="card-btn">لفي العجلة ←</a>
-    </article>
-  </main>
+        <div class="step-group">
+          <label class="step-label" for="extraSelect">3. اختاري لمسة إضافية:</label>
+          <select id="extraSelect" class="custom-select" onchange="updatePreview()">
+            <option value="لمسة شيمر ناعمة" data-price="8">لمسة شيمر ناعمة (+8 ر.س)</option>
+            <option value="تركيبة ثبات مضاعفة" data-price="12">تركيبة ثبات مضاعفة (+12 ر.س)</option>
+            <option value="خلاصة مهدئة للبشرة" data-price="6">خلاصة مهدئة للبشرة (+6 ر.س)</option>
+            <option value="بدون إضافة" data-price="0">بدون إضافة (+0 ر.س)</option>
+          </select>
+        </div>
+
+        <div class="step-group">
+          <label class="step-label" for="sizeSelect">4. اختاري الحجم:</label>
+          <select id="sizeSelect" class="custom-select" onchange="updatePreview()">
+            <option value="حجم قياسي" data-price="0">حجم قياسي (+0 ر.س)</option>
+            <option value="حجم كبير" data-price="20">حجم كبير (+20 ر.س)</option>
+          </select>
+        </div>
+
+        <div class="step-group" style="margin-bottom: 0;">
+          <label class="step-label" for="labelInput">5. اكتبي اسمكِ أو عبارة قصيرة على العبوة (اختياري):</label>
+          <input type="text" id="labelInput" class="custom-input" placeholder="مثال: May's Glow" maxlength="18" oninput="updatePreview()">
+        </div>
+      </section>
+
+      <aside class="glass-panel preview-panel">
+        <h2 style="font-size: 1.15rem; font-weight: 800;">معاينة منتجكِ</h2>
+
+        <div class="bottle-stage">
+          <div class="packaging shape-serum" id="packagingBox">
+            <div class="pack-top"></div>
+            <div class="pack-neck"></div>
+            <div class="pack-body" id="bottleBody">
+              <div class="bottle-label">
+                <div class="bottle-brand">GLOWTHE</div>
+                <div class="bottle-custom-name" id="previewLabel">سيروم مخصص</div>
+                <div class="bottle-sub" id="previewVariant">فيتامين سي</div>
+              </div>
+            </div>
+            <div class="pack-base"></div>
+          </div>
+        </div>
+
+        <div class="summary-details" id="summaryDetails"></div>
+
+        <div class="total-box">
+          الإجمالي: <span id="totalPrice">73</span> ر.س
+        </div>
+
+        <button type="button" class="add-cart-btn" onclick="addToCart()">أضيفي المنتج إلى السلة 🛒</button>
+        <div class="toast-msg" id="toastMsg">تمت إضافة منتجكِ المخصص إلى السلة بنجاح!</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- صفحة صندوق المفاجآت -->
+  <section id="page-mystery-box" class="white-feature-page">
+    <button type="button" class="back-btn" onclick="goBackHome()"><span class="arrow-flip">←</span> عودة</button>
+    <!-- هنا حط كودك -->
+  </section>
+
+  <!-- صفحة إعادة التدوير -->
+  <section id="page-recycle" class="white-feature-page">
+    <button type="button" class="back-btn" onclick="goBackHome()"><span class="arrow-flip">←</span> عودة</button>
+    <!-- هنا حط كودك -->
+  </section>
+
+  <!-- صفحة عجلة التخفيضات -->
+  <section id="page-discount-wheel" class="white-feature-page">
+    <button type="button" class="back-btn" onclick="goBackHome()"><span class="arrow-flip">←</span> عودة</button>
+
+    <div class="wheel-page-wrapper">
+      <div class="wheel-card-container">
+        <h2>عجلة التخفيضات</h2>
+        <p style="font-size: 0.9rem; color: #4f4749; font-weight: 600; margin-top: 0;">Glowthe - M A K E U P -</p>
+
+        <div class="wheel-box">
+          <div class="pointer"></div>
+          <div class="wheel" id="wheel">
+            <div class="part p1"><span>شحن مجاني لطلبك الثاني</span></div>
+            <div class="part p2"><span>خصم 10%</span></div>
+            <div class="part p3"><span>هدية خاصة</span></div>
+            <div class="part p4"><span>خصم 20%</span></div>
+          </div>
+        </div>
+
+        <button type="button" id="spinBtn" onclick="spinWheel()">دوري العجلة</button>
+        <div id="wheelResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <audio id="confettiSound" src="confetti-sound.mp3" preload="auto"></audio>
 
   <script>
+    function showAiResult() {
+      const skin = document.getElementById("aiSkinType").value;
+      const goal = document.getElementById("aiGoal").value;
+      const result = document.getElementById("aiRoutineResult");
+
+      result.style.display = "block";
+      result.innerHTML = `
+        <strong>روتينكِ المقترح لبشرة ${skin} (${goal}):</strong><br>
+1. غسول لطيف مناسب للبشرة الـ${skin}.<br>
+2. سيروم مركز للـ${goal}.<br>
+3. مرطب مناسب + واقي شمس خلال النهار.
+      `;
+    }
+
+    const optionsByMode = {
+      ingredient: {
+        label: '2. اختاري مكون السيروم الفعال:',
+        summaryTitle: 'المكون الأساسي',
+        items: [
+          { name: 'فيتامين سي', color: '#f6b25e' },
+          { name: 'هيالورونيك أسيد', color: '#7cc6fe' },
+          { name: 'نياسيناميد', color: '#f4c2c2' },
+          { name: 'سنتيلا مهدئة', color: '#8fd3b6' },
+          { name: 'ريتينول لطيف', color: '#e8b86d' }
+        ]
+      },
+      shade: {
+        label: '2. اختاري الدرجة اللونية:',
+        summaryTitle: 'الدرجة',
+        items: [
+          { name: 'وردي باستيل', color: '#f7a8c4' },
+          { name: 'خوخي دافئ', color: '#f4976c' },
+          { name: 'توتي عنابي', color: '#9e2a4b' },
+          { name: 'كرزي غني', color: '#d92638' },
+          { name: 'موف وردي', color: '#b57edc' },
+          { name: 'لؤلؤي شفاف', color: '#fff0f5' }
+        ]
+      },
+      scent: {
+        label: '2. اختاري الرائحة المفضلة:',
+        summaryTitle: 'الرائحة',
+        items: [
+          { name: 'فانيليا دافئة', color: '#f3d5a5' },
+          { name: 'ورد وعود', color: '#e5989b' },
+          { name: 'مسك أبيض ناعم', color: '#edf2f4' },
+          { name: 'توت وفواكه', color: '#e07a9f' },
+          { name: 'كراميل وعنبر', color: '#ddb892' }
+        ]
+      },
+      toner: {
+        label: '2. اختاري خلاصة التونر:',
+        summaryTitle: 'الخلاصة',
+        items: [
+          { name: 'ماء الورد المهدئ', color: '#f6cbd4' },
+          { name: 'شاي أخضر منقّي', color: '#a8d5ba' },
+          { name: 'خلاصة الأرز المرطبة', color: '#f3ece4' },
+          { name: 'خيار منعش', color: '#b7e4c7' }
+        ]
+      },
+      sunscreen: {
+        label: '2. اختاري قوام واقي الشمس:',
+        summaryTitle: 'القوام',
+        items: [
+          { name: 'شفاف خفيف', color: '#fff8eb' },
+          { name: 'لمسة غير لامعة', color: '#f4e6d8' },
+          { name: 'إشراقة ندية', color: '#fde2b8' },
+          { name: 'خوخي خفيف لتوحيد اللون', color: '#f9c5a2' }
+        ]
+      }
+    };
+
+    let selectedProduct = { name: 'سيروم', mode: 'ingredient', shape: 'shape-serum', price: 65 };
+    let selectedVariant = { ...optionsByMode.ingredient.items[0] };
+    let selectedFormula = 'فيزيائية';
+    let currentAngle = 0;
+
+    function openProfileModal() {
+      document.getElementById('profileModal').classList.add('open');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.remove('open');
+    }
+
+    function closeProfileModalOnBg(event) {
+      if (event.target.id === 'profileModal') {
+        closeProfileModal();
+      }
+    }
+
+    function toggleProfilePass() {
+      const passSpan = document.getElementById('profilePassValue');
+      const btn = document.getElementById('toggleProfilePassBtn');
+      const currentUser = JSON.parse(localStorage.getItem('glowtheCurrentUser'));
+      if (!passSpan || !btn || !currentUser) return;
+
+      if (passSpan.dataset.hidden === 'true') {
+        passSpan.textContent = currentUser.pass || '';
+        passSpan.dataset.hidden = 'false';
+        btn.textContent = 'إخفاء';
+      } else {
+        passSpan.textContent = '••••••••';
+        passSpan.dataset.hidden = 'true';
+        btn.textContent = 'إظهار';
+      }
+    }
+
+    function renderUserStatus() {
+      const topBadge = document.getElementById('topUserBadge');
+      const authLink = document.getElementById('authNavLink');
+      const detailsBody = document.getElementById('accountDetailsBody');
+      const cardBtn = document.getElementById('profileCardBtn');
+
+      const loggedIn = localStorage.getItem('glowtheLoggedIn') === 'true';
+      const currentUser = JSON.parse(localStorage.getItem('glowtheCurrentUser'));
+
+      if (loggedIn && currentUser && currentUser.name) {
+        if (topBadge) topBadge.textContent = currentUser.name;
+        if (authLink) authLink.textContent = "تسجيل الخروج";
+        if (cardBtn) cardBtn.textContent = "تسجيل الخروج";
+
+        if (detailsBody) {
+          detailsBody.innerHTML =
+            "<div class='profile-info-row'><strong>الاسم:</strong> " + currentUser.name + "</div>" +
+            "<div class='profile-info-row'><strong>البريد الإلكتروني:</strong> " + (currentUser.email || "-") + "</div>" +
+            "<div class='profile-info-row'><strong>كلمة المرور:</strong> <span id='profilePassValue' data-hidden='true'>••••••••</span> " +
+            "<button type='button' id='toggleProfilePassBtn' onclick='toggleProfilePass()' style='margin-right: 8px; padding: 2px 10px; border-radius: 999px; border: 1px solid #8c3b4b; background: #fff9fa; color: #8c3b4b; font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;'>إظهار</button></div>";
+        }
+      } else {
+        if (topBadge) topBadge.textContent = "زائرة";
+        if (authLink) authLink.textContent = "تسجيل الدخول";
+        if (cardBtn) cardBtn.textContent = "تسجيل الدخول";
+        if (detailsBody) {
+          detailsBody.innerHTML = "<div class='profile-info-row'>أنتِ تتصفحين كزائرة (Guest). سجّلي دخولكِ لعرض بيانات حسابكِ.</div>";
+        }
+      }
+    }
+
+    function logoutUser() {
+      localStorage.setItem('glowtheLoggedIn', 'false');
+      localStorage.removeItem('glowtheCurrentUser');
+    }
+
     function toggleMenu() {
       const toggle = document.getElementById('menuToggle');
       const dropdown = document.getElementById('navDropdown');
@@ -441,7 +467,6 @@
       dropdown.classList.toggle('open');
     }
 
-    // إغلاق القائمة عند الضغط خارجها
     document.addEventListener('click', function (event) {
       const toggle = document.getElementById('menuToggle');
       const dropdown = document.getElementById('navDropdown');
@@ -451,12 +476,264 @@
       }
     });
 
+    function openFeaturePage(pageKey) {
+      document.getElementById('homeContainer').style.display = 'none';
+      document.getElementById('menuToggle').style.display = 'none';
+      document.getElementById('navDropdown').classList.remove('open');
+      document.getElementById('menuToggle').classList.remove('open');
+
+      document.querySelectorAll('.white-feature-page').forEach(p => p.style.display = 'none');
+
+      const target = document.getElementById('page-' + pageKey);
+      if (target) {
+        target.style.display = 'block';
+      }
+
+      if (pageKey === 'ai-routine') {
+        const res = document.getElementById('aiRoutineResult');
+        if (res) {
+          res.style.display = 'none';
+          res.innerHTML = '';
+        }
+      } else if (pageKey === 'custom-product') {
+        renderVariantOptions(false);
+        toggleFormulaSection();
+        updatePreview();
+      } else if (pageKey === 'discount-wheel') {
+        currentAngle = 0;
+        const wheel = document.getElementById('wheel');
+        wheel.style.transition = 'none';
+        wheel.style.transform = 'rotate(0deg)';
+        void wheel.offsetWidth;
+        wheel.style.transition = 'transform 2.5s cubic-bezier(0.15, 0.80, 0.15, 1)';
+        document.getElementById('wheelResult').innerHTML = '';
+        document.getElementById('spinBtn').disabled = false;
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    function goBackHome() {
+      document.querySelectorAll('.white-feature-page').forEach(p => p.style.display = 'none');
+      document.getElementById('homeContainer').style.display = 'flex';
+      document.getElementById('menuToggle').style.display = 'flex';
+      window.scrollTo(0, 0);
+    }
+
+    function toggleFormulaSection() {
+      const groupEl = document.getElementById('sunscreenFormulaGroup');
+      groupEl.style.display = selectedProduct.mode === 'sunscreen' ? 'block' : 'none';
+    }
+
+    function selectFormula(el) {
+      document.querySelectorAll('#formulaOptions .formula-btn').forEach(btn => btn.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedFormula = el.dataset.formula;
+      updatePreview();
+    }
+
+    function renderVariantOptions(resetVariant = true) {
+      const group = optionsByMode[selectedProduct.mode];
+      document.getElementById('secondStepLabel').textContent = group.label;
+
+      if (resetVariant) {
+        selectedVariant = { ...group.items[0] };
+      }
+
+      document.getElementById('variantOptions').innerHTML = group.items.map((item) => `
+        <button type="button" class="variant-btn ${item.name === selectedVariant.name ? 'selected' : ''}"
+          data-name="${item.name}" data-color="${item.color}" onclick="selectVariant(this)">
+          <span class="variant-dot" style="background:${item.color};"></span>
+          <span>${item.name}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectProduct(el) {
+      const prevMode = selectedProduct.mode;
+      document.querySelectorAll('#productOptions .option-chip').forEach(btn => btn.classList.remove('selected'));
+      el.classList.add('selected');
+
+      selectedProduct = {
+        name: el.dataset.name,
+        mode: el.dataset.mode,
+        shape: el.dataset.shape,
+        price: Number(el.dataset.price)
+      };
+
+      if (prevMode !== selectedProduct.mode) {
+        renderVariantOptions(true);
+      }
+
+      toggleFormulaSection();
+      updatePreview();
+    }
+
+    function selectVariant(el) {
+      document.querySelectorAll('#variantOptions .variant-btn').forEach(btn => btn.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedVariant = {
+        name: el.dataset.name,
+        color: el.dataset.color
+      };
+      updatePreview();
+    }
+
+    function updatePreview() {
+      const extraSelect = document.getElementById('extraSelect');
+      const sizeSelect = document.getElementById('sizeSelect');
+      const customName = document.getElementById('labelInput').value.trim();
+
+      const extraText = extraSelect.value;
+      const extraPrice = Number(extraSelect.options[extraSelect.selectedIndex].dataset.price);
+
+      const sizeText = sizeSelect.value;
+      const sizePrice = Number(sizeSelect.options[sizeSelect.selectedIndex].dataset.price);
+
+      const total = selectedProduct.price + extraPrice + sizePrice;
+      const group = optionsByMode[selectedProduct.mode];
+      const isSunscreen = selectedProduct.mode === 'sunscreen';
+
+      document.getElementById('packagingBox').className = `packaging ${selectedProduct.shape}`;
+      document.getElementById('bottleBody').style.backgroundColor = selectedVariant.color;
+      document.getElementById('previewLabel').textContent = customName || `${selectedProduct.name} مخصص`;
+      document.getElementById('previewVariant').textContent = isSunscreen
+        ? `${selectedVariant.name} • ${selectedFormula}`
+        : selectedVariant.name;
+
+      document.getElementById('summaryDetails').innerHTML = `
+        <div><strong>المنتج:</strong> ${selectedProduct.name}</div>
+        <div><strong>${group.summaryTitle}:</strong> ${selectedVariant.name}</div>
+        ${isSunscreen ? `<div><strong>نوع التركيبة:</strong> ${selectedFormula}</div>` : ''}
+        <div><strong>اللمسة الإضافية:</strong> ${extraText}</div>
+        <div><strong>الحجم:</strong> ${sizeText}</div>
+      `;
+      document.getElementById('totalPrice').textContent = total;
+
+      return { total, extraText, sizeText, customName, summaryTitle: group.summaryTitle, isSunscreen };
+    }
+
+    function generateUniquePromoCode(discountPercent) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const savedCodes = JSON.parse(localStorage.getItem('glowtheWheelCodes')) || {};
+      let newCode = "";
+
+      do {
+        let randomPart = "";
+        for (let i = 0; i < 4; i++) {
+          randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        newCode = "GLOW-" + randomPart;
+      } while (savedCodes[newCode]);
+
+      savedCodes[newCode] = discountPercent;
+      localStorage.setItem('glowtheWheelCodes', JSON.stringify(savedCodes));
+      return newCode;
+    }
+
+    function copyWheelCode(code, btnEl) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(function() {});
+      }
+      if (btnEl) {
+        btnEl.textContent = "تم النسخ";
+        setTimeout(() => {
+          btnEl.textContent = "نسخ";
+        }, 1500);
+      }
+    }
+
+    function spinWheel() {
+      const offers = [
+        { text: "مبروك! شحن مجاني لطلبك الثاني", discount: 0 },
+        { text: "مبروك! حصلتِ على خصم 10%", discount: 10 },
+        { text: "مبروك! حصلتِ على هدية خاصة", discount: 0 },
+        { text: "مبروك! حصلتِ على خصم 20%", discount: 20 }
+      ];
+
+      const btn = document.getElementById('spinBtn');
+      const sound = document.getElementById('confettiSound');
+      const resultBox = document.getElementById('wheelResult');
+
+      btn.disabled = true;
+      resultBox.innerHTML = "";
+
+      if (sound) {
+        sound.currentTime = 0;
+      }
+
+      const index = Math.floor(Math.random() * offers.length);
+      const angles = [45, 315, 225, 135];
+      const chosen = offers[index];
+
+      currentAngle += 1800 + (angles[index] - (currentAngle % 360));
+
+      const wheel = document.getElementById('wheel');
+      wheel.style.transform = "rotate(" + currentAngle + "deg)";
+
+      setTimeout(function() {
+        let html = `<div>${chosen.text}</div>`;
+
+        if (chosen.discount > 0) {
+          const generatedCode = generateUniquePromoCode(chosen.discount);
+          html += `
+            <div style="margin-top: 8px; display: inline-flex; align-items: center; gap: 8px; background: #fff9fa; border: 1.5px dashed #8c3b4b; padding: 6px 14px; border-radius: 12px; font-size: 0.92rem; color: #8c3b4b;">
+              <span>كود الخصم: <strong>${generatedCode}</strong></span>
+              <button type="button" onclick="copyWheelCode('${generatedCode}', this)" style="border: none; background: #8c3b4b; color: #fff; padding: 3px 10px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.78rem; font-weight: 700;">نسخ</button>
+            </div>
+          `;
+        }
+
+        resultBox.innerHTML = html;
+        btn.disabled = false;
+
+        if (sound) {
+          sound.currentTime = 0;
+          sound.play().catch(function() {});
+        }
+
+        if (typeof confetti === "function") {
+          confetti({
+            particleCount: 120,
+            spread: 80,
+            origin: { y: 0.6 },
+          });
+        }
+      }, 2500);
+    }
+
     function updateCartCount() {
       const cart = JSON.parse(localStorage.getItem('glowtheCart')) || [];
       const totalQty = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
       document.getElementById('nav-cart-count').textContent = totalQty;
     }
 
+    function addToCart() {
+      const { total, extraText, sizeText, customName, isSunscreen } = updatePreview();
+      const labelPart = customName ? ` - باسم: "${customName}"` : '';
+      const formulaPart = isSunscreen ? `، تركيبة ${selectedFormula}` : '';
+      const fullName = `${selectedProduct.name} مخصص (${selectedVariant.name}${formulaPart}، ${extraText}، ${sizeText})${labelPart}`;
+
+      const cart = JSON.parse(localStorage.getItem('glowtheCart')) || [];
+      cart.push({
+        name: fullName,
+        price: total,
+        qty: 1
+      });
+      localStorage.setItem('glowtheCart', JSON.stringify(cart));
+      updateCartCount();
+
+      const toast = document.getElementById('toastMsg');
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3000);
+    }
+
+    renderUserStatus();
+    renderVariantOptions(true);
+    toggleFormulaSection();
+    updatePreview();
     updateCartCount();
   </script>
 </body>
