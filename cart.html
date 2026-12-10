@@ -93,13 +93,10 @@
         <span><span id="totalAmount">0</span> ر.س</span>
       </div>
 
-      <button type="button" class="primary-btn" id="checkoutBtn" onclick="confirmOrder()">
+      <button type="button" class="primary-btn" id="checkoutBtn" onclick="goToCheckout()">
         إتمام الطلب ←
       </button>
       <div class="order-msg" id="orderMsg">تم تسجيل طلبكِ بنجاح! شكراً لتسوقكِ مع GLOWTHE ✨</div>
-
-      <a href="home.html" class="secondary-link">تصميم منتج مخصص في الرئيسية 💄</a>
-      <a href="home.html" class="secondary-link">العودة للرئيسية</a>
     </aside>
   </main>
 
@@ -203,28 +200,38 @@
       renderCart();
     }
 
-    function confirmOrder() {
+    function calculateTotals(cart) {
+      const subtotal = cart.reduce((sum, item) => {
+        const price = Number(item.price) || 0;
+        const qty = Number(item.qty) || 1;
+        return sum + (price * qty);
+      }, 0);
+
+      const discount = activeDiscountPercent > 0
+        ? Math.round((subtotal * activeDiscountPercent) / 100)
+        : 0;
+
+      const afterDiscount = Math.max(0, subtotal - discount);
+      const shipping = cart.length > 0 ? STANDARD_SHIPPING : 0;
+      const finalTotal = afterDiscount + shipping;
+
+      return {
+        subtotal,
+        discountPercent: activeDiscountPercent,
+        discount,
+        shipping,
+        finalTotal,
+        promoCode: activePromoCode
+      };
+    }
+
+    function goToCheckout() {
       const cart = getCart();
       if (cart.length === 0) return;
 
-      if (activePromoCode) {
-        const wheelCodes = getSavedWheelCodes();
-        delete wheelCodes[activePromoCode];
-        localStorage.setItem('glowtheWheelCodes', JSON.stringify(wheelCodes));
-      }
-
-      localStorage.removeItem('glowtheCart');
-      activePromoCode = "";
-      activeDiscountPercent = 0;
-      document.getElementById('promoInput').value = "";
-      document.getElementById('promoStatus').textContent = "";
-      renderCart();
-
-      const msg = document.getElementById('orderMsg');
-      msg.style.display = 'block';
-      setTimeout(() => {
-        msg.style.display = 'none';
-      }, 4000);
+      const totals = calculateTotals(cart);
+      localStorage.setItem('glowtheCheckoutSummary', JSON.stringify(totals));
+      window.location.href = 'checkout.html';
     }
 
     function escapeHtml(text) {
@@ -253,7 +260,7 @@
             <h3>سلتكِ فارغة حاليًا</h3>
             <p>ابدئي بتصميم منتجكِ المخصص أو استكشفي منتجات GLOWTHE</p>
             <div class="empty-actions">
-              <a href="home.html" class="primary-btn" style="width:auto; padding:10px 22px;">صمّمي منتجكِ الآن ←</a>
+              <a href="products.html" class="primary-btn" style="width:auto; padding:10px 22px;">استكشفي المنتجات ←</a>
               <a href="about.html" class="secondary-link" style="width:auto; margin-top:0; padding:10px 20px;">تعرفي على GLOWTHE</a>
             </div>
           </div>
@@ -269,13 +276,10 @@
       clearBtn.style.display = 'inline-block';
       checkoutBtn.disabled = false;
 
-      let subtotal = 0;
-
       container.innerHTML = cart.map((item, index) => {
         const price = Number(item.price) || 0;
         const qty = Number(item.qty) || 1;
         const itemTotal = price * qty;
-        subtotal += itemTotal;
 
         return `
           <article class="cart-item">
@@ -298,27 +302,22 @@
         `;
       }).join('');
 
+      const totals = calculateTotals(cart);
       const discountRow = document.getElementById('discountRow');
       const discountLabel = document.getElementById('discountLabel');
       const discountAmountEl = document.getElementById('discountAmount');
 
-      let discount = 0;
-      if (activeDiscountPercent > 0) {
-        discount = Math.round((subtotal * activeDiscountPercent) / 100);
+      if (totals.discountPercent > 0) {
         discountRow.style.display = "flex";
-        discountLabel.textContent = `الخصم (${activeDiscountPercent}%)`;
-        discountAmountEl.textContent = discount;
+        discountLabel.textContent = `الخصم (${totals.discountPercent}%)`;
+        discountAmountEl.textContent = totals.discount;
       } else {
         discountRow.style.display = "none";
       }
 
-      const afterDiscount = Math.max(0, subtotal - discount);
-      const shipping = STANDARD_SHIPPING;
-      const finalTotal = afterDiscount + shipping;
-
-      document.getElementById('subtotalAmount').textContent = subtotal;
-      document.getElementById('shippingAmount').textContent = `${shipping} ر.س`;
-      document.getElementById('totalAmount').textContent = finalTotal;
+      document.getElementById('subtotalAmount').textContent = totals.subtotal;
+      document.getElementById('shippingAmount').textContent = `${totals.shipping} ر.س`;
+      document.getElementById('totalAmount').textContent = totals.finalTotal;
     }
 
     renderCart();
