@@ -155,125 +155,127 @@
 
   <!-- صفحة بناء منتج مخصص -->
   <section id="page-custom-product" class="white-feature-page">
-    <button type="button" class="back-btn" onclick="goBackHome()"><span class="arrow-flip">←</span> عودة</button>
+    <div class="custom-page-wrapper">
+      <button type="button" class="back-btn" onclick="goBackHome()"><span class="arrow-flip">←</span> عودة</button>
 
-    <div class="custom-page-header">
-      <h1>صمّمي منتجكِ الخاص</h1>
-      <p>اختاري المنتج، المكون أو الدرجة أو الرائحة، والحجم واكتبي اسمكِ على العبوة</p>
-    </div>
+      <div class="custom-page-header">
+        <h1>صمّمي منتجكِ الخاص</h1>
+        <p>اختاري المنتج، المكون أو الدرجة أو الرائحة، والحجم واكتبي اسمكِ على العبوة</p>
+      </div>
 
-    <div class="builder-layout">
-      <section class="glass-panel">
-        <div class="step-group">
-          <span class="step-label">1. اختاري نوع المنتج:</span>
-          <div class="product-options" id="productOptions">
-            <div class="option-chip selected" data-name="سيروم" data-mode="ingredient" data-shape="shape-serum" data-price="65" onclick="selectProduct(this)">
-              <span class="emoji">💧</span>
-              <span class="title">سيروم</span>
-              <span class="price">65 ر.س</span>
-            </div>
-            <div class="option-chip" data-name="مرطب شفاه" data-mode="shade" data-shape="shape-balm" data-price="35" onclick="selectProduct(this)">
-              <span class="emoji">🫧</span>
-              <span class="title">مرطب شفاه</span>
-              <span class="price">35 ر.س</span>
-            </div>
-            <div class="option-chip" data-name="ليب قلوس" data-mode="shade" data-shape="shape-gloss" data-price="45" onclick="selectProduct(this)">
-              <span class="emoji">✨</span>
-              <span class="title">ليب قلوس</span>
-              <span class="price">45 ر.س</span>
-            </div>
-            <div class="option-chip" data-name="تنت" data-mode="shade" data-shape="shape-tint" data-price="48" onclick="selectProduct(this)">
-              <span class="emoji">🍒</span>
-              <span class="title">تنت</span>
-              <span class="price">48 ر.س</span>
-            </div>
-            <div class="option-chip" data-name="بلشر" data-mode="shade" data-shape="shape-blush" data-price="55" onclick="selectProduct(this)">
-              <span class="emoji">🌸</span>
-              <span class="title">بلشر</span>
-              <span class="price">55 ر.س</span>
-            </div>
-            <div class="option-chip" data-name="بودي ميست" data-mode="scent" data-shape="shape-mist" data-price="52" onclick="selectProduct(this)">
-              <span class="emoji">🌬️</span>
-              <span class="title">بودي ميست</span>
-              <span class="price">52 ر.س</span>
-            </div>
-            <div class="option-chip" data-name="تونر" data-mode="toner" data-shape="shape-toner" data-price="46" onclick="selectProduct(this)">
-              <span class="emoji">🌿</span>
-              <span class="title">تونر</span>
-              <span class="price">46 ر.س</span>
-            </div>
-            <div class="option-chip" data-name="واقي شمس" data-mode="sunscreen" data-shape="shape-sunscreen" data-price="58" onclick="selectProduct(this)">
-              <span class="emoji">☀️</span>
-              <span class="title">واقي شمس</span>
-              <span class="price">58 ر.س</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="step-group">
-          <span class="step-label" id="secondStepLabel">2. اختاري مكون السيروم الفعال:</span>
-          <div class="variant-options" id="variantOptions"></div>
-        </div>
-
-        <div class="step-group" id="sunscreenFormulaGroup" style="display: none;">
-          <span class="step-label">نوع تركيبة واقي الشمس:</span>
-          <div class="formula-options" id="formulaOptions">
-            <button type="button" class="formula-btn selected" data-formula="فيزيائية" onclick="selectFormula(this)">فيزيائية (معدنية)</button>
-            <button type="button" class="formula-btn" data-formula="كيميائية" onclick="selectFormula(this)">كيميائية</button>
-          </div>
-        </div>
-
-        <div class="step-group">
-          <label class="step-label" for="extraSelect">3. اختاري لمسة إضافية:</label>
-          <select id="extraSelect" class="custom-select" onchange="updatePreview()">
-            <option value="لمسة شيمر ناعمة" data-price="8">لمسة شيمر ناعمة (+8 ر.س)</option>
-            <option value="تركيبة ثبات مضاعفة" data-price="12">تركيبة ثبات مضاعفة (+12 ر.س)</option>
-            <option value="خلاصة مهدئة للبشرة" data-price="6">خلاصة مهدئة للبشرة (+6 ر.س)</option>
-            <option value="بدون إضافة" data-price="0">بدون إضافة (+0 ر.س)</option>
-          </select>
-        </div>
-
-        <div class="step-group">
-          <label class="step-label" for="sizeSelect">4. اختاري الحجم:</label>
-          <select id="sizeSelect" class="custom-select" onchange="updatePreview()">
-            <option value="حجم قياسي" data-price="0">حجم قياسي (+0 ر.س)</option>
-            <option value="حجم كبير" data-price="20">حجم كبير (+20 ر.س)</option>
-          </select>
-        </div>
-
-        <div class="step-group" style="margin-bottom: 0;">
-          <label class="step-label" for="labelInput">5. اكتبي اسمكِ أو عبارة قصيرة على العبوة (اختياري):</label>
-          <input type="text" id="labelInput" class="custom-input" placeholder="مثال: May's Glow" maxlength="18" oninput="updatePreview()">
-        </div>
-      </section>
-
-      <aside class="glass-panel preview-panel">
-        <h2 style="font-size: 1.15rem; font-weight: 800;">معاينة منتجكِ</h2>
-
-        <div class="bottle-stage">
-          <div class="packaging shape-serum" id="packagingBox">
-            <div class="pack-top"></div>
-            <div class="pack-neck"></div>
-            <div class="pack-body" id="bottleBody">
-              <div class="bottle-label">
-                <div class="bottle-brand">GLOWTHE</div>
-                <div class="bottle-custom-name" id="previewLabel">سيروم مخصص</div>
-                <div class="bottle-sub" id="previewVariant">فيتامين سي</div>
+      <div class="builder-layout">
+        <section class="glass-panel">
+          <div class="step-group">
+            <span class="step-label">1. اختاري نوع المنتج:</span>
+            <div class="product-options" id="productOptions">
+              <div class="option-chip selected" data-name="سيروم" data-mode="ingredient" data-shape="shape-serum" data-price="65" onclick="selectProduct(this)">
+                <span class="emoji">💧</span>
+                <span class="title">سيروم</span>
+                <span class="price">65 ر.س</span>
+              </div>
+              <div class="option-chip" data-name="مرطب شفاه" data-mode="shade" data-shape="shape-balm" data-price="35" onclick="selectProduct(this)">
+                <span class="emoji">🫧</span>
+                <span class="title">مرطب شفاه</span>
+                <span class="price">35 ر.س</span>
+              </div>
+              <div class="option-chip" data-name="ليب قلوس" data-mode="shade" data-shape="shape-gloss" data-price="45" onclick="selectProduct(this)">
+                <span class="emoji">✨</span>
+                <span class="title">ليب قلوس</span>
+                <span class="price">45 ر.س</span>
+              </div>
+              <div class="option-chip" data-name="تنت" data-mode="shade" data-shape="shape-tint" data-price="48" onclick="selectProduct(this)">
+                <span class="emoji">🍒</span>
+                <span class="title">تنت</span>
+                <span class="price">48 ر.س</span>
+              </div>
+              <div class="option-chip" data-name="بلشر" data-mode="shade" data-shape="shape-blush" data-price="55" onclick="selectProduct(this)">
+                <span class="emoji">🌸</span>
+                <span class="title">بلشر</span>
+                <span class="price">55 ر.س</span>
+              </div>
+              <div class="option-chip" data-name="بودي ميست" data-mode="scent" data-shape="shape-mist" data-price="52" onclick="selectProduct(this)">
+                <span class="emoji">🌬️</span>
+                <span class="title">بودي ميست</span>
+                <span class="price">52 ر.س</span>
+              </div>
+              <div class="option-chip" data-name="تونر" data-mode="toner" data-shape="shape-toner" data-price="46" onclick="selectProduct(this)">
+                <span class="emoji">🌿</span>
+                <span class="title">تونر</span>
+                <span class="price">46 ر.س</span>
+              </div>
+              <div class="option-chip" data-name="واقي شمس" data-mode="sunscreen" data-shape="shape-sunscreen" data-price="58" onclick="selectProduct(this)">
+                <span class="emoji">☀️</span>
+                <span class="title">واقي شمس</span>
+                <span class="price">58 ر.س</span>
               </div>
             </div>
-            <div class="pack-base"></div>
           </div>
-        </div>
 
-        <div class="summary-details" id="summaryDetails"></div>
+          <div class="step-group">
+            <span class="step-label" id="secondStepLabel">2. اختاري مكون السيروم الفعال:</span>
+            <div class="variant-options" id="variantOptions"></div>
+          </div>
 
-        <div class="total-box">
-          الإجمالي: <span id="totalPrice">73</span> ر.س
-        </div>
+          <div class="step-group" id="sunscreenFormulaGroup" style="display: none;">
+            <span class="step-label">نوع تركيبة واقي الشمس:</span>
+            <div class="formula-options" id="formulaOptions">
+              <button type="button" class="formula-btn selected" data-formula="فيزيائية" onclick="selectFormula(this)">فيزيائية (معدنية)</button>
+              <button type="button" class="formula-btn" data-formula="كيميائية" onclick="selectFormula(this)">كيميائية</button>
+            </div>
+          </div>
 
-        <button type="button" class="add-cart-btn" onclick="addToCart()">أضيفي المنتج إلى السلة 🛒</button>
-        <div class="toast-msg" id="toastMsg">تمت إضافة منتجكِ المخصص إلى السلة بنجاح!</div>
-      </aside>
+          <div class="step-group">
+            <label class="step-label" for="extraSelect">3. اختاري لمسة إضافية:</label>
+            <select id="extraSelect" class="custom-select" onchange="updatePreview()">
+              <option value="لمسة شيمر ناعمة" data-price="8">لمسة شيمر ناعمة (+8 ر.س)</option>
+              <option value="تركيبة ثبات مضاعفة" data-price="12">تركيبة ثبات مضاعفة (+12 ر.س)</option>
+              <option value="خلاصة مهدئة للبشرة" data-price="6">خلاصة مهدئة للبشرة (+6 ر.س)</option>
+              <option value="بدون إضافة" data-price="0">بدون إضافة (+0 ر.س)</option>
+            </select>
+          </div>
+
+          <div class="step-group">
+            <label class="step-label" for="sizeSelect">4. اختاري الحجم:</label>
+            <select id="sizeSelect" class="custom-select" onchange="updatePreview()">
+              <option value="حجم قياسي" data-price="0">حجم قياسي (+0 ر.س)</option>
+              <option value="حجم كبير" data-price="20">حجم كبير (+20 ر.س)</option>
+            </select>
+          </div>
+
+          <div class="step-group" style="margin-bottom: 0;">
+            <label class="step-label" for="labelInput">5. اكتبي اسمكِ أو عبارة قصيرة على العبوة (اختياري):</label>
+            <input type="text" id="labelInput" class="custom-input" placeholder="مثال: May's Glow" maxlength="18" oninput="updatePreview()">
+          </div>
+        </section>
+
+        <aside class="glass-panel preview-panel">
+          <h2 style="font-size: 1.15rem; font-weight: 800; margin-top: 0;">معاينة منتجكِ</h2>
+
+          <div class="bottle-stage">
+            <div class="packaging shape-serum" id="packagingBox">
+              <div class="pack-top"></div>
+              <div class="pack-neck"></div>
+              <div class="pack-body" id="bottleBody">
+                <div class="bottle-label">
+                  <div class="bottle-brand">GLOWTHE</div>
+                  <div class="bottle-custom-name" id="previewLabel">سيروم مخصص</div>
+                  <div class="bottle-sub" id="previewVariant">فيتامين سي</div>
+                </div>
+              </div>
+              <div class="pack-base"></div>
+            </div>
+          </div>
+
+          <div class="summary-details" id="summaryDetails"></div>
+
+          <div class="total-box">
+            الإجمالي: <span id="totalPrice">73</span> ر.س
+          </div>
+
+          <button type="button" class="add-cart-btn" onclick="addToCart()">أضيفي المنتج إلى السلة 🛒</button>
+          <div class="toast-msg" id="toastMsg">تمت إضافة منتجكِ المخصص إلى السلة بنجاح!</div>
+        </aside>
+      </div>
     </div>
   </section>
 
@@ -285,8 +287,93 @@
 
   <!-- صفحة إعادة التدوير -->
   <section id="page-recycle" class="white-feature-page">
-    <button type="button" class="back-btn" onclick="goBackHome()"><span class="arrow-flip">←</span> عودة</button>
-    <!-- هنا حط كودك -->
+    <div class="recycle-wrapper">
+      <button type="button" class="back-btn" onclick="goBackHome()"><span class="arrow-flip">←</span> عودة</button>
+
+      <section class="rc-card rc-hero">
+        <h1>أعيدي تدوير منتجاتك</h1>
+        <p>ساهمي في الاستدامة واستبدلي عبواتك الفارغة لتكسبين نقاط وهدايا تيستر لطلبك القادم وتشاركي في تقليل الأثر البيئي.</p>
+        <div class="rc-note"><strong>تنظيف العبوة:</strong> شطفي العبوة من الداخل، وجففيها جيداً، وأزيلي أي بقايا أو ملصقات قبل التسليم.</div>
+      </section>
+
+      <section class="rc-card">
+        <h2>عبواتك لها قيمة</h2>
+        <div class="bar-wrap">
+          <div class="bar-top">
+            <span id="goalText">باقي لك 5 عبوات لربح تيستر مجاني ✨</span>
+            <span id="countText">0 / 5</span>
+          </div>
+          <div class="track"><div class="fill" id="barFill"></div></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="box" id="t5"><span>5 عبوات</span><span class="badge">تيستر عناية مجاني ✨</span></div>
+          <div class="box" id="t10"><span>10 عبوات</span><span class="badge">ميني منتج + تيستر 🎁</span></div>
+          <div class="box" id="t15"><span>15 عبوة</span><span class="badge">بكج تيستر مميز + نقاط 🌟</span></div>
+        </div>
+
+        <div class="panel">
+          <h3>قيمة المكافآت</h3>
+          <div class="row-line"><span>لكل عبوة</span><span class="badge">6 نقاط</span></div>
+          <div class="row-line"><span>نظام الهدايا</span><span class="badge">تيستر / ميني منتج</span></div>
+          <div class="row-line"><span>حالة الطلب</span><span class="ok">تُحتسب فور التأكيد</span></div>
+        </div>
+      </section>
+
+      <form id="recycleForm">
+        <div class="side-by-side">
+          <section class="rc-card">
+            <div class="game-head">
+              <h2>تحدي فرز العبوات</h2>
+              <div>
+                <span class="badge" id="qCounter">سؤال 1 من 7</span>
+                <span class="badge" id="bonusBadge">نقاط التحدي: 0</span>
+              </div>
+            </div>
+
+            <div class="arena" id="arena">
+              <img class="photo" id="qImg" src="" alt="صورة العبوة" />
+              <div id="qTitle" style="font-weight:700; font-size:1rem;"></div>
+              <div id="qDesc" style="color:#6b525c; font-size:0.88rem;"></div>
+              <div class="actions">
+                <button type="button" class="rc-action-btn btn-green" id="readyBtn">جاهزة للتدوير</button>
+                <button type="button" class="rc-action-btn btn-pink" id="cleanBtn">تحتاج تنظيف أولاً</button>
+              </div>
+              <div class="feedback" id="feedback">
+                <div id="fbTitle" style="font-weight:700;"></div>
+                <div id="fbText" style="margin-top:4px;"></div>
+                <button type="button" class="rc-action-btn btn-dark" id="nextBtn" style="margin-top:8px;">التالي</button>
+              </div>
+            </div>
+
+            <div class="finish" id="finishBox">
+              <div class="badge" id="medalBadge" style="font-size:0.92rem; padding:5px 12px;"></div>
+              <div id="finishScore" style="font-weight:700; margin:10px 0 8px;"></div>
+              <button type="button" class="rc-action-btn btn-pink" id="restartBtn">إعادة التحدي</button>
+            </div>
+          </section>
+
+          <section class="rc-card">
+            <h2>طلب إرجاع عبوات</h2>
+            <div class="items-grid" id="itemsGrid"></div>
+          </section>
+        </div>
+
+        <section class="rc-card">
+          <h2>ملخص الطلب والمكافآت</h2>
+          <div class="points-box">
+            <div class="row-line"><span>إجمالي العبوات المختارة:</span><strong id="totalQtyVal">0 عبوة</strong></div>
+            <div class="row-line"><span>نقاط العبوات:</span><strong id="basePts">0 نقطة</strong></div>
+            <div class="row-line"><span>نقاط تحدي الفرز:</span><strong id="bonusPts">0 نقطة</strong></div>
+            <div class="row-line"><span>إجمالي النقاط:</span><strong id="totalPts">0 نقطة</strong></div>
+            <div class="row-line"><span>الهدية / التيستر المستحق:</span><strong id="giftVal">باقي لك 5 عبوات لتيستر مجاني</strong></div>
+          </div>
+
+          <button type="submit" class="submit-btn">تأكيد الطلب</button>
+          <div class="msg" id="recycleMsg"></div>
+        </section>
+      </form>
+    </div>
   </section>
 
   <!-- صفحة عجلة التخفيضات -->
@@ -499,6 +586,10 @@
         renderVariantOptions(false);
         toggleFormulaSection();
         updatePreview();
+      } else if (pageKey === 'recycle') {
+        renderRecycleProducts();
+        showRecycleQuestion();
+        updateRecycleUI();
       } else if (pageKey === 'discount-wheel') {
         currentAngle = 0;
         const wheel = document.getElementById('wheel');
@@ -612,6 +703,185 @@
 
       return { total, extraText, sizeText, customName, summaryTitle: group.summaryTitle, isSunscreen };
     }
+
+    /* قسم إعادة التدوير */
+    const recycleProducts = [
+      'عبوات فاونديشن', 'عبوات كونسيلر', 'عبوات تينت قلو ميلك', 'عبوات كومباكت باودر',
+      'عبوات لوس باودر', 'عبوات الايشادو', 'عبوات هايلايتر باودر', 'عبوات بلاشر',
+      'عبوات برونزر', 'عبوات مسكرا', 'عبوات هايلايتر ستيك', 'عبوات قلوس'
+    ];
+
+    const recycleState = recycleProducts.map((name, i) => ({
+      name,
+      checked: i === 0,
+      qty: i === 0 ? 1 : 0
+    }));
+
+    const recycleQuestions = [
+      { title: 'عبوة فاونديشن', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'فاونديشن فاضي.jpeg', ready: true, why: 'العبوة جاهزة للتدوير لأنها نظيفة ومرتبة.' },
+      { title: 'عبوة بقايا منتج', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'تنت فاضي.jpg', ready: false, why: 'تحتاج تنظيف أولاً لأن فيها آثار منتج واضحة.' },
+      { title: 'كومباكت باودر', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'باودر فاضي.jpg', ready: true, why: 'جاهزة للتدوير لأنها نظيفة وخالية من البقايا.' },
+      { title: 'كونسيلر', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'كونسيلر فاضي.jpg', ready: false, why: 'تحتاج تنظيف أولاً بسبب وجود بقايا واضحة على العبوة والأداة.' },
+      { title: 'عبوة بلاشر', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'بلاشر فاضي.jpg', ready: true, why: 'جاهزة للتدوير لأنها خالية من البقايا ومجففة جيداً.' },
+      { title: 'عبوة مسكرا', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'مسكرا فاضي.jpg', ready: false, why: 'تحتاج تنظيف أولاً لوجود آثار واضحة داخل الفوهة أو على الأداة.' },
+      { title: 'عبوة قلوس', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'قلوس فاضي.jpg', ready: true, why: 'جاهزة للتدوير بعد شطفها وتجفيفها وخلوها من البقايا.' }
+    ];
+
+    let rcBonus = 0, rcRightCount = 0, rcIdx = 0, rcAnswered = false;
+
+    function getRecycleTotalQty() {
+      return recycleState.reduce((sum, item) => sum + (item.checked ? item.qty : 0), 0);
+    }
+
+    function getRecycleGift(n) {
+      if (n >= 15) return 'بكج تيستر مميز + ميني منتج هدية 🌟';
+      if (n >= 10) return 'هدية ميني منتج + تيستر عناية 🎁';
+      if (n >= 5) return 'تيستر منتج عناية مجاني ✨';
+      return `باقي لك ${5 - n} عبوات لتيستر مجاني`;
+    }
+
+    function renderRecycleProducts() {
+      const grid = document.getElementById('itemsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      recycleState.forEach((item, i) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <label class="item-check">
+            <input type="checkbox" ${item.checked ? 'checked' : ''} data-i="${i}" />
+            <span>${item.name}</span>
+          </label>
+          <div class="mini-qty">
+            <button type="button" class="mini-btn" data-minus="${i}">-</button>
+            <span class="mini-val">${item.qty}</span>
+            <button type="button" class="mini-btn" data-plus="${i}">+</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.onchange = () => {
+          const i = Number(cb.dataset.i);
+          recycleState[i].checked = cb.checked;
+          if (cb.checked && recycleState[i].qty === 0) recycleState[i].qty = 1;
+          renderRecycleProducts();
+          updateRecycleUI();
+        };
+      });
+
+      grid.querySelectorAll('[data-minus]').forEach(btn => {
+        btn.onclick = () => {
+          const i = Number(btn.dataset.minus);
+          if (recycleState[i].qty > 0) {
+            recycleState[i].qty--;
+            recycleState[i].checked = recycleState[i].qty > 0;
+            renderRecycleProducts();
+            updateRecycleUI();
+          }
+        };
+      });
+
+      grid.querySelectorAll('[data-plus]').forEach(btn => {
+        btn.onclick = () => {
+          const i = Number(btn.dataset.plus);
+          recycleState[i].qty++;
+          recycleState[i].checked = true;
+          renderRecycleProducts();
+          updateRecycleUI();
+        };
+      });
+    }
+
+    function updateRecycleUI() {
+      const totalQty = getRecycleTotalQty();
+      const base = totalQty * 6;
+      document.getElementById('totalQtyVal').textContent = `${totalQty} عبوة`;
+      document.getElementById('basePts').textContent = `${base} نقاط`;
+      document.getElementById('bonusPts').textContent = `${rcBonus} نقطة`;
+      document.getElementById('totalPts').textContent = `${base + rcBonus} نقاط`;
+      document.getElementById('giftVal').textContent = getRecycleGift(totalQty);
+      document.getElementById('bonusBadge').textContent = `نقاط التحدي: ${rcBonus}`;
+
+      document.getElementById('t5').classList.toggle('active', totalQty >= 5);
+      document.getElementById('t10').classList.toggle('active', totalQty >= 10);
+      document.getElementById('t15').classList.toggle('active', totalQty >= 15);
+
+      const target = totalQty < 5 ? 5 : totalQty < 10 ? 10 : 15;
+      const pct = Math.min(100, (totalQty / target) * 100);
+      const barFill = document.getElementById('barFill');
+      barFill.style.width = `${pct}%`;
+      barFill.classList.toggle('done', totalQty >= 5);
+      document.getElementById('countText').textContent = `${totalQty} / ${target}`;
+      document.getElementById('goalText').textContent = totalQty >= 15
+        ? 'وصلتِ لأعلى مستوى هدايا تيستر 🌟'
+        : `باقي لك ${Math.max(0, target - totalQty)} عبوة للوصول إلى مستوى ${target} عبوات`;
+    }
+
+    function showRecycleQuestion() {
+      rcAnswered = false;
+      const q = recycleQuestions[rcIdx];
+      document.getElementById('qCounter').textContent = `سؤال ${rcIdx + 1} من ${recycleQuestions.length}`;
+      document.getElementById('qImg').src = encodeURIComponent(q.file);
+      document.getElementById('qTitle').textContent = q.title;
+      document.getElementById('qDesc').textContent = q.desc;
+      const fb = document.getElementById('feedback');
+      fb.className = 'feedback';
+      fb.style.display = 'none';
+      document.getElementById('nextBtn').textContent = rcIdx === recycleQuestions.length - 1 ? 'النتيجة والشارة' : 'التالي';
+    }
+
+    function answerRecycleQuestion(choice) {
+      if (rcAnswered) return;
+      rcAnswered = true;
+      const q = recycleQuestions[rcIdx];
+      const ok = choice === q.ready;
+      if (ok) { rcRightCount++; rcBonus += 5; }
+      const fb = document.getElementById('feedback');
+      fb.style.display = 'block';
+      fb.className = `feedback ${ok ? 'right' : 'wrong'}`;
+      document.getElementById('fbTitle').textContent = ok ? 'إجابة صحيحة (+5 نقاط)' : 'تحتاج مراجعة (0 نقطة)';
+      document.getElementById('fbText').textContent = q.why;
+      updateRecycleUI();
+    }
+
+    document.getElementById('readyBtn').onclick = () => answerRecycleQuestion(true);
+    document.getElementById('cleanBtn').onclick = () => answerRecycleQuestion(false);
+
+    document.getElementById('nextBtn').onclick = () => {
+      if (rcIdx < recycleQuestions.length - 1) { rcIdx++; showRecycleQuestion(); }
+      else {
+        document.getElementById('arena').style.display = 'none';
+        document.getElementById('finishBox').style.display = 'block';
+        document.getElementById('medalBadge').textContent = rcRightCount === recycleQuestions.length ? '👑 خبيرة التدوير' : '🌸 بطلة التدوير';
+        document.getElementById('finishScore').textContent = `أجبتِ صح على ${rcRightCount} من ${recycleQuestions.length} — نقاط التحدي: ${rcBonus} نقطة`;
+      }
+    };
+
+    document.getElementById('restartBtn').onclick = () => {
+      rcIdx = 0;
+      rcBonus = 0;
+      rcRightCount = 0;
+      document.getElementById('finishBox').style.display = 'none';
+      document.getElementById('arena').style.display = 'block';
+      showRecycleQuestion();
+      updateRecycleUI();
+    };
+
+    document.getElementById('recycleForm').onsubmit = (e) => {
+      e.preventDefault();
+      const chosen = recycleState.filter(item => item.checked && item.qty > 0);
+      const msg = document.getElementById('recycleMsg');
+      msg.style.display = 'block';
+      if (!chosen.length) {
+        msg.textContent = 'اختاري نوع عبوة واحد على الأقل وحددي عدده.';
+        return;
+      }
+      const totalQty = getRecycleTotalQty();
+      const summary = chosen.map(item => `${item.name} (${item.qty})`).join('، ');
+      msg.textContent = `تم تأكيد طلب إرجاع (${totalQty}) عبوة: ${summary} — النقاط: ${totalQty * 6 + rcBonus} والهدية: ${getRecycleGift(totalQty)}.`;
+    };
 
     function generateUniquePromoCode(discountPercent) {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -734,6 +1004,9 @@
     renderVariantOptions(true);
     toggleFormulaSection();
     updatePreview();
+    renderRecycleProducts();
+    showRecycleQuestion();
+    updateRecycleUI();
     updateCartCount();
   </script>
 </body>
