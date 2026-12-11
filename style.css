@@ -519,6 +519,346 @@ body.home-page {
   display: none;
 }
 
+/* ==================== صفحة إعادة التدوير ==================== */
+.recycle-page-wrapper {
+  max-width: 780px;
+  margin: 10px auto 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.recycle-header {
+  text-align: center;
+  padding: 0 12px;
+}
+
+.recycle-header h1 {
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+  color: #262223;
+  margin-bottom: 6px;
+}
+
+.recycle-header p {
+  font-size: 0.92rem;
+  color: #5b5254;
+  font-weight: 600;
+}
+
+.recycle-card {
+  background: #fff9fa;
+  border: 1.5px solid #ebd0d5;
+  border-radius: 24px;
+  padding: 24px 22px;
+  box-shadow: 0 10px 26px rgba(90, 65, 70, 0.08);
+}
+
+.recycle-card h2 {
+  color: #8c3b4b;
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.recycle-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.recycle-card-top h2 {
+  margin-bottom: 0;
+}
+
+.recycle-badge {
+  background: #ffffff;
+  border: 1px solid #e5b8c5;
+  color: #8c3b4b;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.recycle-quiz-box {
+  background: #ffffff;
+  border: 1px solid #ebd0d5;
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+}
+
+.recycle-quiz-img {
+  width: 100%;
+  max-width: 260px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid #ebd0d5;
+  margin: 0 auto 12px;
+  display: block;
+}
+
+.recycle-quiz-box h3 {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #2b2627;
+  margin-bottom: 4px;
+}
+
+.recycle-quiz-box p {
+  font-size: 0.88rem;
+  color: #6e525a;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.recycle-quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-recycle-green,
+.btn-recycle-pink,
+.btn-recycle-dark {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-recycle-green {
+  background-color: #2d6a4f;
+  color: #ffffff;
+}
+
+.btn-recycle-green:hover {
+  background-color: #23543e;
+  transform: translateY(-1px);
+}
+
+.btn-recycle-pink {
+  background-color: #f4b6c2;
+  color: #2b2627;
+  border: 1px solid #e295a5;
+}
+
+.btn-recycle-pink:hover {
+  background-color: #e295a5;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-recycle-dark {
+  background-color: #8c3b4b;
+  color: #ffffff;
+  margin-top: 12px;
+}
+
+.btn-recycle-dark:hover {
+  background-color: #732d3b;
+}
+
+.recycle-feedback {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px dashed #8c3b4b;
+  background: #fff9fa;
+  text-align: center;
+}
+
+.recycle-feedback.right {
+  border-color: #2d6a4f;
+  background: #f2fbf5;
+}
+
+.recycle-feedback.wrong {
+  border-color: #9e2a4b;
+  background: #fff4f6;
+}
+
+.recycle-fb-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #2b2627;
+  margin-bottom: 4px;
+}
+
+.recycle-fb-text {
+  font-size: 0.86rem;
+  color: #5c434a;
+  font-weight: 600;
+}
+
+.recycle-bar-wrap {
+  background: #ffffff;
+  border: 1px solid #ebd0d5;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+
+.recycle-bar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #3d2b30;
+  margin-bottom: 8px;
+}
+
+.recycle-track {
+  width: 100%;
+  height: 12px;
+  background: #f4dce0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.recycle-fill {
+  height: 100%;
+  width: 20%;
+  background: #8c3b4b;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.recycle-type-qty {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 14px;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+.recycle-type-qty label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #3d2b30;
+  margin-bottom: 6px;
+}
+
+.recycle-type-qty select {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1.5px solid #e5b8c5;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2b2627;
+}
+
+.recycle-qty-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1.5px solid #e5b8c5;
+  border-radius: 14px;
+  padding: 5px 10px;
+}
+
+.recycle-qty-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: #f4dce0;
+  color: #8c3b4b;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.recycle-qty-btn:hover {
+  background: #8c3b4b;
+  color: #ffffff;
+}
+
+#recycleQty {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #2b2627;
+}
+
+.recycle-points-box {
+  background: #ffffff;
+  border: 1px solid #ebd0d5;
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.recycle-row-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px dashed #ebd0d5;
+  font-size: 0.9rem;
+  color: #4f4749;
+  font-weight: 600;
+}
+
+.recycle-row-line:last-child {
+  border-bottom: none;
+}
+
+.recycle-row-line strong {
+  color: #8c3b4b;
+  font-weight: 800;
+}
+
+.recycle-submit-btn {
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: none;
+  background: #8c3b4b;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(140, 59, 75, 0.24);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.recycle-submit-btn:hover {
+  background: #732d3b;
+  transform: translateY(-1px);
+}
+
+.recycle-msg {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px dashed #8c3b4b;
+  color: #2d6a4f;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: center;
+}
+
 /* عجلة التخفيضات */
 .wheel-page-wrapper {
   text-align: center;
@@ -1840,6 +2180,7 @@ body.login-page .eye {
   .profile-trigger-btn { top: 16px; left: 16px; height: 42px; padding: 0 12px; font-size: 0.82rem; }
   .menu-toggle { top: 16px; right: 16px; width: 42px; height: 42px; }
   .nav-dropdown { top: 66px; right: 16px; }
+  .recycle-type-qty { grid-template-columns: 1fr; }
 
   .grid {
     margin: 28px auto 40px;
