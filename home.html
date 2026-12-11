@@ -286,7 +286,84 @@
   <!-- صفحة إعادة التدوير -->
   <section id="page-recycle" class="white-feature-page">
     <button type="button" class="back-btn" onclick="goBackHome()"><span class="arrow-flip">←</span> عودة</button>
-    <!-- هنا حط كودك -->
+   <section id="page-recycle" class="white-feature-page">
+  <button type="button" class="back-btn" onclick="goBackHome()">
+    <span class="arrow-flip">➔</span>
+  </button>
+
+  <div class="page-header">
+    <h1>من عبوة فارغة إلى إشراقة جديدة</h1>
+    <p>رجعي عبوات منتجاتك الفارغة وشاركي في حماية البيئة واكسبي نقاط وهدايا.</p>
+  </div>
+
+  <!-- قسم التحدي -->
+  <div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+      <h2 style="margin:0;">تحدي فرز العبوات</h2>
+      <span class="badge" id="qCounter">سؤال 1 من 4</span>
+    </div>
+
+    <div style="text-align: center; padding: 15px; border: 1px dashed #e5b7cc; border-radius: 12px; background: #fffbfd;">
+      <img id="qImg" src="" alt="صورة العبوة" style="width: 150px; height: 150px; object-fit: cover; border-radius: 12px; margin-bottom: 10px;" />
+      <h3 id="qTitle" style="margin: 0 0 5px; color: #9e2a5b;"></h3>
+      <p id="qDesc" style="color: #6c525c; font-size: 0.9rem; margin-bottom: 15px;"></p>
+
+      <div style="display: flex; justify-content: center; gap: 10px;">
+        <button type="button" class="btn-green" onclick="answerRecycle(true)">جاهزة للتدوير</button>
+        <button type="button" class="btn-pink" onclick="answerRecycle(false)">تحتاج تنظيف أولاً</button>
+      </div>
+
+      <div id="recycleFb" style="display: none; margin-top: 15px; padding: 10px; border-radius: 10px; font-size: 0.9rem;">
+        <div id="fbTitle" style="font-weight: 700;"></div>
+        <div id="fbText" style="margin-top: 4px;"></div>
+        <button type="button" class="btn-dark" id="nextQBtn" onclick="nextQuestion()" style="margin-top: 10px;">التالي</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- قسم الحاسبة والطلب -->
+  <div class="card" style="margin-top: 20px;">
+    <h2>حاسبة النقاط والهدايا</h2>
+    <div class="bar-wrap">
+      <div class="bar-top">
+        <span id="goalText">باقي لك 4 عبوات لربح تيستر مجاني ✨</span>
+        <span id="countText">1 / 5</span>
+      </div>
+      <div class="track"><div class="fill" id="barFill"></div></div>
+    </div>
+
+    <form id="recycleForm" onsubmit="submitRecycleOrder(event)">
+      <div class="type-qty">
+        <div>
+          <label>نوع العبوة</label>
+          <select id="recycleType">
+            <option>عبوات فاونديشن زجاجية</option>
+            <option>عبوات كونسيلر وأحمر شفاه</option>
+            <option>عبوات بودرة ومرطبات</option>
+          </select>
+        </div>
+        <div>
+          <label>العدد</label>
+          <div class="qty-box">
+            <button type="button" class="qty-btn" onclick="changeQty(-1)">-</button>
+            <span id="recycleQty" style="font-weight:700;">1</span>
+            <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="points-box">
+        <div class="row-line"><span>نقاط العبوات:</span><strong id="recycleBasePts">6 نقاط</strong></div>
+        <div class="row-line"><span>نقاط تحدي الفرز:</span><strong id="recycleBonusPts">0 نقطة</strong></div>
+        <div class="row-line"><span>إجمالي النقاط:</span><strong id="recycleTotalPts">6 نقاط</strong></div>
+        <div class="row-line"><span>الهدية / التيستر المستحق:</span><strong id="recycleGiftVal">باقي لك 4 عبوات لتيستر مجاني</strong></div>
+      </div>
+
+      <button type="submit" class="submit-btn">تأكيد الطلب</button>
+    </form>
+    <div id="recycleMsg" style="display:none; margin-top:12px; padding:12px; border-radius:11px; background:#edf9f1; color:#1b6b3a;"></div>
+  </div>
+</section>
   </section>
 
   <!-- صفحة عجلة التخفيضات -->
