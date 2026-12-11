@@ -286,7 +286,81 @@
   <!-- صفحة إعادة التدوير -->
   <section id="page-recycle" class="white-feature-page">
     <button type="button" class="back-btn" onclick="goBackHome()"><span class="arrow-flip">←</span> عودة</button>
-    <!-- هنا حط كودك -->
+
+    <div class="recycle-page-wrapper">
+      <div class="recycle-header">
+        <h1>من عبوة فارغة إلى إشراقة جديدة</h1>
+        <p>رجعي عبوات منتجاتك الفارغة وشاركي في حماية البيئة واكسبي نقاط وهدايا.</p>
+      </div>
+
+      <!-- قسم التحدي -->
+      <div class="recycle-card">
+        <div class="recycle-card-top">
+          <h2>تحدي فرز العبوات</h2>
+          <span class="recycle-badge" id="qCounter">سؤال 1 من 4</span>
+        </div>
+
+        <div class="recycle-quiz-box">
+          <img id="qImg" src="" alt="صورة العبوة" class="recycle-quiz-img" />
+          <h3 id="qTitle"></h3>
+          <p id="qDesc"></p>
+
+          <div class="recycle-quiz-actions">
+            <button type="button" class="btn-recycle-green" onclick="answerRecycle(true)">جاهزة للتدوير</button>
+            <button type="button" class="btn-recycle-pink" onclick="answerRecycle(false)">تحتاج تنظيف أولاً</button>
+          </div>
+
+          <div id="recycleFb" class="recycle-feedback" style="display: none;">
+            <div id="fbTitle" class="recycle-fb-title"></div>
+            <div id="fbText" class="recycle-fb-text"></div>
+            <button type="button" class="btn-recycle-dark" id="nextQBtn" onclick="nextQuestion()">التالي</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- قسم الحاسبة والطلب -->
+      <div class="recycle-card">
+        <h2>حاسبة النقاط والهدايا</h2>
+        <div class="recycle-bar-wrap">
+          <div class="recycle-bar-top">
+            <span id="goalText">باقي لك 4 عبوات لربح تيستر مجاني ✨</span>
+            <span id="countText">1 / 5</span>
+          </div>
+          <div class="recycle-track"><div class="recycle-fill" id="barFill"></div></div>
+        </div>
+
+        <form id="recycleForm" onsubmit="submitRecycleOrder(event)">
+          <div class="recycle-type-qty">
+            <div>
+              <label for="recycleType">نوع العبوة</label>
+              <select id="recycleType">
+                <option>عبوات فاونديشن زجاجية</option>
+                <option>عبوات كونسيلر وأحمر شفاه</option>
+                <option>عبوات بودرة ومرطبات</option>
+              </select>
+            </div>
+            <div>
+              <label>العدد</label>
+              <div class="recycle-qty-box">
+                <button type="button" class="recycle-qty-btn" onclick="changeQty(-1)">-</button>
+                <span id="recycleQty">1</span>
+                <button type="button" class="recycle-qty-btn" onclick="changeQty(1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="recycle-points-box">
+            <div class="recycle-row-line"><span>نقاط العبوات:</span><strong id="recycleBasePts">6 نقاط</strong></div>
+            <div class="recycle-row-line"><span>نقاط تحدي الفرز:</span><strong id="recycleBonusPts">0 نقطة</strong></div>
+            <div class="recycle-row-line"><span>إجمالي النقاط:</span><strong id="recycleTotalPts">6 نقاط</strong></div>
+            <div class="recycle-row-line"><span>الهدية / التيستر المستحق:</span><strong id="recycleGiftVal">باقي لك 4 عبوات لتيستر مجاني</strong></div>
+          </div>
+
+          <button type="submit" class="recycle-submit-btn">تأكيد الطلب</button>
+        </form>
+        <div id="recycleMsg" class="recycle-msg" style="display: none;"></div>
+      </div>
+    </div>
   </section>
 
   <!-- صفحة عجلة التخفيضات -->
@@ -499,6 +573,8 @@
         renderVariantOptions(false);
         toggleFormulaSection();
         updatePreview();
+      } else if (pageKey === 'recycle') {
+        initRecycleGame();
       } else if (pageKey === 'discount-wheel') {
         currentAngle = 0;
         const wheel = document.getElementById('wheel');
@@ -728,6 +804,96 @@
       setTimeout(() => {
         toast.style.display = 'none';
       }, 3000);
+    }
+
+    /* === منطق صفحة إعادة التدوير === */
+    const recycleQuestions = [
+      { title: 'عبوة فاونديشن', desc: 'انظري للعبوة وحددي حالتها', file: 'فاونديشن فاضي.jpeg', ready: true, why: 'العبوة جاهزة للتدوير لأنها نظيفة.' },
+      { title: 'عبوة بقايا منتج', desc: 'انظري للعبوة وحددي حالتها', file: 'تنت فاضي.jpg', ready: false, why: 'تحتاج تنظيف أولاً بسبب آثار المنتج.' },
+      { title: 'كومباكت باودر', desc: 'انظري للعبوة وحددي حالتها', file: 'باودر فاضي.jpg', ready: true, why: 'جاهزة للتدوير لأنها نظيفة وخالية من البقايا.' },
+      { title: 'كونسيلر', desc: 'انظري للعبوة وحددي حالتها', file: 'كونسيلر فاضي.jpg', ready: false, why: 'تحتاج تنظيف لوجود بقايا واضحة.' }
+    ];
+
+    let rQty = 1, rBonus = 0, rIdx = 0, rAnswered = false;
+
+    function initRecycleGame() {
+      rQty = 1; rBonus = 0; rIdx = 0; rAnswered = false;
+      document.getElementById('recycleFb').style.display = 'none';
+      document.getElementById('recycleMsg').style.display = 'none';
+      showRecycleQuestion();
+      updateRecycleUI();
+    }
+
+    function showRecycleQuestion() {
+      rAnswered = false;
+      const q = recycleQuestions[rIdx];
+      document.getElementById('qCounter').textContent = `سؤال ${rIdx + 1} من ${recycleQuestions.length}`;
+      document.getElementById('qImg').src = encodeURIComponent(q.file);
+      document.getElementById('qTitle').textContent = q.title;
+      document.getElementById('qDesc').textContent = q.desc;
+    }
+
+    function answerRecycle(choice) {
+      if (rAnswered) return;
+      rAnswered = true;
+      const q = recycleQuestions[rIdx];
+      const ok = choice === q.ready;
+      if (ok) rBonus += 5;
+
+      const fb = document.getElementById('recycleFb');
+      fb.style.display = 'block';
+      fb.className = ok ? 'recycle-feedback right' : 'recycle-feedback wrong';
+      document.getElementById('fbTitle').textContent = ok ? 'إجابة صحيحة (+5 نقاط)' : 'تحتاج مراجعة (0 نقطة)';
+      document.getElementById('fbText').textContent = q.why;
+      updateRecycleUI();
+    }
+
+    function nextQuestion() {
+      if (rIdx < recycleQuestions.length - 1) {
+        rIdx++;
+        document.getElementById('recycleFb').style.display = 'none';
+        showRecycleQuestion();
+      } else {
+        alert(`انتهى التحدي! نقاطك الإضافية: ${rBonus}`);
+        initRecycleGame();
+      }
+    }
+
+    function changeQty(delta) {
+      if (rQty + delta >= 1) {
+        rQty += delta;
+        updateRecycleUI();
+      }
+    }
+
+    function getRecycleGift(n) {
+      if (n >= 15) return 'بكج تيستر مميز + ميني منتج هدية 🌟';
+      if (n >= 10) return 'هدية ميني منتج + تيستر عناية 🎁';
+      if (n >= 5) return 'تيستر منتج عناية مجاني ✨';
+      return `باقي لك ${5 - n} عبوات لتيستر مجاني`;
+    }
+
+    function updateRecycleUI() {
+      document.getElementById('recycleQty').textContent = rQty;
+      const base = rQty * 6;
+      document.getElementById('recycleBasePts').textContent = `${base} نقاط`;
+      document.getElementById('recycleBonusPts').textContent = `${rBonus} نقطة`;
+      document.getElementById('recycleTotalPts').textContent = `${base + rBonus} نقاط`;
+      document.getElementById('recycleGiftVal').textContent = getRecycleGift(rQty);
+
+      const target = rQty < 5 ? 5 : rQty < 10 ? 10 : 15;
+      const pct = Math.min(100, (rQty / target) * 100);
+      document.getElementById('barFill').style.width = `${pct}%`;
+      document.getElementById('countText').textContent = `${rQty} / ${target}`;
+      document.getElementById('goalText').textContent = rQty >= 15 ? 'وصلتِ لأعلى مستوى هدايا تيستر 🌟' : `باقي لك ${Math.max(0, target - rQty)} عبوة للوصول لمستوى ${target}`;
+    }
+
+    function submitRecycleOrder(e) {
+      e.preventDefault();
+      const type = document.getElementById('recycleType').value;
+      const msg = document.getElementById('recycleMsg');
+      msg.style.display = 'block';
+      msg.textContent = `تم تأكيد طلب إرجاع (${rQty}) عبوة من (${type}) — النقاط المكتسبة: ${rQty * 6 + rBonus}، الهدية: ${getRecycleGift(rQty)}.`;
     }
 
     renderUserStatus();
