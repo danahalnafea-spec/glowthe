@@ -525,7 +525,7 @@ body.home-page {
   max-width: 1440px;
   margin: 0 auto;
   padding: 12px 24px 48px;
-  color: #3d2c31;
+  color: #2d1e24;
   line-height: 1.75;
   font-size: 16px;
 }
@@ -547,14 +547,14 @@ body.home-page {
   margin: 0 0 10px;
   font-size: 2rem;
   font-weight: 800;
-  color: #b86674;
+  color: #8c3b4b;
 }
 
 #page-recycle h2 {
   margin: 0 0 18px;
   font-size: 1.38rem;
   font-weight: 800;
-  color: #b86674;
+  color: #8c3b4b;
   border-bottom: 1.5px solid #f2dce2;
   padding-bottom: 10px;
 }
@@ -563,17 +563,17 @@ body.home-page {
   margin: 0 0 10px;
   font-size: 1.15rem;
   font-weight: 700;
-  color: #b86674;
+  color: #8c3b4b;
 }
 
 #page-recycle .rc-note {
   background: #ffffff;
-  border-right: 4px solid #e3a6b0;
+  border-right: 4px solid #8c3b4b;
   padding: 14px 18px;
   border-radius: 14px;
   font-size: 1.02rem;
   margin-top: 14px;
-  color: #4a373c;
+  color: #3d2b30;
 }
 
 #page-recycle .bar-wrap {
@@ -589,7 +589,7 @@ body.home-page {
   justify-content: space-between;
   font-size: 1.02rem;
   font-weight: 700;
-  color: #b86674;
+  color: #8c3b4b;
   margin-bottom: 10px;
   gap: 8px;
   flex-wrap: wrap;
@@ -605,7 +605,7 @@ body.home-page {
 #page-recycle .fill {
   height: 100%;
   width: 0%;
-  background: #e3a6b0;
+  background: #8c3b4b;
   transition: width 0.3s ease;
 }
 
@@ -657,8 +657,8 @@ body.home-page {
 }
 
 #page-recycle .badge {
-  background: #fce8ed;
-  color: #b86674;
+  background: #f9e4e9;
+  color: #8c3b4b;
   padding: 5px 13px;
   border-radius: 999px;
   font-size: 0.9rem;
@@ -727,7 +727,7 @@ body.home-page {
 #page-recycle .item-check input {
   width: 17px;
   height: 17px;
-  accent-color: #d48b96;
+  accent-color: #8c3b4b;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -744,7 +744,7 @@ body.home-page {
   height: 30px;
   padding: 0;
   border-radius: 9px;
-  background: #d48b96;
+  background: #8c3b4b;
   color: #fff;
   font-size: 1.05rem;
   line-height: 1;
@@ -752,11 +752,10 @@ body.home-page {
   font-weight: 700;
   cursor: pointer;
   font-family: inherit;
-  transition: background-color 0.2s ease;
 }
 
 #page-recycle .mini-btn:hover {
-  background: #c27581;
+  background: #732d3b;
 }
 
 #page-recycle .mini-val {
@@ -768,7 +767,7 @@ body.home-page {
 
 #page-recycle .points-box {
   background: #ffffff;
-  border: 1.5px dashed #e3a6b0;
+  border: 1.5px dashed #d99ba8;
   border-radius: 16px;
   padding: 18px 20px;
   margin-bottom: 18px;
@@ -792,7 +791,7 @@ body.home-page {
 #page-recycle .submit-btn {
   width: 100%;
   padding: 15px;
-  background: #d48b96;
+  background: #8c3b4b;
   color: #fff;
   font-size: 1.08rem;
   border: none;
@@ -800,12 +799,11 @@ body.home-page {
   font-weight: 700;
   cursor: pointer;
   font-family: inherit;
-  box-shadow: 0 8px 20px rgba(212, 139, 150, 0.28);
-  transition: background-color 0.2s ease;
+  box-shadow: 0 8px 20px rgba(140, 59, 75, 0.25);
 }
 
 #page-recycle .submit-btn:hover {
-  background: #c27581;
+  background: #732d3b;
 }
 
 #page-recycle .msg {
@@ -831,7 +829,7 @@ body.home-page {
 
 #page-recycle .arena {
   text-align: center;
-  border: 1.5px dashed #e3a6b0;
+  border: 1.5px dashed #d99ba8;
   border-radius: 18px;
   padding: 20px;
   background: #ffffff;
@@ -861,30 +859,18 @@ body.home-page {
 }
 
 #page-recycle .btn-green {
-  background: #e3a6b0;
+  background: #279b5e;
   color: #fff;
-}
-
-#page-recycle .btn-green:hover {
-  background: #d48b96;
 }
 
 #page-recycle .btn-pink {
-  background: #d48b96;
+  background: #8c3b4b;
   color: #fff;
-}
-
-#page-recycle .btn-pink:hover {
-  background: #c27581;
 }
 
 #page-recycle .btn-dark {
-  background: #c27581;
+  background: #5c222e;
   color: #fff;
-}
-
-#page-recycle .btn-dark:hover {
-  background: #ad616d;
 }
 
 #page-recycle .feedback {
@@ -905,9 +891,9 @@ body.home-page {
 
 #page-recycle .feedback.wrong {
   display: block;
-  background: #fff5f8;
-  color: #b86674;
-  border: 1px solid #e8c4cc;
+  background: #fff0f5;
+  color: #8c3b4b;
+  border: 1px solid #e5b8c5;
 }
 
 #page-recycle .finish {
@@ -2351,3 +2337,5 @@ body.login-page .eye {
 }
 
 @media (max-width: 550px) {
+  .grid { grid-template-columns: 1fr; }
+}
