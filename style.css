@@ -532,7 +532,7 @@ body.home-page {
 
 #page-recycle .rc-card {
   background: #fff9fa;
-  border: 1.5px solid #ebd0d5;
+  border: 1.5px solid #c93b76;
   border-radius: 26px;
   padding: 28px 32px;
   margin-bottom: 24px;
@@ -547,14 +547,14 @@ body.home-page {
   margin: 0 0 10px;
   font-size: 2rem;
   font-weight: 800;
-  color: #8c3b4b;
+  color: #c93b76;
 }
 
 #page-recycle h2 {
   margin: 0 0 18px;
   font-size: 1.38rem;
   font-weight: 800;
-  color: #8c3b4b;
+  color: #c93b76;
   border-bottom: 1.5px solid #f2dce2;
   padding-bottom: 10px;
 }
@@ -563,12 +563,12 @@ body.home-page {
   margin: 0 0 10px;
   font-size: 1.15rem;
   font-weight: 700;
-  color: #8c3b4b;
+  color: #c93b76;
 }
 
 #page-recycle .rc-note {
   background: #ffffff;
-  border-right: 4px solid #8c3b4b;
+  border-right: 4px solid #c93b76;
   padding: 14px 18px;
   border-radius: 14px;
   font-size: 1.02rem;
@@ -578,7 +578,7 @@ body.home-page {
 
 #page-recycle .bar-wrap {
   background: #ffffff;
-  border: 1px solid #ebd0d5;
+  border: 1px solid #c93b76;
   border-radius: 16px;
   padding: 16px 18px;
   margin-bottom: 18px;
@@ -605,7 +605,7 @@ body.home-page {
 #page-recycle .fill {
   height: 100%;
   width: 0%;
-  background: #8c3b4b;
+  background: #c93b76;
   transition: width 0.3s ease;
 }
 
