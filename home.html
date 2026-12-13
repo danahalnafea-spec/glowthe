@@ -9,6 +9,9 @@
 </head>
 <body class="home-page">
 
+  <!-- صوت الاحتفال لعجلة التخفيضات فقط -->
+  <audio id="confettiSound" src="confetti.mp3" preload="auto"></audio>
+
   <div id="homeContainer">
     <!-- زر الملف الشخصي في الزاوية اليسرى -->
     <button type="button" class="profile-trigger-btn" onclick="openProfileModal()" title="الملف الشخصي">
@@ -282,11 +285,59 @@
   <!-- صفحة صندوق المفاجآت -->
   <section id="page-mystery-box" class="white-feature-page">
     <button type="button" class="back-btn" onclick="goBackHome()"><span class="arrow-flip">←</span> عودة</button>
-    <!-- هنا حط كودك -->
+
+    <div class="mystery-box-card-wrapper">
+      <div class="mystery-top-banner" style="margin-bottom: 16px;">
+        <img src="صندوق%20المفاجاه.JPEG" alt="صندوق المفاجآت" style="width: 100%; max-height: 260px; object-fit: cover; border-radius: 16px; display: block;">
+      </div>
+
+      <h2>صندوق مفاجآت GLOWTHE</h2>
+      <p>1. اختاري السعر المناسب لكِ، ثم 2. اختاري قسم الصندوق المفضل لديكِ!</p>
+
+      <div class="mystery-price-bar" id="mysteryPriceBar">
+        <button type="button" class="mystery-price-btn selected" data-price="200" onclick="selectMysteryPrice(200, this)">200 ر.س</button>
+        <button type="button" class="mystery-price-btn" data-price="350" onclick="selectMysteryPrice(350, this)">350 ر.س</button>
+        <button type="button" class="mystery-price-btn" data-price="420" onclick="selectMysteryPrice(420, this)">420 ر.س</button>
+        <button type="button" class="mystery-price-btn" data-price="500" onclick="selectMysteryPrice(500, this)">500 ر.س</button>
+      </div>
+
+      <div class="mystery-custom-price">
+        <label for="mysteryCustomPriceInput">أو حددي سعراً مخصصاً (الحد الأدنى 200 ر.س):</label>
+        <input type="number" id="mysteryCustomPriceInput" min="200" max="5000" placeholder="200 فأعلى" oninput="applyCustomMysteryPrice(this.value)">
+      </div>
+
+      <div class="mystery-grid-boxes" id="mysteryBoxesGrid">
+        <button type="button" class="mystery-choice-btn" data-box-index="0" onclick="openMysteryBox(0, this)">
+          <div class="mystery-choice-title">صندوق الشفاه</div>
+          <div class="mystery-choice-sub">قسم الشفاه ✨</div>
+        </button>
+
+        <button type="button" class="mystery-choice-btn" data-box-index="1" onclick="openMysteryBox(1, this)">
+          <div class="mystery-choice-title">صندوق الأساسيات</div>
+          <div class="mystery-choice-sub">قسم الأساسيات ✨</div>
+        </button>
+
+        <button type="button" class="mystery-choice-btn" data-box-index="2" onclick="openMysteryBox(2, this)">
+          <div class="mystery-choice-title">صندوق العناية</div>
+          <div class="mystery-choice-sub">قسم العناية ✨</div>
+        </button>
+      </div>
+
+      <div class="mystery-result-box" id="mysteryResultBox"></div>
+
+      <div class="mystery-actions-row" id="mysteryActionsRow">
+        <button type="button" class="mystery-add-btn" onclick="addMysteryBoxToCart()">أضيفي الصندوق إلى السلة 🛒</button>
+        <button type="button" class="mystery-reset-btn" onclick="resetMysteryBox()">تغيير السعر أو القسم ↻</button>
+      </div>
+
+      <div id="mysteryCartToast" class="mystery-toast">
+        تمت إضافة صندوق المفاجآت إلى السلة!
+      </div>
+    </div>
   </section>
 
   <!-- صفحة إعادة التدوير -->
-<section id="page-recycle" class="white-feature-page">
+  <section id="page-recycle" class="white-feature-page">
     <div class="recycle-wrapper">
       <button type="button" class="back-btn" onclick="goBackHome()"><span class="arrow-flip">←</span> عودة</button>
 
@@ -400,8 +451,6 @@
       </div>
     </div>
   </section>
-
-  <audio id="confettiSound" src="confetti-sound.mp3" preload="auto"></audio>
 
   <script>
     function showAiResult() {
@@ -586,6 +635,8 @@
         renderVariantOptions(false);
         toggleFormulaSection();
         updatePreview();
+      } else if (pageKey === 'mystery-box') {
+        resetMysteryBox();
       } else if (pageKey === 'recycle') {
         renderRecycleProducts();
         showRecycleQuestion();
@@ -609,6 +660,151 @@
       document.getElementById('homeContainer').style.display = 'flex';
       document.getElementById('menuToggle').style.display = 'flex';
       window.scrollTo(0, 0);
+    }
+
+    /* قسم صندوق المفاجآت: جاهز بعد الضغط ويبقى جاهزاً عند تغيير السعر */
+    const mysteryBoxesData = [
+      { name: "صندوق الشفاه", category: "قسم الشفاه" },
+      { name: "صندوق الأساسيات", category: "قسم الأساسيات" },
+      { name: "صندوق العناية", category: "قسم العناية" }
+    ];
+
+    let selectedMysteryPrice = 200;
+    let selectedMysteryBoxIndex = null;
+    let mysteryOpened = false;
+    let lastBuiltMysteryBox = null;
+
+    function getActiveMysteryPrice(showAlertOnInvalid = false) {
+      const customInput = document.getElementById('mysteryCustomPriceInput');
+      const rawCustom = customInput ? customInput.value.trim() : '';
+
+      if (rawCustom !== '') {
+        const customNum = Number(rawCustom);
+        if (!customNum || customNum < 200) {
+          if (showAlertOnInvalid) {
+            alert("أقل سعر مسموح لتحديد الصندوق هو 200 ر.س.");
+          }
+          return null;
+        }
+        return customNum;
+      }
+
+      return selectedMysteryPrice && selectedMysteryPrice >= 200 ? selectedMysteryPrice : 200;
+    }
+
+    function renderMysteryReadyState(showAlertOnInvalid = false) {
+      if (!mysteryOpened || selectedMysteryBoxIndex === null) return;
+
+      const finalPrice = getActiveMysteryPrice(showAlertOnInvalid);
+      if (finalPrice === null) return;
+
+      const chosen = mysteryBoxesData[selectedMysteryBoxIndex] || mysteryBoxesData[0];
+
+      lastBuiltMysteryBox = {
+        name: `${chosen.name} - مفاجأة بسعر ${finalPrice} ر.س`,
+        price: finalPrice,
+        qty: 1
+      };
+
+      const resultBox = document.getElementById('mysteryResultBox');
+      resultBox.style.display = 'block';
+      resultBox.innerHTML = `
+        <div style="font-weight: 800; font-size: 1.08rem; color: #8c3b4b; margin-bottom: 6px;">
+          ✅ ${chosen.name} جاهز بسعر ${finalPrice} ر.س
+        </div>
+        <div style="font-size: 0.92rem; line-height: 1.6;">
+          ${chosen.category} — جاهز للإضافة إلى السلة.
+        </div>
+      `;
+
+      document.getElementById('mysteryActionsRow').style.display = 'flex';
+    }
+
+    function selectMysteryPrice(price, btnEl) {
+      selectedMysteryPrice = Number(price);
+      const customInput = document.getElementById('mysteryCustomPriceInput');
+      if (customInput) customInput.value = '';
+
+      document.querySelectorAll('.mystery-price-btn').forEach(btn => btn.classList.remove('selected'));
+      if (btnEl) btnEl.classList.add('selected');
+
+      if (mysteryOpened) {
+        renderMysteryReadyState(false);
+      }
+    }
+
+    function applyCustomMysteryPrice(val) {
+      const trimmed = String(val).trim();
+      if (trimmed === '') {
+        if (mysteryOpened) {
+          renderMysteryReadyState(false);
+        }
+        return;
+      }
+
+      const num = Number(trimmed);
+      if (num >= 200) {
+        selectedMysteryPrice = num;
+        document.querySelectorAll('.mystery-price-btn').forEach(btn => btn.classList.remove('selected'));
+        if (mysteryOpened) {
+          renderMysteryReadyState(false);
+        }
+      }
+    }
+
+    function openMysteryBox(boxIndex, btnEl) {
+      const finalPrice = getActiveMysteryPrice(true);
+      if (finalPrice === null) return;
+
+      mysteryOpened = true;
+      selectedMysteryBoxIndex = boxIndex;
+
+      document.querySelectorAll('.mystery-choice-btn').forEach((btn, idx) => {
+        const isChosen = idx === boxIndex;
+        btn.classList.toggle('revealed', isChosen);
+        btn.style.opacity = isChosen ? '1' : '0.6';
+        btn.style.borderColor = isChosen ? '#8c3b4b' : '#f3c6cf';
+        btn.style.transform = isChosen ? 'scale(1.03)' : 'none';
+      });
+
+      document.getElementById('mysteryCartToast').style.display = 'none';
+      renderMysteryReadyState(true);
+    }
+
+    function addMysteryBoxToCart() {
+      if (!lastBuiltMysteryBox) return;
+      const cart = JSON.parse(localStorage.getItem('glowtheCart')) || [];
+      cart.push({
+        name: lastBuiltMysteryBox.name,
+        price: lastBuiltMysteryBox.price,
+        qty: 1
+      });
+      localStorage.setItem('glowtheCart', JSON.stringify(cart));
+      updateCartCount();
+
+      const toast = document.getElementById('mysteryCartToast');
+      if (toast) {
+        toast.style.display = 'block';
+      }
+    }
+
+    function resetMysteryBox() {
+      mysteryOpened = false;
+      selectedMysteryBoxIndex = null;
+      lastBuiltMysteryBox = null;
+      document.getElementById('mysteryResultBox').style.display = 'none';
+      document.getElementById('mysteryResultBox').innerHTML = '';
+      document.getElementById('mysteryActionsRow').style.display = 'none';
+      document.getElementById('mysteryCartToast').style.display = 'none';
+
+      document.querySelectorAll('.mystery-choice-btn').forEach(btn => {
+        btn.classList.remove('revealed');
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        btn.style.cursor = 'pointer';
+        btn.style.borderColor = '#f3c6cf';
+        btn.style.transform = 'none';
+      });
     }
 
     function toggleFormulaSection() {
@@ -919,15 +1115,10 @@
       ];
 
       const btn = document.getElementById('spinBtn');
-      const sound = document.getElementById('confettiSound');
       const resultBox = document.getElementById('wheelResult');
 
       btn.disabled = true;
       resultBox.innerHTML = "";
-
-      if (sound) {
-        sound.currentTime = 0;
-      }
 
       const index = Math.floor(Math.random() * offers.length);
       const angles = [45, 315, 225, 135];
@@ -954,17 +1145,19 @@
         resultBox.innerHTML = html;
         btn.disabled = false;
 
-        if (sound) {
-          sound.currentTime = 0;
-          sound.play().catch(function() {});
-        }
-
+        // تشغيل الكونفتي والصوت في عجلة التخفيضات فقط
         if (typeof confetti === "function") {
           confetti({
             particleCount: 120,
             spread: 80,
             origin: { y: 0.6 },
           });
+        }
+
+        const sound = document.getElementById('confettiSound');
+        if (sound) {
+          sound.currentTime = 0;
+          sound.play().catch(function() {});
         }
       }, 2500);
     }
