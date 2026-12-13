@@ -1850,6 +1850,75 @@ body.cart-page .order-msg {
   text-align: center;
 }
 
+/* ==================== صفحة إتمام الطلب ==================== */
+.cart-back-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1001;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(185, 165, 168, 0.45);
+  box-shadow: 0 6px 18px rgba(90, 65, 70, 0.12);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #2b2627;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.cart-back-btn:hover {
+  transform: scale(1.04);
+  background-color: #ffffff;
+  color: #8c3b4b;
+}
+
+.checkout-simple-wrap {
+  width: 100%;
+  max-width: 640px;
+  margin: 28px auto 50px;
+  padding: 24px 26px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 24px;
+  box-shadow: 0 8px 22px rgba(90, 65, 70, 0.1);
+  text-align: right;
+}
+
+.checkout-simple-wrap h1 {
+  font-size: 1.5rem;
+  color: #8c3b4b;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.submit-order-btn {
+  width: 100%;
+  padding: 13px 22px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-family: inherit;
+  color: #ffffff;
+  background-color: #8c3b4b;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(140, 59, 75, 0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.submit-order-btn:hover {
+  background-color: #732d3b;
+  transform: translateY(-1px);
+}
+
 /* ==================== صفحة تسجيل الدخول / التسجيل ==================== */
 body.login-page {
   min-height: 100vh;
@@ -2304,6 +2373,8 @@ body.login-page .eye {
   .profile-trigger-btn { top: 16px; left: 16px; height: 42px; padding: 0 12px; font-size: 0.82rem; }
   .menu-toggle { top: 16px; right: 16px; width: 42px; height: 42px; }
   .nav-dropdown { top: 66px; right: 16px; }
+  .cart-back-btn { top: 16px; right: 16px; height: 42px; padding: 0 12px; font-size: 0.82rem; }
+  .checkout-simple-wrap { margin: 20px auto 40px; padding: 18px 16px; }
 
   .grid {
     margin: 28px auto 40px;
