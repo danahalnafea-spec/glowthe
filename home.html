@@ -286,6 +286,7 @@
   </section>
 
   <!-- صفحة إعادة التدوير -->
+<script>
 const recycleProducts = [
   { id: "serum", name: "عبوة سيروم زجاجية" },
   { id: "cream", name: "برطمان كريم" },
@@ -335,7 +336,6 @@ recycleProducts.forEach((p) => {
   state.qty[p.id] = 0;
 });
 
-// عناصر الصفحة
 const itemsGrid = document.getElementById("itemsGrid");
 const qCounter = document.getElementById("qCounter");
 const bonusBadge = document.getElementById("bonusBadge");
@@ -366,7 +366,6 @@ const giftVal = document.getElementById("giftVal");
 const recycleForm = document.getElementById("recycleForm");
 const recycleMsg = document.getElementById("recycleMsg");
 
-// بناء بطاقات العبوات
 function renderProducts() {
   if (!itemsGrid) return;
   itemsGrid.innerHTML = recycleProducts
@@ -393,7 +392,6 @@ window.changeQty = function (id, delta) {
   updateSummary();
 };
 
-// عرض سؤال التحدي
 function renderQuestion() {
   if (!qTitle) return;
 
@@ -452,7 +450,6 @@ restartBtn?.addEventListener("click", () => {
   updateSummary();
 });
 
-// تحديث شريط التقدم والملخص
 function updateSummary() {
   const totalQty = Object.values(state.qty).reduce((sum, n) => sum + n, 0);
   const bottlePoints = totalQty * 6;
@@ -503,10 +500,10 @@ recycleForm?.addEventListener("submit", (e) => {
   }
 });
 
-// تشغيل أولي
 renderProducts();
 renderQuestion();
 updateSummary();
+</script>
   <!-- صفحة عجلة التخفيضات -->
   <section id="page-discount-wheel" class="white-feature-page">
     <button type="button" class="back-btn" onclick="goBackHome()"><span class="arrow-flip">←</span> عودة</button>
