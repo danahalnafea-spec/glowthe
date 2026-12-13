@@ -95,7 +95,7 @@ body.home-page {
   position: fixed;
   top: 76px;
   right: 20px;
-  z-index: 1000;
+  z-index: 1500;
   min-width: 210px;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
@@ -2532,6 +2532,139 @@ body.login-page .eye {
 
 .add-btn:hover { background: #c27581; }
 
+/* ==================== صفحة الختام وتواصل معنا ==================== */
+body.outro-page {
+  font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+  background-color: #fdf2f4;
+  background-image: url("خلفيه الهوم.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #3d2b30;
+  min-height: 100vh;
+  padding-bottom: 52px;
+  display: block;
+  overflow-x: hidden;
+}
+
+body.outro-page .top-header {
+  padding: 14px 20px 10px;
+  text-align: center;
+  width: 100%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.25));
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(185, 165, 168, 0.25);
+  position: relative;
+  z-index: 50;
+}
+
+body.outro-page .brand-center {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+body.outro-page .brand-center img {
+  height: 110px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+body.outro-page .nav-dropdown {
+  position: fixed;
+  top: 76px;
+  right: 20px;
+  min-width: 210px;
+  z-index: 1500;
+}
+
+body.outro-page .nav-dropdown a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.outro-wrapper {
+  max-width: 650px;
+  margin: 24px auto;
+  padding: 0 20px;
+}
+
+.outro-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid #ebd0d5;
+  padding: 30px 26px;
+  border-radius: 24px;
+  box-shadow: 0 10px 26px rgba(140, 59, 75, 0.08);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.outro-card h2 {
+  color: #8c3b4b;
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.outro-card p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: #5c434a;
+  font-weight: 600;
+}
+
+.outro-card .coming-soon {
+  background-color: #fff4f6;
+  border: 1.5px dashed #8c3b4b;
+  padding: 16px 18px;
+  border-radius: 16px;
+  margin-top: 20px;
+}
+
+.outro-card .coming-soon strong {
+  display: block;
+  color: #8c3b4b;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.outro-card .coming-soon p {
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
+.outro-card .contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.outro-card .contact-btn {
+  display: block;
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background-color: #fff9fa;
+  color: #8c3b4b;
+  border: 1.5px solid #e6b8c2;
+  transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+}
+
+.outro-card .contact-btn:hover {
+  background-color: #ffeef2;
+  border-color: #8c3b4b;
+  transform: translateY(-1px);
+}
+
 /* ==================== الاستجابة للشاشات ==================== */
 @media (max-width: 1200px) {
   .grid { grid-template-columns: repeat(3, 1fr); }
@@ -2643,6 +2776,13 @@ body.login-page .eye {
   body.cart-page .cart-layout { width: 92%; margin: 14px auto 40px; }
   body.cart-page .page-title { font-size: 22px; }
   body.cart-page .glass-panel { border-radius: 28px; padding: 24px 20px; }
+
+  body.outro-page .brand-center img { height: 75px; }
+
+  .outro-card {
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
 }
 
 @media (max-width: 550px) {
