@@ -286,224 +286,96 @@
   </section>
 
   <!-- صفحة إعادة التدوير -->
-<script>
-const recycleProducts = [
-  { id: "serum", name: "عبوة سيروم زجاجية" },
-  { id: "cream", name: "برطمان كريم" },
-  { id: "lotion", name: "عبوة لوشن ضاغطة" },
-  { id: "lip", name: "عبوة مرطب شفاه" }
-];
+<section id="page-recycle" class="white-feature-page">
+    <div class="recycle-wrapper">
+      <button type="button" class="back-btn" onclick="goBackHome()"><span class="arrow-flip">←</span> عودة</button>
 
-const recycleQuestions = [
-  {
-    img: "clean-bottle.jpg",
-    title: "عبوة سيروم مغسولة وجافة تماماً",
-    desc: "تم شطفها وتجفيفها وإزالة الملصق.",
-    needClean: false,
-    tip: "ممتاز! العبوة نظيفة وجافة وجاهزة للتدوير مباشرة."
-  },
-  {
-    img: "dirty-jar.jpg",
-    title: "برطمان كريم وفيه بقايا داخلية",
-    desc: "لا يزال يحتوي على بقايا كريم واضحة.",
-    needClean: true,
-    tip: "تحتاج تنظيف أولاً: اشطفي البقايا وجففيها قبل التسليم."
-  },
-  {
-    img: "dry-tube.jpg",
-    title: "أنبوب غسول فارغ وجاف",
-    desc: "خالٍ من البقايا وجاف من الداخل والخارج.",
-    needClean: false,
-    tip: "أحسنتِ! جاهزة للتدوير بدون أي خطوة إضافية."
-  },
-  {
-    img: "residue-cap.jpg",
-    title: "عبوة عليها ملصق وبقايا منتج",
-    desc: "لم تُشطف بعد وتحتاج تجهيز بسيط.",
-    needClean: true,
-    tip: "تحتاج تنظيف أولاً لضمان قبولها بسهولة."
-  }
-];
+      <section class="rc-card rc-hero">
+        <h1>أعيدي تدوير منتجاتك</h1>
+        <p>ساهمي في الاستدامة واستبدلي عبواتك الفارغة لتكسبين نقاط وهدايا تيستر لطلبك القادم وتشاركي في تقليل الأثر البيئي.</p>
+        <div class="rc-note"><strong>تنظيف العبوة:</strong> شطفي العبوة من الداخل، وجففيها جيداً، وأزيلي أي بقايا أو ملصقات قبل التسليم.</div>
+      </section>
 
-const state = {
-  qty: {},
-  qIndex: 0,
-  bonusPoints: 0,
-  answered: false
-};
-
-recycleProducts.forEach((p) => {
-  state.qty[p.id] = 0;
-});
-
-const itemsGrid = document.getElementById("itemsGrid");
-const qCounter = document.getElementById("qCounter");
-const bonusBadge = document.getElementById("bonusBadge");
-const qImg = document.getElementById("qImg");
-const qTitle = document.getElementById("qTitle");
-const qDesc = document.getElementById("qDesc");
-const feedback = document.getElementById("feedback");
-const fbTitle = document.getElementById("fbTitle");
-const fbText = document.getElementById("fbText");
-const nextBtn = document.getElementById("nextBtn");
-const readyBtn = document.getElementById("readyBtn");
-const cleanBtn = document.getElementById("cleanBtn");
-const arena = document.getElementById("arena");
-const finishBox = document.getElementById("finishBox");
-const medalBadge = document.getElementById("medalBadge");
-const finishScore = document.getElementById("finishScore");
-const restartBtn = document.getElementById("restartBtn");
-
-const goalText = document.getElementById("goalText");
-const countText = document.getElementById("countText");
-const barFill = document.getElementById("barFill");
-
-const totalQtyVal = document.getElementById("totalQtyVal");
-const basePts = document.getElementById("basePts");
-const bonusPts = document.getElementById("bonusPts");
-const totalPts = document.getElementById("totalPts");
-const giftVal = document.getElementById("giftVal");
-const recycleForm = document.getElementById("recycleForm");
-const recycleMsg = document.getElementById("recycleMsg");
-
-function renderProducts() {
-  if (!itemsGrid) return;
-  itemsGrid.innerHTML = recycleProducts
-    .map(
-      (item) => `
-      <div class="item-card">
-        <div class="item-name">${item.name}</div>
-        <div class="qty-box">
-          <button type="button" class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
-          <span id="qty-${item.id}">${state.qty[item.id]}</span>
-          <button type="button" class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+      <section class="rc-card">
+        <h2>عبواتك لها قيمة</h2>
+        <div class="bar-wrap">
+          <div class="bar-top">
+            <span id="goalText">باقي لك 5 عبوات لربح تيستر مجاني ✨</span>
+            <span id="countText">0 / 5</span>
+          </div>
+          <div class="track"><div class="fill" id="barFill"></div></div>
         </div>
-      </div>
-    `
-    )
-    .join("");
-}
 
-window.changeQty = function (id, delta) {
-  const nextVal = Math.max(0, (state.qty[id] || 0) + delta);
-  state.qty[id] = nextVal;
-  const qtyEl = document.getElementById(`qty-${id}`);
-  if (qtyEl) qtyEl.textContent = nextVal;
-  updateSummary();
-};
+        <div class="grid-3">
+          <div class="box" id="t5"><span>5 عبوات</span><span class="badge">تيستر عناية مجاني ✨</span></div>
+          <div class="box" id="t10"><span>10 عبوات</span><span class="badge">ميني منتج + تيستر 🎁</span></div>
+          <div class="box" id="t15"><span>15 عبوة</span><span class="badge">بكج تيستر مميز + نقاط 🌟</span></div>
+        </div>
 
-function renderQuestion() {
-  if (!qTitle) return;
+        <div class="panel">
+          <h3>قيمة المكافآت</h3>
+          <div class="row-line"><span>لكل عبوة</span><span class="badge">6 نقاط</span></div>
+          <div class="row-line"><span>نظام الهدايا</span><span class="badge">تيستر / ميني منتج</span></div>
+          <div class="row-line"><span>حالة الطلب</span><span class="ok">تُحتسب فور التأكيد</span></div>
+        </div>
+      </section>
 
-  if (state.qIndex >= recycleQuestions.length) {
-    arena.style.display = "none";
-    finishBox.style.display = "block";
-    medalBadge.textContent = state.bonusPoints >= 15 ? "بطلة الاستدامة 🌟" : "محاولة رائعة 💚";
-    finishScore.textContent = `أنهيتِ التحدي وحصلتِ على ${state.bonusPoints} نقطة إضافية.`;
-    return;
-  }
+      <form id="recycleForm">
+        <div class="side-by-side">
+          <section class="rc-card">
+            <div class="game-head">
+              <h2>تحدي فرز العبوات</h2>
+              <div>
+                <span class="badge" id="qCounter">سؤال 1 من 4</span>
+                <span class="badge" id="bonusBadge">نقاط التحدي: 0</span>
+              </div>
+            </div>
 
-  arena.style.display = "block";
-  finishBox.style.display = "none";
-  feedback.style.display = "none";
-  state.answered = false;
+            <div class="arena" id="arena">
+              <img class="photo" id="qImg" src="" alt="صورة العبوة" />
+              <div id="qTitle" style="font-weight:700; font-size:1rem;"></div>
+              <div id="qDesc" style="color:#6b525c; font-size:0.88rem;"></div>
+              <div class="actions">
+                <button type="button" class="rc-action-btn btn-green" id="readyBtn">جاهزة للتدوير</button>
+                <button type="button" class="rc-action-btn btn-pink" id="cleanBtn">تحتاج تنظيف أولاً</button>
+              </div>
+              <div class="feedback" id="feedback">
+                <div id="fbTitle" style="font-weight:700;"></div>
+                <div id="fbText" style="margin-top:4px;"></div>
+                <button type="button" class="rc-action-btn btn-dark" id="nextBtn" style="margin-top:8px;">التالي</button>
+              </div>
+            </div>
 
-  const q = recycleQuestions[state.qIndex];
-  qCounter.textContent = `سؤال ${state.qIndex + 1} من ${recycleQuestions.length}`;
-  bonusBadge.textContent = `نقاط التحدي: ${state.bonusPoints}`;
-  if (qImg) qImg.src = q.img;
-  qTitle.textContent = q.title;
-  qDesc.textContent = q.desc;
-}
+            <div class="finish" id="finishBox">
+              <div class="badge" id="medalBadge" style="font-size:0.92rem; padding:5px 12px;"></div>
+              <div id="finishScore" style="font-weight:700; margin:10px 0 8px;"></div>
+              <button type="button" class="rc-action-btn btn-pink" id="restartBtn">إعادة التحدي</button>
+            </div>
+          </section>
 
-function answerQuestion(userSaysNeedsClean) {
-  if (state.answered) return;
-  state.answered = true;
+          <section class="rc-card">
+            <h2>طلب إرجاع عبوات</h2>
+            <div class="items-grid" id="itemsGrid"></div>
+          </section>
+        </div>
 
-  const q = recycleQuestions[state.qIndex];
-  const isCorrect = userSaysNeedsClean === q.needClean;
+        <section class="rc-card">
+          <h2>ملخص الطلب والمكافآت</h2>
+          <div class="points-box">
+            <div class="row-line"><span>إجمالي العبوات المختارة:</span><strong id="totalQtyVal">0 عبوة</strong></div>
+            <div class="row-line"><span>نقاط العبوات:</span><strong id="basePts">0 نقطة</strong></div>
+            <div class="row-line"><span>نقاط تحدي الفرز:</span><strong id="bonusPts">0 نقطة</strong></div>
+            <div class="row-line"><span>إجمالي النقاط:</span><strong id="totalPts">0 نقطة</strong></div>
+            <div class="row-line"><span>الهدية / التيستر المستحق:</span><strong id="giftVal">باقي لك 5 عبوات لتيستر مجاني</strong></div>
+          </div>
 
-  if (isCorrect) {
-    state.bonusPoints += 5;
-    fbTitle.textContent = "إجابة صحيحة (+5 نقاط)";
-  } else {
-    fbTitle.textContent = "مو تمام كذا";
-  }
+          <button type="submit" class="submit-btn">تأكيد الطلب</button>
+          <div class="msg" id="recycleMsg"></div>
+        </section>
+      </form>
+    </div>
+  </section>
 
-  fbText.textContent = q.tip;
-  feedback.style.display = "block";
-  updateSummary();
-}
-
-readyBtn?.addEventListener("click", () => answerQuestion(false));
-cleanBtn?.addEventListener("click", () => answerQuestion(true));
-
-nextBtn?.addEventListener("click", () => {
-  state.qIndex += 1;
-  renderQuestion();
-});
-
-restartBtn?.addEventListener("click", () => {
-  state.qIndex = 0;
-  state.bonusPoints = 0;
-  renderQuestion();
-  updateSummary();
-});
-
-function updateSummary() {
-  const totalQty = Object.values(state.qty).reduce((sum, n) => sum + n, 0);
-  const bottlePoints = totalQty * 6;
-  const totalScore = bottlePoints + state.bonusPoints;
-
-  let giftMessage = `باقي لك ${Math.max(0, 5 - totalQty)} عبوات لتيستر مجاني`;
-  let barGoalText = `باقي لك ${Math.max(0, 5 - totalQty)} عبوات لربح تيستر مجاني ✨`;
-
-  if (totalQty >= 15) {
-    giftMessage = "بكج تيستر مميز + نقاط 🌟";
-    barGoalText = "وصلتِ لأعلى مستوى مكافآت 🌟";
-  } else if (totalQty >= 10) {
-    giftMessage = "ميني منتج + تيستر 🎁";
-    barGoalText = `باقي لك ${15 - totalQty} عبوات لبكج التيستر المميز 🌟`;
-  } else if (totalQty >= 5) {
-    giftMessage = "تيستر عناية مجاني ✨";
-    barGoalText = `باقي لك ${10 - totalQty} عبوات لميني منتج + تيستر 🎁`;
-  }
-
-  const percent = Math.min(100, (totalQty / 15) * 100);
-  if (barFill) barFill.style.width = `${percent}%`;
-  if (countText) countText.textContent = `${totalQty} / 15`;
-  if (goalText) goalText.textContent = barGoalText;
-
-  document.getElementById("t5")?.classList.toggle("active", totalQty >= 5);
-  document.getElementById("t10")?.classList.toggle("active", totalQty >= 10);
-  document.getElementById("t15")?.classList.toggle("active", totalQty >= 15);
-
-  if (totalQtyVal) totalQtyVal.textContent = `${totalQty} عبوة`;
-  if (basePts) basePts.textContent = `${bottlePoints} نقطة`;
-  if (bonusPts) bonusPts.textContent = `${state.bonusPoints} نقطة`;
-  if (totalPts) totalPts.textContent = `${totalScore} نقطة`;
-  if (giftVal) giftVal.textContent = giftMessage;
-}
-
-recycleForm?.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const totalQty = Object.values(state.qty).reduce((sum, n) => sum + n, 0);
-
-  if (totalQty === 0) {
-    if (recycleMsg) recycleMsg.textContent = "اختاري عبوة واحدة على الأقل قبل تأكيد الطلب.";
-    return;
-  }
-
-  const totalScore = totalQty * 6 + state.bonusPoints;
-  if (recycleMsg) {
-    recycleMsg.textContent = `تم تأكيد طلب إرجاع ${totalQty} عبوة بإجمالي ${totalScore} نقطة!`;
-  }
-});
-
-renderProducts();
-renderQuestion();
-updateSummary();
-</script>
   <!-- صفحة عجلة التخفيضات -->
   <section id="page-discount-wheel" class="white-feature-page">
     <button type="button" class="back-btn" onclick="goBackHome()"><span class="arrow-flip">←</span> عودة</button>
