@@ -1,10 +1,8 @@
-/* الإعدادات العامة */
-*, *::before, *::after {
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
-
 /* ==================== الصفحة الرئيسية ==================== */
 body.home-page {
   font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
@@ -517,6 +515,237 @@ body.home-page {
   line-height: 1.8;
   color: #3d2b30;
   display: none;
+}
+
+/* ==================== صفحة صندوق المفاجآت ==================== */
+.mystery-box-card-wrapper {
+  max-width: 720px;
+  margin: 20px auto;
+  padding: 28px;
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1.5px solid #ebd0d5;
+  box-shadow: 0 10px 26px rgba(140, 59, 75, 0.1);
+  text-align: center;
+  color: #4f4749;
+}
+
+.mystery-hero-img {
+  max-width: 240px;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 2px solid #f3c6cf;
+  box-shadow: 0 6px 16px rgba(140, 59, 75, 0.14);
+  display: block;
+  margin: 0 auto 14px;
+  transition: transform 0.3s ease;
+}
+
+.mystery-hero-img:hover {
+  transform: scale(1.04);
+}
+
+.mystery-box-card-wrapper h2 {
+  color: #8c3b4b;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.mystery-box-card-wrapper > p {
+  font-size: 0.95rem;
+  color: #5b5254;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.mystery-price-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0 12px;
+}
+
+.mystery-price-btn {
+  background: #fff9fa;
+  color: #8c3b4b;
+  border: 2px solid #f3c6cf;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mystery-price-btn:hover {
+  border-color: #8c3b4b;
+  background: #ffeef2;
+}
+
+.mystery-price-btn.selected {
+  background: #8c3b4b;
+  color: #ffffff;
+  border-color: #8c3b4b;
+  box-shadow: 0 4px 12px rgba(140, 59, 75, 0.22);
+}
+
+.mystery-custom-price {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 10px auto 18px;
+  flex-wrap: wrap;
+}
+
+.mystery-custom-price label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #8c3b4b;
+}
+
+.mystery-custom-price input {
+  width: 160px;
+  padding: 9px 12px;
+  border: 1.5px solid #e6b8c2;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  text-align: center;
+  color: #4f4749;
+  background: #fff9fa;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.mystery-custom-price input:focus {
+  border-color: #8c3b4b;
+  background: #ffffff;
+}
+
+.mystery-grid-boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.mystery-choice-btn {
+  background: #fff9fa;
+  border: 2px solid #f3c6cf;
+  border-radius: 16px;
+  padding: 16px 12px;
+  cursor: pointer;
+  font-family: inherit;
+  color: #8c3b4b;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mystery-choice-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: #8c3b4b;
+  box-shadow: 0 6px 16px rgba(140, 59, 75, 0.14);
+}
+
+.mystery-choice-btn img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+  margin: 0 auto 8px;
+  filter: blur(8px);
+  transition: filter 0.35s ease;
+}
+
+.mystery-choice-btn.revealed img {
+  filter: blur(0);
+}
+
+.mystery-choice-title {
+  font-weight: 800;
+  font-size: 0.98rem;
+}
+
+.mystery-choice-sub {
+  font-size: 0.82rem;
+  color: #6b525c;
+  margin-top: 4px;
+}
+
+.mystery-result-box {
+  display: none;
+  margin-top: 16px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #fff4f6;
+  border: 1.5px dashed #8c3b4b;
+  color: #4f4749;
+}
+
+.mystery-result-box img {
+  max-width: 170px;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  display: block;
+  margin: 0 auto 12px;
+}
+
+.mystery-actions-row {
+  display: none;
+  margin-top: 16px;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.mystery-add-btn {
+  background: #8c3b4b;
+  color: #ffffff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(140, 59, 75, 0.22);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.mystery-add-btn:hover {
+  background: #732d3b;
+  transform: translateY(-1px);
+}
+
+.mystery-reset-btn {
+  background: #fff9fa;
+  color: #8c3b4b;
+  border: 1.5px solid #8c3b4b;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.mystery-reset-btn:hover {
+  background: #ffeef2;
+}
+
+.mystery-toast {
+  display: none;
+  margin-top: 12px;
+  color: #166534;
+  font-weight: 800;
+  font-size: 0.9rem;
 }
 
 /* صفحة إعادة التدوير (بحجم أكبر وأوضح) */
@@ -2375,6 +2604,15 @@ body.login-page .eye {
   .nav-dropdown { top: 66px; right: 16px; }
   .cart-back-btn { top: 16px; right: 16px; height: 42px; padding: 0 12px; font-size: 0.82rem; }
   .checkout-simple-wrap { margin: 20px auto 40px; padding: 18px 16px; }
+
+  .mystery-box-card-wrapper {
+    padding: 22px 16px;
+    border-radius: 20px;
+  }
+
+  .mystery-box-card-wrapper h2 {
+    font-size: 1.3rem;
+  }
 
   .grid {
     margin: 28px auto 40px;
