@@ -41,7 +41,7 @@
     <main class="checkout-simple-wrap">
         <h1>إتمام الطلب</h1>
 
-        <form id="checkout-form" action="" method="get">
+        <form id="checkout-form" onsubmit="return finishOrder()">
             <label for="fullname">الاسم الكامل:</label>
             <input type="text" id="fullname" name="fullname" required><br><br>
 
@@ -67,6 +67,7 @@
             <label for="agree">أؤكد صحة بيانات الطلب والموقع الجغرافي</label><br><br>
 
             <input type="submit" value="تأكيد الطلب" class="submit-order-btn">
+            <p id="orderDoneMsg" style="color: green; font-weight: bold; margin-top: 12px;"></p>
         </form>
     </main>
 
@@ -74,6 +75,12 @@
         const locationResult = document.getElementById("location-result");
         const latField = document.getElementById("latitude");
         const lngField = document.getElementById("longitude");
+
+        function finishOrder() {
+            localStorage.removeItem("glowtheCart");
+            document.getElementById("orderDoneMsg").innerHTML = "تم تأكيد طلبكِ بنجاح! ✨";
+            return false;
+        }
 
         function getLocation() {
             if (navigator.geolocation) {
